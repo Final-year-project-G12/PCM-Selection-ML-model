@@ -13,6 +13,8 @@ The same pipeline is run separately for four Indian states. Each state has its o
 | `era5-uttarakhand/` | Uttarakhand | `run_all_uttarakhand.py` |
 | `era5-assam/` | Assam | `run_all_assam.py` |
 
+Current state (2026-11-15): all four states run end to end. Rajasthan, Tamil Nadu and Assam use K = 3 climate regimes; Uttarakhand uses K = 4 (final, 2026-11-13) on a 50 °C delivery basis. Each state's own `README.md` and `docs/<state>/` hold the exact numbers, and Tamil Nadu's `docs/CORRECTIONS.md` records what changed after the methodology fixes of 2026-11-10.
+
 Objective 2 (`../OBJECTIVE2/Objective---2/`) reads this repo's outputs, so file names under each state's `data/processed/` and `outputs/` folders should not be renamed casually.
 
 ---
@@ -109,3 +111,14 @@ pip install numpy pandas scipy scikit-learn statsmodels xarray netCDF4 cdsapi re
 ```
 
 `geopandas`, `rasterio` and `cdsapi` are only needed for the Phase 0–1 setup scripts.
+
+## Project links
+
+| Part | Repository |
+|---|---|
+| Objective 1: PCM selection | [https://github.com/Final-year-project-G12/PCM-Selection-ML-model](https://github.com/Final-year-project-G12/PCM-Selection-ML-model) |
+| Objective 2: design optimisation | [https://github.com/Final-year-project-G12/Objective---2](https://github.com/Final-year-project-G12/Objective---2) |
+| Objective 3: DRL controller | [https://github.com/Final-year-project-G12/solar-pcm-control--Objective3](https://github.com/Final-year-project-G12/solar-pcm-control--Objective3) |
+| Objective 4: software-in-the-loop | [https://github.com/Final-year-project-G12/Objective--4_software-in-loop](https://github.com/Final-year-project-G12/Objective--4_software-in-loop) |
+| Documentation portal | [https://github.com/Final-year-project-G12/Documentation-Portal](https://github.com/Final-year-project-G12/Documentation-Portal) · [live site](https://Final-year-project-G12.github.io/Documentation-Portal) |
+| Objective 3 live dashboard | [Streamlit app](https://solar-pcm-control--objective3-ohrrdnt9lzp2fgngxmmjdb.streamlit.app/) |
