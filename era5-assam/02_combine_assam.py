@@ -1,4 +1,26 @@
 """
+O1-v2 TIMESTAMP-CONVENTION FIX (2026-11-28) - read this first
+-----------------------------------------------------------------
+The original matcher took the NEAREST hour of each source for every variable.
+Verified from the raw files (docs/03_PHASE_1_DATA_COLLECTION.md):
+  * ERA5 accumulated fields (ssrd, ssrdc, strd, tp; the mean-rate direct
+    beam too) stamped T cover the hour ENDING at T: the clear-sky ssrdc peak
+    sits 0.52 h after solar noon by label (24/24 samples, 0.49-0.58 h).
+  * NASA POWER hourly values stamped T cover the hour STARTING at T: the
+    clear-sky diurnal centre sits 0.45 h before solar noon (7 points).
+So nearest-hour matching paired ERA5 and POWER radiation that were one hour
+apart, and ERA5 event radiation could come from the hour before the event
+(sunrise/sunset r with POWER 0.79/0.51 -> 0.90/0.92 when aligned).
+FIX: every source now reads the one-hour interval CONTAINING the event:
+  * ERA5 accumulated / mean-rate variables: label ceil(t)  (hour ending)
+  * NASA POWER variables:                   label floor(t) (hour starting)
+  * ERA5 instantaneous variables (t2m, d2m, u10, v10, sp, tcc): nearest hour
+  * era5_SZA / era5_solar_azimuth: at the MIDPOINT of that interval, so the
+    downstream SZA>=90 night mask refers to the same hour as the radiation;
+    the exact-event zenith is kept as era5_SZA_event.
+Everything else is the original Assam 02_combine (Rajasthan port).
+-----------------------------------------------------------------
+
 COMBINE — ASSAM POPULATION POINTS  (ERA5 + NASA POWER cross-check)
 =============================================================================
 Reads  :
@@ -71,6 +93,9 @@ ERA5_OUTPUT_VARS = [
     "CSI",
 ]
 POWER_VARS = ["ALLSKY_SFC_SW_DWN", "CLRSKY_SFC_SW_DWN", "T2M", "RH2M", "WS10M"]
+# O1-v2: hour-interval (accumulated / mean-rate) ERA5 outputs, read at ceil(t).
+INTERVAL_VARS = ["GHI", "DNI", "DHI", "LW_down", "precipitation",
+                 "GHI_clearsky", "GHI_clearsky_era5", "clearsky_source", "CSI"]
 
 
 # ===========================================================
@@ -412,12 +437,21 @@ def process_point(point_row, instant_ds, accum_ds, sun_df):
         return None
 
     point_sun = sun_df[sun_df["point_id"] == point_id]
+    # O1-v2: interval-containing-event matching (see module docstring).
+    ev_times = pd.DatetimeIndex(point_sun["time_utc"])
+    acc_end = ev_times.ceil("h")
+    pow_start = ev_times.floor("h")
+    mid = acc_end - pd.Timedelta(minutes=30)
+    loc = pvlib.location.Location(latitude=point_row.lat, longitude=point_row.lon, altitude=alt_m, tz="UTC")
+    sp_mid = loc.get_solarposition(mid)
+    sp_evt = loc.get_solarposition(ev_times)
     rows = []
-    for r in point_sun.itertuples(index=False):
+    for k, r in enumerate(point_sun.itertuples(index=False)):
         target = r.time_utc
-        era5_row = nearest_row(era5_df, target)
-        power_row = nearest_row(power_df, target)
-        if era5_row is None and power_row is None:
+        era5_row = nearest_row(era5_df, target)            # instantaneous variables
+        era5_acc = (era5_df.loc[acc_end[k]] if era5_df is not None and acc_end[k] in era5_df.index else None)
+        power_row = (power_df.loc[pow_start[k]] if power_df is not None and pow_start[k] in power_df.index else None)
+        if era5_row is None and power_row is None and era5_acc is None:
             continue
 
         rec = {
@@ -430,8 +464,19 @@ def process_point(point_row, instant_ds, accum_ds, sun_df):
         }
         if era5_row is not None:
             for col in ERA5_OUTPUT_VARS:
+                if col in INTERVAL_VARS or col in ("SZA", "solar_azimuth"):
+                    continue
                 if col in era5_row.index:
                     rec[f"era5_{col}"] = era5_row[col]
+        if era5_acc is not None:
+            for col in INTERVAL_VARS:
+                if col in era5_acc.index:
+                    rec[f"era5_{col}"] = era5_acc[col]
+        rec["era5_SZA"] = float(sp_mid["zenith"].iloc[k])
+        rec["era5_solar_azimuth"] = float(sp_mid["azimuth"].iloc[k])
+        rec["era5_SZA_event"] = float(sp_evt["zenith"].iloc[k])
+        rec["era5_acc_label_utc"] = acc_end[k]
+        rec["power_label_utc"] = pow_start[k]
         if power_row is not None:
             for col in POWER_VARS:
                 if col in power_row.index:
