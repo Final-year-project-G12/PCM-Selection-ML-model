@@ -1,0 +1,4 @@
+cluster_id,L_required_kJ_kg,final_tm_min,final_tm_max,relax_round,total_candidates,survivors_all,survivors_combined_tm,survivors_latent_heat,confirmed_feasible_count,conditionally_feasible_count,infeasible_count
+0,125.74,51.0,64.0,0,58,49,57,58,0,52,6
+1,131.4,51.0,64.0,0,58,49,57,58,0,52,6
+2,131.07,51.0,64.0,0,58,49,57,58,0,52,6

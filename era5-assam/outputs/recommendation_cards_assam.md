@@ -1,6 +1,6 @@
 # Assam — Phase 8 Recommendation Cards
 
-Pure aggregation of Phase 4 (cluster_profile_cards_assam.md), Phase 6 (mcdm_full_rankings.csv), and Phase 7 (physics_validation_assam.csv) — no new PCM-selection decisions made here. Cross-phase cluster-identity precondition PASSED (fingerprint 3290_4_1795887094.023; medoid cross-check on all 4 clusters) — see this script's own console log for the full check.
+Pure aggregation of Phase 4 (cluster_profile_cards_assam.md), Phase 6 (mcdm_full_rankings.csv), and Phase 7 (physics_validation_assam.csv) — no new PCM-selection decisions made here. Cross-phase cluster-identity precondition PASSED (fingerprint 3294_4_1797702130.881; medoid cross-check on all 4 clusters) — see this script's own console log for the full check.
 
 ## Cross-cluster summary
 
@@ -38,11 +38,11 @@ Pure aggregation of Phase 4 (cluster_profile_cards_assam.md), Phase 6 (mcdm_full
 | T_noon_mean | 28.193 | 0.734 |
 | T_sunset_mean | 26.942 | 0.701 |
 | diurnal_gradient | 6.285 | 0.404 |
-| GHI_noon_mean | 647.441 | 17.260 |
-| GHI_sunset_mean | 8.093 | 1.466 |
+| GHI_noon_mean | 644.291 | 19.090 |
+| GHI_sunset_mean | 22.362 | 3.204 |
 | GHI_daily_kWh | 4.432 | 0.120 |
-| kt_noon_mean | 0.767 | 0.014 |
-| kt_noon_std | 0.227 | 0.013 |
+| kt_noon_mean | 0.763 | 0.014 |
+| kt_noon_std | 0.217 | 0.013 |
 | kt_daily_mean | 0.772 | 0.019 |
 | kt_daily_std | 0.202 | 0.001 |
 | SAI | 0.772 | 0.019 |
@@ -149,11 +149,11 @@ Pure aggregation of Phase 4 (cluster_profile_cards_assam.md), Phase 6 (mcdm_full
 | T_noon_mean | 28.632 | 0.241 |
 | T_sunset_mean | 27.137 | 0.235 |
 | diurnal_gradient | 6.306 | 0.338 |
-| GHI_noon_mean | 626.329 | 17.557 |
-| GHI_sunset_mean | 7.304 | 1.016 |
+| GHI_noon_mean | 624.476 | 16.734 |
+| GHI_sunset_mean | 24.378 | 3.725 |
 | GHI_daily_kWh | 4.258 | 0.074 |
-| kt_noon_mean | 0.753 | 0.020 |
-| kt_noon_std | 0.224 | 0.011 |
+| kt_noon_mean | 0.751 | 0.019 |
+| kt_noon_std | 0.217 | 0.013 |
 | kt_daily_mean | 0.773 | 0.009 |
 | kt_daily_std | 0.201 | 0.005 |
 | SAI | 0.773 | 0.009 |
@@ -260,11 +260,11 @@ Pure aggregation of Phase 4 (cluster_profile_cards_assam.md), Phase 6 (mcdm_full
 | T_noon_mean | 26.307 | 1.068 |
 | T_sunset_mean | 24.790 | 1.171 |
 | diurnal_gradient | 6.440 | 0.449 |
-| GHI_noon_mean | 591.617 | 21.306 |
-| GHI_sunset_mean | 7.680 | 1.381 |
+| GHI_noon_mean | 591.869 | 18.553 |
+| GHI_sunset_mean | 21.539 | 2.560 |
 | GHI_daily_kWh | 4.276 | 0.061 |
-| kt_noon_mean | 0.707 | 0.026 |
-| kt_noon_std | 0.219 | 0.008 |
+| kt_noon_mean | 0.707 | 0.022 |
+| kt_noon_std | 0.210 | 0.008 |
 | kt_daily_mean | 0.771 | 0.006 |
 | kt_daily_std | 0.201 | 0.004 |
 | SAI | 0.771 | 0.006 |
@@ -369,11 +369,11 @@ Pure aggregation of Phase 4 (cluster_profile_cards_assam.md), Phase 6 (mcdm_full
 | T_noon_mean | 26.946 | 1.294 |
 | T_sunset_mean | 26.082 | 1.612 |
 | diurnal_gradient | 5.828 | 0.186 |
-| GHI_noon_mean | 614.191 | 21.082 |
-| GHI_sunset_mean | 8.956 | 0.227 |
+| GHI_noon_mean | 605.543 | 18.877 |
+| GHI_sunset_mean | 18.332 | 1.486 |
 | GHI_daily_kWh | 3.961 | 0.166 |
-| kt_noon_mean | 0.740 | 0.026 |
-| kt_noon_std | 0.244 | 0.010 |
+| kt_noon_mean | 0.734 | 0.024 |
+| kt_noon_std | 0.235 | 0.011 |
 | kt_daily_mean | 0.696 | 0.027 |
 | kt_daily_std | 0.238 | 0.004 |
 | SAI | 0.696 | 0.027 |
