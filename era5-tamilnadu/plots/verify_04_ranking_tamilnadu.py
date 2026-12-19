@@ -9,7 +9,7 @@ from scipy.stats import spearmanr
 
 BASE    = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 TOPK    = os.path.join(BASE,"data","processed","pcm","mcdm_topk_by_cluster.csv")
-FULL    = os.path.join(BASE,"data","processed","pcm","mcdm_full_scores_by_cluster.csv")
+FULL    = os.path.join(BASE,"data","processed","pcm","mcdm_full_rankings.csv")
 OUT     = os.path.join(BASE,"data","plots","verify_ranking")
 os.makedirs(OUT, exist_ok=True)
 

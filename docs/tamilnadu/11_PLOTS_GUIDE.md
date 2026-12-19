@@ -82,7 +82,7 @@ Location: `data/processed/signatures/`
 | `signature_distributions.png` | Distributions of signature variables such as temperature, GHI, cloudiness, and humidity indices. | Skew, outliers, and the range of climate conditions passed into regime discovery. |
 | `point_signature_map.png` | Spatial maps of mean GHI and monsoon-related signature indices. | Geographic gradients in solar resource and monsoon behavior that may explain different climate regimes. |
 
-Interactive equivalents are written directly by `04b_climate_signature.py` to `outputs/`: `signature_correlation_heatmap.html`, `signature_distributions.html`, `signature_point_map.html`. (The old `data/plots/signatures/interactive/{A_signature_layers,B_correlation,C_distributions,D_scatter_matrix}.html` path was dead output from `04d_signature_interactive.py`, deleted 2026-09-08 — `04b` never wrote there itself; that stale directory was removed 2026-09-16.)
+Interactive equivalents are written directly by `04b_climate_signature.py` to `data/plots/signatures/`: `signature_correlation_heatmap.html`, `signature_distributions.html`, `signature_point_map.html`. (The old `data/plots/signatures/interactive/{A_signature_layers,B_correlation,C_distributions,D_scatter_matrix}.html` path was dead output from `04d_signature_interactive.py`, deleted 2026-09-08 — `04b` never wrote there itself; that stale directory was removed 2026-09-16.)
 
 The signature stage also derives `Tm_target` and `L_required`. Current sizing uses a 300 L/day draw and `SHARE_PCM=0.5`; the generated `L_required` values are run-specific and should be read from the signature or feasibility CSV rather than inferred from a plot.
 
