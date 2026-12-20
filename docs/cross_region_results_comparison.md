@@ -1,5 +1,8 @@
 # Cross-Region Results Comparison: Rajasthan, Tamil Nadu, Uttarakhand, Assam
 
+> **Assam out of date (2026-12-20):** Assam Objective 1 was rebuilt on 2026-11-28 with the verified Rajasthan/Tamil Nadu pipeline (K = 4, 80 points, full MCDM and Monte Carlo) and re-run on 2026-12-20. The current description and numbers are in `era5-assam/README.md` and `era5-assam/docs/`. The Assam rows and columns below (dated 2026-10-25) are out of date; the other states are unchanged.
+
+
 Objective 1 results for the four states, side by side. Every number below is
 read from the state's pipeline outputs dated 2026-10-25 (the latest full run);
 the source file is given under each table so any value can be traced. Values

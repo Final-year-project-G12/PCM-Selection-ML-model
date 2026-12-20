@@ -20,7 +20,7 @@
 | — | Reproducibility and every code change from the reference | `run_all_assam_v2.py` | [13](13_REPRODUCIBILITY_AND_CODE_CHANGES.md) |
 
 ## Headline results
-- **4 climate regimes** (diagonal GMM on 34 standardized signature features, K chosen by the Rajasthan/Tamil Nadu rule): silhouette 0.336, bootstrap ARI 0.575, 10-seed stability 0.93; unchanged by the 2026-11-28 hour-alignment fix of `02_combine`.
+- **4 climate regimes** (diagonal GMM on 34 standardized signature features, K chosen by the Rajasthan/Tamil Nadu rule): silhouette 0.297, bootstrap ARI 0.675 (20 Dec 2026 re-run), 10-seed stability 0.93 (28 Nov run, not recomputed); unchanged by the 2026-11-28 hour-alignment fix of `02_combine`.
   - C0 Southern Assam / Barak (21 points)
   - C1 Lower Brahmaputra valley (30)
   - C2 Central north-bank band (16)

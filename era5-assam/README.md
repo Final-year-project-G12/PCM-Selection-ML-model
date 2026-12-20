@@ -38,7 +38,7 @@ Every change to ported code is listed in `docs/13_REPRODUCIBILITY_AND_CODE_CHANG
 | 3: Upper Assam, cloudiest, lowest solar resource | 13 | 4.0 | 27.3 N, 94.9 E | 24.7 | 3.96 | 0.696 | 7.0 % | 91.6 | 393 | ASP_0045 |
 
 - **Charging ceiling** (Tm_target_capped_C): 49.4–49.8 °C in every cluster.
-- **K selection:** K=4 by the Rajasthan / Tamil Nadu rule (silhouette 0.336, bootstrap ARI 0.575, 10-seed stability 0.93). Uttarakhand's criteria also give K=4.
+- **K selection:** K=4 by the Rajasthan / Tamil Nadu rule (silhouette 0.297, bootstrap ARI 0.675; 10-seed stability 0.93 is from the 28 Nov run and was not recomputed after the 20 Dec re-run). Uttarakhand's criteria also give K=4.
 
 ### PCM recommendation
 | Cluster | Feasible PCMs (κ = 0.4) | Consensus Top-3 | Monte-Carlo Top-3 % | Physics solar-fraction rank of Top-3 |

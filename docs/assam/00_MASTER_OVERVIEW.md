@@ -1,5 +1,8 @@
 # 00 — Master Overview: ERA5 Assam Climate → PCM Selection Pipeline
 
+> **Superseded (2026-12-20):** Assam Objective 1 was rebuilt on 2026-11-28 with the verified Rajasthan/Tamil Nadu pipeline (K = 4, 80 points, full MCDM and Monte Carlo) and re-run on 2026-12-20. The current description and numbers are in `era5-assam/README.md` and `era5-assam/docs/`. This file is kept as a historical record of the earlier chain.
+
+
 ## Corrections applied 2026-11-10
 
 Source: `.claude/Objective_1_and_Objective_2_corrected_methodology_.docx`, each item checked against the file named. **Documentation and comments only:** no pipeline was re-run and no result file changed. Assam is the **legacy** O1 variant (its own 11-phase pipeline); it is not on the Rajasthan method.

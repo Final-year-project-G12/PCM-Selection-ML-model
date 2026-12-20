@@ -11,9 +11,9 @@ The same pipeline is run separately for four Indian states. Each state has its o
 | `era5-rajasthan/` | Rajasthan | `run_all_rajasthan.py` |
 | `era5-tamilnadu/` | Tamil Nadu | `run_all_tamilnadu.py` |
 | `era5-uttarakhand/` | Uttarakhand | `run_all_uttarakhand.py` |
-| `era5-assam/` | Assam | `run_all_assam.py` |
+| `era5-assam/` | Assam | `run_all_assam_v2.py` |
 
-Current state (2026-11-15): all four states run end to end. Rajasthan, Tamil Nadu and Assam use K = 3 climate regimes; Uttarakhand uses K = 4 (final, 2026-11-13) on a 50 °C delivery basis. Each state's own `README.md` and `docs/<state>/` hold the exact numbers, and Tamil Nadu's `docs/CORRECTIONS.md` records what changed after the methodology fixes of 2026-11-10.
+Current state (2026-12-20): all four states run end to end. Rajasthan and Tamil Nadu use K = 3 climate regimes; Uttarakhand (final 2026-11-13) and Assam (rebuilt 2026-11-28, re-run 2026-12-20) use K = 4 on a 50 °C delivery basis. Each state's own `README.md` and `docs/<state>/` hold the exact numbers, and Tamil Nadu's `docs/CORRECTIONS.md` records what changed after the methodology fixes of 2026-11-10.
 
 Objective 2 (`../OBJECTIVE2/Objective---2/`) reads this repo's outputs, so file names under each state's `data/processed/` and `outputs/` folders should not be renamed casually.
 
@@ -38,7 +38,7 @@ Every state follows the same numbered stages. Script names carry the stage numbe
 
 States differ in places, and each runner's docstring explains why:
 
-- **Assam** keeps two Phase 5–8 chains (a historical K=4 chain and the final K=3 `_final` chain) and adds Phase 10–11 validation and consolidation scripts.
+- **Assam** uses the single verified Rajasthan/Tamil Nadu pipeline with its own design basis (50 °C delivery, 6 K approach) and an hour-alignment fix in `02_combine_assam.py`; the old two-chain K=3/K=4 layout was removed on 2026-11-28 (restorable from commit `96edbca`).
 - **Uttarakhand** runs `09b_monte_carlo_stability.py` as a separate step and `07b_charging_feasibility.py` as an optional one.
 - **Rajasthan** has extra post-Phase-6 sensitivity scripts.
 

@@ -1,5 +1,8 @@
 # ASSAM — FULL PIPELINE (Consolidated, Code-Grounded)
 
+> **Superseded (2026-12-20):** Assam Objective 1 was rebuilt on 2026-11-28 with the verified Rajasthan/Tamil Nadu pipeline (K = 4, 80 points, full MCDM and Monte Carlo) and re-run on 2026-12-20. The current description and numbers are in `era5-assam/README.md` and `era5-assam/docs/`. This file is kept as a historical record of the earlier chain.
+
+
 > **Correction (2026-09-14 re-audit against current code):** this document was written
 > 2026-09-05/07 and describes the pipeline as it stood then — a preliminary **K=4, 128-point**
 > clustering with a 25-row `pcm_database_assam.csv`, before the pipeline was locked to its current

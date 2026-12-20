@@ -17,18 +17,18 @@
 
 | K | BIC | Silhouette | DB | CH | Bootstrap ARI | In band |
 |---|---|---|---|---|---|---|
-| 2 | 5819 | 0.357 | 1.07 | 28.6 | 0.372 | no (> 0.35) |
-| 3 | 5087 | 0.235 | 1.62 | 25.1 | 0.392 | yes |
-| **4** | **4620** | **0.336** | **1.09** | **30.9** | **0.575** | **yes → chosen (tier 1)** |
-| 5 | 4171 | 0.309 | 1.09 | 31.0 | 0.701 | yes (outside the 2–4 range) |
-| 8 | 2989 | 0.337 | 1.10 | 31.4 | 0.679 | yes |
-| 12 | 755 | 0.290 | 1.04 | 23.8 | 0.567 | yes |
+| 2 | 5833 | 0.359 | 1.07 | 28.9 | 0.413 | no (> 0.35) |
+| 3 | 5093 | 0.238 | 1.60 | 25.6 | 0.432 | yes |
+| **4** | **4549** | **0.297** | **1.31** | **31.5** | **0.675** | **yes → chosen (tier 1)** |
+| 5 | 4169 | 0.301 | 1.10 | 30.8 | 0.678 | yes (outside the 2–4 range) |
+| 8 | 2978 | 0.341 | 1.10 | 31.6 | 0.701 | yes |
+| 12 | 1126 | 0.353 | 0.86 | 25.5 | 0.652 | no (> 0.35) |
 
 - BIC decreases across the whole range, with no interior minimum (diagonal GMM, 34 features, 80 points), so BIC cannot choose K. This matches Rajasthan.
 - Full table: `data/processed/bic_selection_assam.csv`.
 - **Labels:** relabelled by ascending mean latitude, so cluster 0 is the southernmost.
 - **Robustness:**
-  - K=4 is the most seed-stable K in 2–5 (10-seed ARI 0.928);
+  - K=4 is the most seed-stable K in 2–5 (10-seed ARI 0.928, from the 28 Nov run, not recomputed after the 20 Dec re-run);
   - Uttarakhand's criteria (Davies–Bouldin, Calinski–Harabasz, seed stability, silhouette 0.15–0.40) also give 4;
   - the partition does not change under 60 °C / 7 K design constants.
 
