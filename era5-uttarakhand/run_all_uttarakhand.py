@@ -67,11 +67,12 @@ failure since every later stage reads an earlier stage's output, EXCEPT
                                        what 05 clusters
   5.  05_cluster_uttarakhand.py       — Phase 4: GMM clustering ->
                                        cluster_profiles_uttarakhand.csv
-                                       (K_FINAL is a manual choice you
-                                       make by editing the script after
-                                       reading bic_selection_uttarakhand.csv
-                                       — this runner just runs whatever
-                                       K_FINAL is currently set to)
+                                       (K is picked automatically by a
+                                       rank-sum vote over silhouette / DB /
+                                       CH, see k_vote_uttarakhand.csv;
+                                       set K_OVERRIDE in that script to
+                                       force a value — this runner passes
+                                       no --k flag)
   6.  06_build_pcm_database.py      — Phase 5: builds the PCM candidate
                                        database -> pcm_database_
                                        uttarakhand.csv (see KNOWN GAP above)

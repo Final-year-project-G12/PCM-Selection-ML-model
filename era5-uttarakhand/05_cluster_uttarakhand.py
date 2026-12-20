@@ -49,6 +49,7 @@ HOW TO RUN:
   python 05_cluster_uttarakhand.py
 """
 
+import argparse
 import warnings
 warnings.filterwarnings("ignore")
 
@@ -70,20 +71,54 @@ OUT_DIR = PROCESSED_DIR / "clustering"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 K_CANDIDATES = list(range(2, 11))     # smaller state -> smaller upper bound than the 4-state script
-# K_FINAL = 4, chosen from bic_selection_uttarakhand.csv (45 points, 24 z-features, diag GMM):
-#   K=4 has the best Davies-Bouldin (0.935) and Calinski-Harabasz (28.9) of K=2..10 and a
-#   silhouette (0.362) tied with the best; K=5 is worse on all three (0.279 / 1.351 / 24.8).
-#   K=4 is also the most seed-stable (mean pairwise ARI 0.95 over 10 seeds vs 0.82 at K=5,
-#   0.87 at K=3). BIC is not used: it falls monotonically to K=10 because diag-GMM
-#   overfits 45 points, so it never reaches a minimum.
-K_FINAL = 4                            # <-- set after reviewing bic_selection_uttarakhand.csv, re-run
+# K selection is AUTOMATIC by default (see select_k() below): among K values whose
+# silhouette lies in the accept band, each K is ranked on silhouette (higher better),
+# Davies-Bouldin (lower better) and Calinski-Harabasz (higher better); the K with the
+# lowest rank-sum wins, ties going to the smaller K (parsimony). BIC is reported but
+# NOT used: with 45 points and 24 z-features the diag-GMM BIC falls monotonically to
+# K=10 (overfitting), so it never reaches a minimum.
+# On the current data this picks K=4 (best DB 0.935 and CH 28.9, silhouette 0.362
+# within 0.004 of the best); K=4 is also the most seed-stable (mean pairwise ARI 0.95
+# over 10 seeds vs 0.82 at K=5, 0.87 at K=3).
+#
+# MANUAL OVERRIDE: set K_OVERRIDE to an integer here, or run
+#   python 05_cluster_uttarakhand.py --k 5
+# (the command-line flag wins over K_OVERRIDE). Leave both unset for automatic selection.
+K_OVERRIDE = None
 SILHOUETTE_ACCEPT_LO, SILHOUETTE_ACCEPT_HI = 0.15, 0.40   # single-state band is a bit wider than
                                                             # the 4-state 0.15-0.35 (no artificial
                                                             # between-state gaps inflating it here)
 RANDOM_STATE = 42
 
 
+def select_k(k_table):
+    """Rank-sum vote over silhouette / Davies-Bouldin / Calinski-Harabasz.
+
+    Only K values inside the silhouette accept band are eligible (all K if none
+    are). Returns (best_k, scored_table)."""
+    t = k_table.dropna(subset=["silhouette", "davies_bouldin", "calinski_harabasz"]).copy()
+    eligible = t[t["in_accept_band"].astype(bool)]
+    if len(eligible):
+        t = eligible
+    t["rank_silhouette"] = t["silhouette"].rank(ascending=False, method="min")
+    t["rank_davies_bouldin"] = t["davies_bouldin"].rank(ascending=True, method="min")
+    t["rank_calinski_harabasz"] = t["calinski_harabasz"].rank(ascending=False, method="min")
+    t["rank_sum"] = t[["rank_silhouette", "rank_davies_bouldin",
+                       "rank_calinski_harabasz"]].sum(axis=1)
+    t = t.sort_values(["rank_sum", "k"])
+    return int(t.iloc[0]["k"]), t
+
+
+def parse_args():
+    ap = argparse.ArgumentParser(description="Phase 4 GMM clustering, Uttarakhand")
+    ap.add_argument("--k", type=int, default=None,
+                    help="Force this number of clusters (overrides automatic selection "
+                         "and K_OVERRIDE).")
+    return ap.parse_args()
+
+
 def main():
+    args = parse_args()
     print("=" * 68)
     print("  Phase 4 — Climate Regime Clustering (Gaussian Mixture) — Uttarakhand only")
     print("=" * 68)
@@ -145,8 +180,20 @@ def main():
     if len(in_band):
         print(f"  K values in the {SILHOUETTE_ACCEPT_LO}-{SILHOUETTE_ACCEPT_HI} silhouette band: "
               f"{in_band['k'].tolist()}")
-    print(f"  K_FINAL is currently {K_FINAL} at the top of this script — "
-          f"update after reviewing this table, then re-run.")
+
+    auto_k, vote = select_k(k_table)
+    vote.to_csv(OUT_DIR / "k_vote_uttarakhand.csv", index=False)
+    print("\n  Automatic K selection (rank-sum of silhouette / DB / CH, lower is better):")
+    print(vote[["k", "rank_silhouette", "rank_davies_bouldin",
+                "rank_calinski_harabasz", "rank_sum"]].to_string(index=False))
+    print(f"  Saved: {OUT_DIR / 'k_vote_uttarakhand.csv'}")
+    if args.k is not None:
+        K_FINAL, k_source = args.k, "manual override (--k)"
+    elif K_OVERRIDE is not None:
+        K_FINAL, k_source = int(K_OVERRIDE), "manual override (K_OVERRIDE)"
+    else:
+        K_FINAL, k_source = auto_k, "automatic"
+    print(f"  Automatic pick: K={auto_k}  |  Using K={K_FINAL} ({k_source})")
 
     # Reported comparison against K-Means, same purpose as the 4-state
     # script: answers the "why not K-Means" question with a number instead

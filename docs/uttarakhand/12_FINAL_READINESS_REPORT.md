@@ -187,7 +187,7 @@ readiness verdict for the `era5-uttarakhand/` pipeline.
     terms, not 5, and wind is no longer double-weighted.
 
 13. **No canonical cluster relabelling.** Cluster IDs come straight from `fit_predict` and are
-    stable only because `random_state=42` is fixed. Any change to the signature matrix, `K_FINAL`
+    stable only because `random_state=42` is fixed. Any change to the signature matrix, the selected K
     or the sklearn version can permute them and silently invalidate the `cluster_id`-keyed joins in
     `07`, `08` and `09` — none of which verify provenance.
 
