@@ -19,7 +19,7 @@ table below is kept for phase-by-phase context, not as an open TODO list.
 | 1. Data Collection | ERA5 + NASA POWER, 45 population-weighted Uttarakhand points, 3 sun-events/day, 10 years | **Done.** Points confirmed (`00a_build_population_grid.py`, ~87.5% population coverage); `02_combine_uttarakhand.py` produces `climate_uttarakhand_points.csv` (493,155 rows, 100% ERA5/POWER coverage). |
 | 2. Preprocessing & QC | 13-step sequence + Tier-2 daily-integral repair | **Done.** `02b_build_daily_aggregates.py` confirmed (45/45 points, 164,385 point-days). `04_preprocess_uttarakhand.py` run — `qc_report.txt` ends 5/5 checks PASS, 489,105 rows, 0 NaN/duplicates. |
 | 3. Climate Signature | 2-tier ~18-index vector per point, Tm_target/L_required, PCA, standardization | **Done.** `04b_climate_signature.py` run (Tier1+Tier2 merge, 45/45 Tier-2 coverage). PCA: 2 components, 90.7%/6.8% variance, `elevation_m` loads a balanced ~0.37 on PC1. |
-| 4. Climate Regime Clustering | GMM, BIC-selected K, silhouette sanity | **Done.** `05_cluster_uttarakhand.py` run, **K_FINAL=4** (re-chosen from 5 in 2026-10: best Davies-Bouldin/Calinski-Harabasz of K=2..10, tied-best silhouette, most stable across seeds and subsamples; K=5 was worse on all three), silhouette=0.362 (in the expected 0.15-0.40 band for 45 points — see `README_PREPROCESSING.md` for why higher isn't better here). Cluster sizes: 10/23/9/3, ordered warm plains → high Himalaya. |
+| 4. Climate Regime Clustering | GMM, BIC-selected K, silhouette sanity | **Done.** `05_cluster_uttarakhand.py` run, **K=4**, auto-selected since 2026-12 by a rank-sum vote (re-chosen from 5 in 2026-10: best Davies-Bouldin/Calinski-Harabasz of K=2..10, tied-best silhouette, most stable across seeds and subsamples; K=5 was worse on all three), silhouette=0.362 (in the expected 0.15-0.40 band for 45 points — see `README_PREPROCESSING.md` for why higher isn't better here). Cluster sizes: 10/23/9/3, ordered warm plains → high Himalaya. |
 | 5. Feasibility Filtering | Hard-filter PCM database per cluster | **Done.** `06_build_pcm_database.py` (55 candidates: 31 manufacturer + 24 literature) + `07_feasibility_filter.py` — all 4 clusters HIGH survivor count (29/29/29/30). |
 | 6. Multi-Criteria Ranking | TOPSIS + GRA minimum, entropy+AHP weights, Gaussian Tm fitness transform, Borda consensus | **Done.** `08_mcdm_ranking.py` run — Kendall's W 0.78-0.84 per cluster. After the 2026-09 bug-fix round below, the high-elevation cluster genuinely differentiates: Cluster 3's regime-capped Tm_target (55.2C) makes PureTemp 53 its consensus #1, not PureTemp 58 (the pick in Clusters 0-2; Clusters 0 and 1 rank identically) — the earlier "same PCM everywhere" was a real bug (07b's regime cap), not a finding. |
 | 7. Physics-Based Validation | Grey-box lumped enthalpy tank model, Spearman rho vs. MCDM rank | **Done, but see the RESOLVED note below — the "92% in benchmark band" figure was itself a bug artifact and is no longer accurate.** Current, bug-fixed result: 0% of simulations land in the published 54-84% solar-fraction band (actual: ~15-19% across clusters). |
@@ -51,12 +51,13 @@ table below is kept for phase-by-phase context, not as an open TODO list.
    the elevation note near the end of this doc and in
    `README_PREPROCESSING.md`) — real per-point elevation now feeds this,
    not a proxy.
-6. `python 05_cluster_uttarakhand.py` — Phase 4. Look at
-   `bic_selection_uttarakhand.csv`, pick K where silhouette lands in the
-   0.15-0.40 band (not higher — see the script's own comments on why;
-   with only 45 points a high silhouette is *more* likely to mean an
-   over-simple signature than a genuinely crisp regime split). Set
-   `K_FINAL` at the top of the script, re-run once.
+6. `python 05_cluster_uttarakhand.py` — Phase 4. K is picked
+   automatically: among K values whose silhouette lands in the 0.15-0.40
+   band (not higher — see the script's own comments on why; with only 45
+   points a high silhouette is *more* likely to mean an over-simple
+   signature than a genuinely crisp regime split), the lowest rank-sum over
+   silhouette / Davies-Bouldin / Calinski-Harabasz wins. Check
+   `k_vote_uttarakhand.csv`; force a K with `--k N` or `K_OVERRIDE`.
 7. In parallel: build/extend the PCM property database. Target the
    **42-70 C melting band** (this is the v3.0-corrected band, derived
    from the corrected Tm_target rule — not a state-specific number, it
@@ -164,7 +165,7 @@ Run order for what's left:
 python 04_preprocess_uttarakhand.py   # if not already confirmed run
 python 04c_postprocess_plots.py
 python 04b_climate_signature.py
-python 05_cluster_uttarakhand.py      # set K_FINAL after reviewing bic_selection_uttarakhand.csv, re-run
+python 05_cluster_uttarakhand.py      # K auto-selected (see k_vote_uttarakhand.csv); --k N to override
 python 06_build_pcm_database.py       # edit INPUT_CSV path at the top first
 python 07_feasibility_filter.py
 python 08_mcdm_ranking.py

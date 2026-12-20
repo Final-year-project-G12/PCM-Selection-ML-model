@@ -120,8 +120,9 @@ noon, sunset) rather than a uniform grid on fixed clock hours."
    (Tier 1 sun-event proxies + Tier 2 true daily integrals), plus 5 interaction terms and a PCA of
    the correlated temperature/elevation block (`04b_climate_signature.py`).
 5. Clusters the 45 points into climate regimes with a **Gaussian Mixture Model, diagonal
-   covariance, K_FINAL = 4** (`05_cluster_uttarakhand.py`; re-chosen from 5 in 2026-10 — see
-   `06_PHASE_4_AUDIT.md` "Choice of K").
+   covariance, K = 4** (`05_cluster_uttarakhand.py`; re-chosen from 5 in 2026-10, and since 2026-12
+   picked automatically by a rank-sum vote over silhouette / DB / CH — see `06_PHASE_4_AUDIT.md`
+   "Choice of K").
 6. Screens a **55-row PCM property database** against each regime's `Tm_target` / `L_required`
    (`06_build_pcm_database.py`, `07_feasibility_filter.py`, with `07b_charging_feasibility.py`'s
    regime-dependent Tm cap now materially lowering the target for 2 of the 4 clusters), then ranks
@@ -229,7 +230,7 @@ FIGURE / VERIFICATION LAYER (not part of the numbered phase chain)
 | 2 QA — Raw checks | `03`, `03b`, `03b_agreement_analysis` | **RUN** | Noon peaks GHI (timezone check passes); post-fix ERA5-vs-POWER GHI cross-source agreement: **MBE = +19.6 W/m², r = 0.759**, decision branch **QUANTILE_MAP** (before the deaccumulation fix this was MBE = −602 W/m², r = −0.03, branch MANUAL_REVIEW) |
 | 2 — Preprocessing & QC | `04`, `04c` ×2 | **RUN** | 493,155 -> **489,105 rows** (99.2 % retention); 37 -> 90 columns; 0 residual NaN; `qc_report.txt` 5/5 checks PASS |
 | 3 — Climate Signature | `04b`, `04d` | **RUN** | `Tm_target` fixed at **57 °C** for every point (50 + 7, indirect-system rule); PCA temperature/elevation block now uses real `elevation_m` (balanced ~0.37 loading on PC1, which explains 90.7% of variance) instead of the old pressure-derived `elev_proxy` (which had an outsized, unexplained −0.33/0.59 loading) |
-| 4 — Regime Clustering | `05`, `05b` | **RUN** | **K_FINAL = 4** (was 5 until 2026-10), GMM **diagonal** covariance; sizes **10 / 23 / 9 / 3** (Clusters 0–3); silhouette **0.362**, DB 0.935, CH 28.9 — best DB/CH of K = 2…10 and most stable; regimes ordered by temperature/elevation (~24.7 °C / 320 m → ~13.8 °C / 2,220 m) |
+| 4 — Regime Clustering | `05`, `05b` | **RUN** | **K = 4**, chosen automatically since 2026-12 (was 5 until 2026-10), GMM **diagonal** covariance; sizes **10 / 23 / 9 / 3** (Clusters 0–3); silhouette **0.362**, DB 0.935, CH 28.9 — best DB/CH of K = 2…10 and most stable; regimes ordered by temperature/elevation (~24.7 °C / 320 m → ~13.8 °C / 2,220 m) |
 | 5 — Feasibility Filtering | `06`, `07` (`07b`) | **RUN** | 55-candidate database; melting window [52, 65] °C; **29/29/29/30 candidates survive in Clusters 0–3** — `07b`'s regime cap lowers `Tm_target` for Clusters 2 (56.51 °C) and 3 (55.16 °C), but only Cluster 3's survivor set changes |
 | 6 — MCDM Ranking | `08` | **RUN** | Four-method stack — TOPSIS + GRA + PROMETHEE II + VIKOR + Borda consensus; Top-1 is **PureTemp 58** in Clusters 0/1/2 (Clusters 0 and 1 rank identically; Cluster 2 has a VIKOR compromise set) and **PureTemp 53** in Cluster 3 (high Himalaya); Kendall's W ranges 0.782–0.842 per cluster |
 | 6b — Monte Carlo Stability | `09b_monte_carlo_stability.py` | **RUN** | 2,000 draws/cluster; `n-Octacosane (C28)` has the highest Top-3-inclusion probability in every cluster (36.4%–39.3%); best Top-1 retention 16.3%–18.6% — lower than other states because Uttarakhand's feasible pool (29–30 candidates/cluster) is much larger and more homogeneous |
@@ -263,7 +264,7 @@ FIGURE / VERIFICATION LAYER (not part of the numbered phase chain)
 | Accumulated-field handling | `deaccumulate()` — now a pass-through returning ERA5's per-step (already-hourly) value directly; the old `diff()`-against-prior-hour logic assumed a since-reset accumulation convention ERA5 does not actually use here, and was deflating GHI ~10x | `02_combine_uttarakhand.py` |
 | `Tm_target` | Constant **57 °C** (`T_DELIVERY_C = 50` + `DT_APPROACH_C = 7`) for every point; regime-capped downward for Clusters 2 (56.51 °C) and 3 (55.16 °C) by `07b_charging_feasibility.py` | `04b_climate_signature.py`; `07b_charging_feasibility.py` |
 | GMM covariance | **`diag`** (diagonal) — deliberately not `full`, to avoid overfitting a high-dimensional covariance with only 45 samples | `05_cluster_uttarakhand.py` |
-| K_FINAL | **4** (was 5 until 2026-10) | `05_cluster_uttarakhand.py` |
+| K | **4**, automatic rank-sum vote since 2026-12 (was 5 until 2026-10); override with `K_OVERRIDE` / `--k` | `05_cluster_uttarakhand.py` |
 | Silhouette accept band | 0.15 – 0.40 (widened from the 4-state 0.15 – 0.35); the actual run scores **0.362** | `05_cluster_uttarakhand.py` |
 | PCM database size | **55 rows** (31 manufacturer + 24 literature) | `06_build_pcm_database.py`; verified against the CSV |
 | MCDM methods | **TOPSIS + GRA + PROMETHEE II + VIKOR** (four methods) | `08_mcdm_ranking.py` |
@@ -365,7 +366,7 @@ what the Uttarakhand pipeline demonstrably does.
 | 1 — Data Collection | Population-weighted sampling | 45 points, 87.5 % coverage target, 10,475,711 people, ERA5-lattice-aligned, sun-event-aligned | **Delivered** |
 | 2 — Combine + Tier-2 | Two independent sources cross-checked | ERA5 + NASA POWER at identical points/instants; full agreement statistics computed | **Delivered, but the disagreement is never acted upon** |
 | 3 — Climate Signature | Two-tier signature (sun-event + true daily integral) | 18 indices; Tier-2 canonical where available; PCA on the thermodynamic block only | **Delivered — and it insulated the clustering matrix from the pipeline's largest data defect** |
-| 4 — Regime Clustering | Discovered regimes, not hand-picked zones | GMM **diagonal** covariance, K = 4 by manual selection from a BIC/silhouette/DB/CH table; lat/lon excluded | **Delivered** — clusters are spatially coherent and elevation-ordered without clustering on geography (silhouette 0.362). Stability checked once by hand (subsample ARI 0.91), not in the pipeline; no external classification |
+| 4 — Regime Clustering | Discovered regimes, not hand-picked zones | GMM **diagonal** covariance, K = 4 by automatic rank-sum vote over silhouette/DB/CH (manual override available); lat/lon excluded | **Delivered** — clusters are spatially coherent and elevation-ordered without clustering on geography (silhouette 0.362). Stability checked once by hand (subsample ARI 0.91), not in the pipeline; no external classification |
 | 5 — Feasibility Filtering | Corrected 42–70 °C SWH-specific PCM band | Band enforced; melting window [52, 65] °C at `Tm_target = 57` (regime-capped to 56.51/55.16 for Clusters 2/3) | **Delivered, with one filter still a documented no-op.** Corrosion veto is now implemented (2026-09) — the database DOES carry `corrosion_class` data (assigned in `06`), it's just that all 55 current candidates are organic (`low_organic`), so the veto has nothing to reject yet; it activates automatically once an inorganic candidate is added. The 5th-percentile-day charging-feasibility filter is still unimplemented (needs a daily GHI percentile per cluster). Regime-capping differentiates Cluster 3's survivor set (29/29/29/30) |
 | 6 — MCDM Ranking | Top-3 with explicit method-agreement reporting | TOPSIS + GRA + PROMETHEE II + VIKOR, entropy/AHP weights, Gaussian Tm fitness, Borda, Kendall's W | **Delivered** — four independent methods, Kendall's W 0.782–0.842 per cluster, VIKOR now correctly reports compromise sets (Clusters 2 and 3) instead of false single winners |
 | 7 — Physics Validation | Ranking compared with a physics model (not "physics-validated") | Backward-Euler grey-box lumped-enthalpy tank model (`10_physics_validation.py`), Spearman rho of consensus rank vs. simulated solar fraction per cluster | **Delivered; agreement weak and not statistically significant, so predictive validity was not established** — 0% of simulations land in the 54–84% literature benchmark band (actual ~12–20%); per-cluster rho ranges −0.338 to +0.105, n = 20, all p >= 0.14. This is a genuine finding once two solver bugs were fixed (and later a Phase 3/Phase 7 sizing inconsistency reconciled — see `09_PHASE_7_AUDIT.md`), not evidence the model is broken |
@@ -3010,10 +3011,17 @@ reason." See "Soft membership" below for what this fixes in practice.
 
 ```python
 K_CANDIDATES = list(range(2, 11))                       # K = 2 … 10
-K_FINAL      = 4                                        # set manually after review (was 5 until 2026-10)
+K_OVERRIDE   = None                                     # None -> automatic K selection (2026-12)
 SILHOUETTE_ACCEPT_LO, SILHOUETTE_ACCEPT_HI = 0.15, 0.40
 RANDOM_STATE = 42
 ```
+
+**K is no longer a hand-edited constant (changed 2026-12).** The script picks K itself with a
+rank-sum vote (see "Choice of K" below). Before 2026-12 it used `K_FINAL = 4`, set by hand after
+reading the metrics table. There is still a manual override for sensitivity checks: set
+`K_OVERRIDE` at the top of the script, or run `python 05_cluster_uttarakhand.py --k N`. The
+command-line flag wins over `K_OVERRIDE`. The run log prints the K actually used and where it came
+from, e.g. `Automatic pick: K=4  |  Using K=4 (automatic)`.
 
 The 0.15–0.40 band is explicitly wider than the 0.15–0.35 band used by the four-state script, with
 the reason given inline: "no artificial between-state gaps inflating it here."
@@ -3091,6 +3099,37 @@ rests on the other evidence:
   adjusted Rand index against the full-data labels is mean 0.91 / 10th percentile 0.69 for K = 4,
   vs 0.85 / 0.35 for K = 3 and 0.66 / 0.54 for K = 5.
 
+#### Automatic selection rule (2026-12)
+
+`select_k()` in `05_cluster_uttarakhand.py` turns the reasoning above into a fixed rule:
+
+1. Only K values whose silhouette is inside the 0.15–0.40 accept band are eligible (all of them
+   here; if none were, every K would be eligible).
+2. Each eligible K is ranked on silhouette (higher is better), Davies-Bouldin (lower is better) and
+   Calinski-Harabasz (higher is better).
+3. The three ranks are summed. The lowest sum wins; a tie goes to the smaller K.
+
+BIC is not used, for the reason given above. The vote is written to `k_vote_uttarakhand.csv`:
+
+| K | Silhouette rank | DB rank | CH rank | Rank sum |
+|---|---|---|---|---|
+| **4** | 3 | **1** | **1** | **5** |
+| 9 | 1 | 2 | 5 | 8 |
+| 10 | 2 | 3 | 6 | 11 |
+| 7 | 4 | 5 | 4 | 13 |
+| 6 | 6 | 7 | 3 | 16 |
+| 8 | 5 | 4 | 7 | 16 |
+| 5 | 8 | 9 | 2 | 19 |
+| 3 | 7 | 8 | 8 | 23 |
+| 2 | 9 | 6 | 9 | 24 |
+
+The rule selects **K = 4**, the same K as the earlier manual choice, so the clustering and every
+downstream result are unchanged. The seed and subsample stability checks above are not part of the
+rule; they remain supporting evidence for K = 4.
+
+What is still fixed by hand is the rule itself: the K = 2…10 range, the 0.15–0.40 band and equal
+weight for the three metrics.
+
 So K = 4 is the most internally consistent and the most stable choice for this data. That
 Uttarakhand gets one more regime than the other states (K = 3) is consistent with its far larger
 climatic range (~25 °C plains to ~14 °C high Himalaya, ~320 m to ~2,200 m mean elevation); K is
@@ -3099,6 +3138,7 @@ chosen per state from its own data, not fixed across states.
 ### Final fit and outputs
 
 ```python
+K_FINAL      = --k flag, else K_OVERRIDE, else auto_k   # = 4 (automatic)
 k_final_safe = min(K_FINAL, len(X) - 1)      # = 4
 gmm_final    = GaussianMixture(4, covariance_type="diag", random_state=42, n_init=10)
 hard_labels  = gmm_final.fit_predict(X)
@@ -3109,6 +3149,7 @@ soft_probs   = gmm_final.predict_proba(X)
 |---|---|
 | `bic_selection_uttarakhand.csv` | K = 2…10 × {BIC, silhouette, DB, CH, in_accept_band} |
 | `kmeans_comparison_uttarakhand.csv` | K = 2…10 × K-Means silhouette |
+| `k_vote_uttarakhand.csv` | eligible K × {metrics, rank_silhouette, rank_davies_bouldin, rank_calinski_harabasz, rank_sum}, sorted best first (added 2026-12) |
 | `cluster_assignments_uttarakhand.csv` | `point_id, lat, lon, population, cluster_id, max_membership_prob, prob_cluster0…3` |
 | `cluster_profiles_uttarakhand.csv` | one row per cluster: `cluster_id, n_points, total_population_covered`, plus the **population-weighted mean** of every non-`_z` numeric signature column |
 | `data/plots/clustering/cluster_map.png` | lon/lat scatter coloured by `cluster_id`, annotated `C0…C3` |
@@ -3233,7 +3274,7 @@ signature, not a better result. Only Cluster 1 (the large mid-hill cluster) has 
 | `sklearn_version` recorded in outputs | **Not implemented.** |
 | Canonical cluster relabelling (e.g. by ascending latitude) | **Not implemented.** Cluster IDs come straight from `GaussianMixture.fit_predict` and are stable only because `random_state=42` is fixed. |
 | External climate classification (Köppen-Geiger, NBC/ECBC) | **Not implemented.** The K = 4 partition rests entirely on internal statistics. |
-| Automatic K selection | **Not implemented by design** — `K_FINAL` is a manually edited constant, and the script prints "update after reviewing this table, then re-run." |
+| Automatic K selection | **Implemented (2026-12)** — rank-sum vote over silhouette / DB / CH inside the silhouette band (`select_k()`); picks K = 4. Manual override via `K_OVERRIDE` or `--k`. |
 
 ---
 
@@ -3281,7 +3322,7 @@ Davies-Bouldin or Calinski-Harabasz appears anywhere in `era5-uttarakhand/`. See
 | Check | Result |
 |---|---|
 | lat/lon excluded from the clustering matrix | **Confirmed** — dropped by `04b`, re-announced by `05` at run time |
-| K selected from a four-metric table | **Implemented** — K = 4 best on DB and CH, silhouette tied-best (table above) |
+| K selected from a four-metric table | **Implemented, automatic since 2026-12** — rank-sum vote picks K = 4 (best on DB and CH, silhouette tied-best; table above) |
 | K-Means reported as a comparison | **Implemented** — K-Means silhouette 0.377 at K = 4 |
 | Silhouette inside the stated accept band | **PASS** — 0.362 in [0.15, 0.40] |
 | Clusters spatially coherent | **PASS** — geographically contiguous despite geography being excluded |
@@ -4579,7 +4620,7 @@ computes nothing new."
 2. **No cross-phase provenance check.** `09` joins `cluster_profiles`, `cluster_assignments`,
    `mcdm_topk` and `feasibility_survivors` on `cluster_id` with no verification that they came from
    the same `05` run. Because `05_cluster_uttarakhand.py` has **no canonical cluster relabelling**
-   (see `06_PHASE_4_AUDIT.md`), a re-run of `05` with a different `K_FINAL`, a changed signature
+   (see `06_PHASE_4_AUDIT.md`), a re-run of `05` that picks (or is overridden to) a different K, a changed signature
    matrix, or a different sklearn version can permute cluster IDs and silently produce cards that
    mix regimes. `README.md` warns about the ordering ("if you re-run `05` … re-run `06`→`09` again
    too, or your PCM rankings will be filtered against a stale set of clusters") but nothing
@@ -5138,7 +5179,7 @@ readiness verdict for the `era5-uttarakhand/` pipeline.
     terms, not 5, and wind is no longer double-weighted.
 
 13. **No canonical cluster relabelling.** Cluster IDs come straight from `fit_predict` and are
-    stable only because `random_state=42` is fixed. Any change to the signature matrix, `K_FINAL`
+    stable only because `random_state=42` is fixed. Any change to the signature matrix, the selected K
     or the sklearn version can permute them and silently invalidate the `cluster_id`-keyed joins in
     `07`, `08` and `09` — none of which verify provenance.
 

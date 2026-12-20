@@ -59,10 +59,17 @@ reason." See "Soft membership" below for what this fixes in practice.
 
 ```python
 K_CANDIDATES = list(range(2, 11))                       # K = 2 … 10
-K_FINAL      = 4                                        # set manually after review (was 5 until 2026-10)
+K_OVERRIDE   = None                                     # None -> automatic K selection (2026-12)
 SILHOUETTE_ACCEPT_LO, SILHOUETTE_ACCEPT_HI = 0.15, 0.40
 RANDOM_STATE = 42
 ```
+
+**K is no longer a hand-edited constant (changed 2026-12).** The script picks K itself with a
+rank-sum vote (see "Choice of K" below). Before 2026-12 it used `K_FINAL = 4`, set by hand after
+reading the metrics table. There is still a manual override for sensitivity checks: set
+`K_OVERRIDE` at the top of the script, or run `python 05_cluster_uttarakhand.py --k N`. The
+command-line flag wins over `K_OVERRIDE`. The run log prints the K actually used and where it came
+from, e.g. `Automatic pick: K=4  |  Using K=4 (automatic)`.
 
 The 0.15–0.40 band is explicitly wider than the 0.15–0.35 band used by the four-state script, with
 the reason given inline: "no artificial between-state gaps inflating it here."
@@ -140,6 +147,37 @@ rests on the other evidence:
   adjusted Rand index against the full-data labels is mean 0.91 / 10th percentile 0.69 for K = 4,
   vs 0.85 / 0.35 for K = 3 and 0.66 / 0.54 for K = 5.
 
+#### Automatic selection rule (2026-12)
+
+`select_k()` in `05_cluster_uttarakhand.py` turns the reasoning above into a fixed rule:
+
+1. Only K values whose silhouette is inside the 0.15–0.40 accept band are eligible (all of them
+   here; if none were, every K would be eligible).
+2. Each eligible K is ranked on silhouette (higher is better), Davies-Bouldin (lower is better) and
+   Calinski-Harabasz (higher is better).
+3. The three ranks are summed. The lowest sum wins; a tie goes to the smaller K.
+
+BIC is not used, for the reason given above. The vote is written to `k_vote_uttarakhand.csv`:
+
+| K | Silhouette rank | DB rank | CH rank | Rank sum |
+|---|---|---|---|---|
+| **4** | 3 | **1** | **1** | **5** |
+| 9 | 1 | 2 | 5 | 8 |
+| 10 | 2 | 3 | 6 | 11 |
+| 7 | 4 | 5 | 4 | 13 |
+| 6 | 6 | 7 | 3 | 16 |
+| 8 | 5 | 4 | 7 | 16 |
+| 5 | 8 | 9 | 2 | 19 |
+| 3 | 7 | 8 | 8 | 23 |
+| 2 | 9 | 6 | 9 | 24 |
+
+The rule selects **K = 4**, the same K as the earlier manual choice, so the clustering and every
+downstream result are unchanged. The seed and subsample stability checks above are not part of the
+rule; they remain supporting evidence for K = 4.
+
+What is still fixed by hand is the rule itself: the K = 2…10 range, the 0.15–0.40 band and equal
+weight for the three metrics.
+
 So K = 4 is the most internally consistent and the most stable choice for this data. That
 Uttarakhand gets one more regime than the other states (K = 3) is consistent with its far larger
 climatic range (~25 °C plains to ~14 °C high Himalaya, ~320 m to ~2,200 m mean elevation); K is
@@ -148,6 +186,7 @@ chosen per state from its own data, not fixed across states.
 ### Final fit and outputs
 
 ```python
+K_FINAL      = --k flag, else K_OVERRIDE, else auto_k   # = 4 (automatic)
 k_final_safe = min(K_FINAL, len(X) - 1)      # = 4
 gmm_final    = GaussianMixture(4, covariance_type="diag", random_state=42, n_init=10)
 hard_labels  = gmm_final.fit_predict(X)
@@ -158,6 +197,7 @@ soft_probs   = gmm_final.predict_proba(X)
 |---|---|
 | `bic_selection_uttarakhand.csv` | K = 2…10 × {BIC, silhouette, DB, CH, in_accept_band} |
 | `kmeans_comparison_uttarakhand.csv` | K = 2…10 × K-Means silhouette |
+| `k_vote_uttarakhand.csv` | eligible K × {metrics, rank_silhouette, rank_davies_bouldin, rank_calinski_harabasz, rank_sum}, sorted best first (added 2026-12) |
 | `cluster_assignments_uttarakhand.csv` | `point_id, lat, lon, population, cluster_id, max_membership_prob, prob_cluster0…3` |
 | `cluster_profiles_uttarakhand.csv` | one row per cluster: `cluster_id, n_points, total_population_covered`, plus the **population-weighted mean** of every non-`_z` numeric signature column |
 | `data/plots/clustering/cluster_map.png` | lon/lat scatter coloured by `cluster_id`, annotated `C0…C3` |
@@ -282,7 +322,7 @@ signature, not a better result. Only Cluster 1 (the large mid-hill cluster) has 
 | `sklearn_version` recorded in outputs | **Not implemented.** |
 | Canonical cluster relabelling (e.g. by ascending latitude) | **Not implemented.** Cluster IDs come straight from `GaussianMixture.fit_predict` and are stable only because `random_state=42` is fixed. |
 | External climate classification (Köppen-Geiger, NBC/ECBC) | **Not implemented.** The K = 4 partition rests entirely on internal statistics. |
-| Automatic K selection | **Not implemented by design** — `K_FINAL` is a manually edited constant, and the script prints "update after reviewing this table, then re-run." |
+| Automatic K selection | **Implemented (2026-12)** — rank-sum vote over silhouette / DB / CH inside the silhouette band (`select_k()`); picks K = 4. Manual override via `K_OVERRIDE` or `--k`. |
 
 ---
 
@@ -330,7 +370,7 @@ Davies-Bouldin or Calinski-Harabasz appears anywhere in `era5-uttarakhand/`. See
 | Check | Result |
 |---|---|
 | lat/lon excluded from the clustering matrix | **Confirmed** — dropped by `04b`, re-announced by `05` at run time |
-| K selected from a four-metric table | **Implemented** — K = 4 best on DB and CH, silhouette tied-best (table above) |
+| K selected from a four-metric table | **Implemented, automatic since 2026-12** — rank-sum vote picks K = 4 (best on DB and CH, silhouette tied-best; table above) |
 | K-Means reported as a comparison | **Implemented** — K-Means silhouette 0.377 at K = 4 |
 | Silhouette inside the stated accept band | **PASS** — 0.362 in [0.15, 0.40] |
 | Clusters spatially coherent | **PASS** — geographically contiguous despite geography being excluded |

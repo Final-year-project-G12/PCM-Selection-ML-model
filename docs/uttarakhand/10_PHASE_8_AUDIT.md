@@ -203,7 +203,7 @@ computes nothing new."
 2. **No cross-phase provenance check.** `09` joins `cluster_profiles`, `cluster_assignments`,
    `mcdm_topk` and `feasibility_survivors` on `cluster_id` with no verification that they came from
    the same `05` run. Because `05_cluster_uttarakhand.py` has **no canonical cluster relabelling**
-   (see `06_PHASE_4_AUDIT.md`), a re-run of `05` with a different `K_FINAL`, a changed signature
+   (see `06_PHASE_4_AUDIT.md`), a re-run of `05` that picks (or is overridden to) a different K, a changed signature
    matrix, or a different sklearn version can permute cluster IDs and silently produce cards that
    mix regimes. `README.md` warns about the ordering ("if you re-run `05` … re-run `06`→`09` again
    too, or your PCM rankings will be filtered against a stale set of clusters") but nothing
