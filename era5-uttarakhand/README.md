@@ -154,13 +154,15 @@ python 04d_signature_interactive.py     # interactive multi-layer map + correlat
 # ── Phase 4 — cluster into climate regimes ────────────────────────────────
 python 05_cluster_uttarakhand.py        # Gaussian Mixture over the standardized signature matrix;
                                          # reports BIC/silhouette/DB/CH across K=2..10, fits the
-                                         # final model at K_FINAL, saves soft membership + profiles
+                                         # final model at the auto-selected K, saves soft membership + profiles
 python 05b_cluster_interactive.py       # interactive cluster map (hoverable membership probs),
                                          # profile comparison, population-per-cluster, K-selection curves
 
-# STOP AND LOOK at bic_selection_uttarakhand.csv, choose K_FINAL where silhouette
-# lands in the 0.15-0.40 band, edit K_FINAL at the top of 05, re-run once before
-# treating cluster_profiles_uttarakhand.csv as final input to Phase 5.
+# K is picked automatically (rank-sum vote over silhouette / DB / CH among K values
+# in the 0.15-0.40 silhouette band; see k_vote_uttarakhand.csv). Currently K=4.
+# To force a K:  python 05_cluster_uttarakhand.py --k 5   (or set K_OVERRIDE in 05).
+# Check the printed "Using K=..." line before treating cluster_profiles_uttarakhand.csv
+# as final input to Phase 5.
 
 python 11_level_b_seasonal_analysis.py  # per existing cluster, recomputes L_required per season
                                          # (Winter/Summer/Monsoon/Retreat) and re-ranks TOPSIS ->
@@ -219,8 +221,8 @@ downloads and correctness matters more than incremental speed there.
   before moving on to `04b`; don't let a failed gate silently propagate
   into the climate signature.
 - `07_feasibility_filter.py` reads `cluster_profiles_uttarakhand.csv`
-  directly — if you re-run `05_cluster_uttarakhand.py` with a different
-  `K_FINAL` after already running Phase 5/6, re-run `06`→`09` again too,
+  directly — if you re-run `05_cluster_uttarakhand.py` and it ends up with a
+  different K (new data, or an override) after already running Phase 5/6, re-run `06`→`09` again too,
   or your PCM rankings will be filtered against a stale set of clusters.
 - `09_recommendation_cards.py` reads four files at once (`05`'s profile +
   assignment CSVs, `08`'s top-k CSV, `07`'s survivors CSV) and exits
@@ -470,13 +472,15 @@ Uttarakhand isn't a hard line, and a point near it genuinely has partial
 membership in both regimes; soft membership probabilities are kept for
 exactly that reason. Reports BIC + silhouette + Davies-Bouldin +
 Calinski-Harabasz across K=2..10 (also a reported-only K-Means comparison,
-to answer "why not K-Means" with a number), then fits the final model at
-`K_FINAL` (edit this constant at the top of the script after reviewing the
-BIC/silhouette table, then re-run) and produces population-weighted
-per-cluster profiles.
+to answer "why not K-Means" with a number), then picks K automatically
+(rank-sum vote over silhouette, Davies-Bouldin and Calinski-Harabasz among the
+K values inside the silhouette band; ties go to the smaller K; written to
+`k_vote_uttarakhand.csv`), fits the final model at that K (currently 4), and
+produces population-weighted per-cluster profiles. Override with `--k N` or
+`K_OVERRIDE` at the top of the script.
 
 - Output: `data/processed/clustering/bic_selection_uttarakhand.csv`,
-  `kmeans_comparison_uttarakhand.csv`,
+  `kmeans_comparison_uttarakhand.csv`, `k_vote_uttarakhand.csv`,
   `cluster_assignments_uttarakhand.csv` (soft membership probabilities),
   `cluster_profiles_uttarakhand.csv` (population-weighted profile per
   regime — feed this into Phase 5 PCM feasibility filtering),
