@@ -1,5 +1,14 @@
 # Tamil Nadu — High-Impact Audit (2026-09-17)
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** outputs have since been re-run (K = 3), so finding 2 is resolved. Findings 1 (`10_physics_validation.py` still 50 °C) and 3 (`11_seasonal_pcm_sensitivity.py` still a fixed 0.7 fraction) are **still open** in the code; the finding 4 script is now a legacy rank check.
+
 Scope: `era5-tamilnadu/*.py`, `docs/tamilnadu/*.md`, `era5-tamilnadu/outputs/*`,
 `pcm_shared_config.py`. Read-only audit; nothing in this pass changed any file.
 

@@ -1,5 +1,12 @@
 # 01 — Project Context
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 ## Identity
 
 "OBJECTIVE 1 — Climate-Region-Aware PCM Recommendation Framework," Group 12, B.Tech CSE Final
@@ -93,7 +100,7 @@ Three source files in `era5-uttarakhand/` used to disagree about the PCM databas
   Technologies, 7 Pluss Advanced Technologies, 5 PureTemp, 4 PCM Products Ltd., 1 CrodaTherm.
 - `NEXT_STEPS.md` used to say "**~25 candidates total**" and "PCM database is ~25 rows, not
   40-60" — **this has since been corrected in `NEXT_STEPS.md` to state 55 rows**, matching `06`.
-- `07_feasibility_filter.py` (line 158) still prints "your database (25 rows) is thin for this" in
+- `07_feasibility_filter.py` (line 158) used to print "your database (25 rows) is thin for this" (fixed: it now prints the actual row count) in
   its low-survivor warning message — this string is stale (never triggers in practice since
   survivor counts are 27-30/cluster, well above whatever threshold prompts that message) but has
   not been edited.

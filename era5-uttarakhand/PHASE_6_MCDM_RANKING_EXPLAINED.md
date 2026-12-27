@@ -1,5 +1,13 @@
 # Phase 6 — MCDM Ranking, Explained
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
 This document explains what `08_mcdm_ranking.py` actually computes, why it's built the way
 it is, and how to read every plot `generate_objective1_plots.py` produces from its output.
 All numbers below are pulled directly from the current, committed output files
@@ -170,24 +178,26 @@ candidate-by-candidate walkthrough of one cluster's chart.
 
 ### Plot 08 — Method Rank Correlation Heatmap (`08_method_rank_correlation_heatmap*`)
 A 4×4 Spearman-rho (and Kendall-tau) heatmap between the four methods' ranks, computed
-over the pooled Top-3 candidates across all four clusters (`mcdm_topk_by_cluster.csv`).
+over the 12 pooled Top-3 rows across all four clusters (`mcdm_topk_by_cluster.csv`).
 Current Spearman values:
 
 |  | TOPSIS | GRA | PROMETHEE | VIKOR |
 |---|---|---|---|---|
-| **TOPSIS** | 1.000 | −0.602 | −0.511 | +0.525 |
-| **GRA** | −0.602 | 1.000 | +0.292 | −0.577 |
-| **PROMETHEE** | −0.511 | +0.292 | 1.000 | −0.086 |
-| **VIKOR** | +0.525 | −0.577 | −0.086 | 1.000 |
+| **TOPSIS** | 1.000 | −0.745 | −0.438 | +0.611 |
+| **GRA** | −0.745 | 1.000 | +0.409 | −0.554 |
+| **PROMETHEE** | −0.438 | +0.409 | 1.000 | −0.090 |
+| **VIKOR** | +0.611 | −0.554 | −0.090 | 1.000 |
 
-TOPSIS and VIKOR agree moderately well with each other (+0.525) — both being at least
-partly compensatory/average-based — while TOPSIS and GRA are *anti*-correlated (−0.602)
-on this pooled Top-15 set. This is a real, useful diagnostic: it's telling you that among
+TOPSIS and VIKOR agree moderately well with each other (+0.611) — both being at least
+partly compensatory/average-based — while TOPSIS and GRA are *anti*-correlated (−0.745)
+on this pooled 12-row set. This is a real, useful diagnostic: it's telling you that among
 just the candidates good enough to reach a Top-3, TOPSIS and GRA are tending to disagree
 about which end of that narrow, already-strong pool is actually best — exactly the
 "profile-shape vs. ideal-distance" tension described in Section 4.
 
 ### Plot 09 — Monte Carlo Top-3 Inclusion Probability (`09_monte_carlo_top3_probability*`)
+
+> **Fixed (2026-12-24):** `09b_monte_carlo_stability.py` added extra noise to `f_Tm`. It is fixed and re-run; Uttarakhand Monte Carlo figures quoted below from the old run are wrong. Use `era5-uttarakhand/data/processed/pcm/monte_carlo_stability.csv`: the nominal Top-1 is in the Top-3 in 24-29% of draws (regimes 0-2) and 23% (regime 3); RT57HC and n-Hexacosane (C26) are the most stable (56-58%).
 Not part of `08_mcdm_ranking.py` itself, but downstream of it: `09b_monte_carlo_stability.py`
 re-runs the ranking thousands of times with the criterion weights Dirichlet-perturbed and
 the PCM properties Gaussian-jittered, and records how often each candidate still lands in
@@ -204,6 +214,8 @@ Currently the single largest spread is **RT64HC in Cluster 2**, spread of 18 (VI
 aggregate.
 
 ### Plot 11 — Agreement Plot (`11_agreement_plot*`)
+
+> **Superseded (2026-12-23):** Spearman rho, solar-fraction and benchmark-band figures from `10_physics_validation.py` are a legacy rank check. Current cross-check: `common_simulation/outputs_v2/RESULTS.md` (simulator unvalidated).
 Compares Phase 6's `consensus_rank` against Phase 7's *simulated* performance rank (by
 annual solar fraction), per cluster, restricted to each cluster's Top-3. This is a
 Phase 6-vs-Phase 7 cross-check, not a Phase 6-internal plot — see

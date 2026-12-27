@@ -1,5 +1,13 @@
 # Pipeline File Guide — Objective 1, Tamil Nadu
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
 Every script in this project, in the order they actually run, grouped by
 phase. For the specific bugs/upgrades made this round, see `CHANGELOG.md`
 instead — this file is "what does X do," not "what changed in X."
@@ -130,7 +138,7 @@ vector — the object Phase 4 actually clusters. Merges Tier 1 (sun-event
 indices, computed here from `04`'s output) with Tier 2 (`02b`'s true
 daily integrals) — true value preferred, sun-event proxy as fallback,
 both kept in the output so you can report agreement between them.
-Computes `Tm_target` (constant 57°C, the corrected delivery-temperature-
+Computes `Tm_target` (constant 67°C, the corrected delivery-temperature-
 anchored rule) and `L_required` (from a fixed assumed PCM mass/draw
 schedule), 5 interaction terms, PCA on the correlated temperature/pressure
 block. Explicitly excludes lat/lon from the clustering matrix (clustering
@@ -138,7 +146,7 @@ on geography would trivially just recover the map). **Output:**
 `climate_signature_tamilnadu.csv` — one row per point, this is what `05`
 clusters.
 
-### `04d_signature_interactive.py`
+### `04d_signature_interactive.py` (removed; no longer in the repo)
 Folium map with a layer toggle to flip between any signature index
 (GHI, HDD18, L_required, etc.) per point, plus an interactive correlation
 heatmap, distribution plots, and a scatter matrix of the specific indices
@@ -151,10 +159,9 @@ that feed the MCDM criteria later.
 ### `05_cluster_tamilnadu.py`
 Gaussian Mixture clustering of the 133 points' signature vectors (soft
 membership, not K-Means — climate is a gradient, not hard-boundaried).
-Fits K=2..10, reports BIC/silhouette/Davies-Bouldin/Calinski-Harabasz per
-K, K-Means run alongside purely as a reported comparison. `K_FINAL` is a
-manual decision you make after reading `bic_selection_tamilnadu.csv` —
-not something the script picks for you. **Output:**
+Fits K=2..12, reports BIC/silhouette/Davies-Bouldin/Calinski-Harabasz per
+K, K-Means run alongside purely as a reported comparison. K is picked by `cluster_lib.suggest_k` (currently 3;
+`LEVEL_A_K_OVERRIDE` is None). **Output:**
 `cluster_assignments_tamilnadu.csv` (soft membership probabilities per
 point) and `cluster_profiles_tamilnadu.csv` (population-weighted mean
 signature per cluster — this is what `07` reads for each cluster's
@@ -173,7 +180,7 @@ QA dashboards. Not on the critical path for Objective 1's ranking
 pipeline; use them whenever you want a closer interactive look at the
 raw or processed climate data.
 
-### `05_cluster_tamilnadu.py` (not currently used)
+### `05_cluster_regions.py` (not currently used)
 The ORIGINAL 4-state design (Tamil Nadu + Rajasthan + Assam +
 Uttarakhand combined). Untouched, still correct, still there for when/if
 you extend beyond Tamil Nadu — not part of the current TN-only run.
@@ -261,7 +268,7 @@ probability and Top-1 retention rate. **Includes the
 `latent_heat / L_required` (margin over what THAT cluster/season actually
 needs) instead of raw latent heat, which is what actually lets climate
 influence which PCM wins, not just whether it's eligible at all.
-**Output:** `mcdm_topk_by_cluster.csv`, `mcdm_full_scores_by_cluster.csv`,
+**Output:** `mcdm_topk_by_cluster.csv`, `mcdm_full_rankings.csv`, `mcdm_method_agreement.csv`,
 `monte_carlo_stability.csv`.
 
 ---
@@ -304,7 +311,7 @@ the simulated solar fraction and Spearman ρ. **Output:**
   round (bugs, new methods, new scripts) — read this if you want to know
   what changed rather than what each file does.
 - **This file** — the reference for "what does script X do."
-- **`docs/era5_tamilnadu/00_MASTER_OVERVIEW.md`** — current status table +
+- **`docs/tamilnadu/00_MASTER_OVERVIEW.md`** — current status table +
   what's left, updated each round (this is where `NEXT_STEPS.md` used to
   live before it was a completed, fully-superseded sprint plan and was
   deleted 2026-09-16 — see `CLEANUP_CANDIDATES.md`).
@@ -316,7 +323,7 @@ the simulated solar fraction and Spearman ρ. **Output:**
 ```
 00a → 00b → 01 → 01b → 00_unzip_accum → 02_combine        (Phase 1)
 02b → 03(/03b) → 04 → 04c(/04c_interactive)                (Phase 2)
-04b → 04d_interactive                                       (Phase 3)
+04b                                                          (Phase 3)
 05 → 05a_level_b_regime_shift → 05b_interactive             (Phase 4)
 06 → 07                                                     (Phase 5; 07b retired)
 08                                                            (Phase 6)

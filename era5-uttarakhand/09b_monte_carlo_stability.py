@@ -216,7 +216,7 @@ def run_cluster(cid, df, n_draws, rng):
 
     base_matrix_raw = {
         "f_Tm": {"value": f_tm_nominal.values,
-                 "noise_scale": np.full(len(df), NOISE_TM_K)},  # approximated via Tm noise below
+                 "noise_scale": np.zeros(len(df))},  # Tm_C is jittered below; no extra noise on the 0-1 fitness
         "latent_heat_kJ_kg": {"value": df["latent_heat_kJ_kg"].values,
                                "noise_scale": (NOISE_REL_FRAC * df["latent_heat_kJ_kg"].values)},
         "rho_H_MJ_m3": {"value": df["rho_H_MJ_m3"].values,

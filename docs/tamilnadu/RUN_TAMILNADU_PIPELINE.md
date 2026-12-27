@@ -1,5 +1,12 @@
 # Tamil Nadu Pipeline — Run Guide
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 This file shows the recommended way to run the Tamil Nadu pipeline in order.
 
 ## 1) Quickest way: run the whole pipeline
@@ -7,7 +14,7 @@ This file shows the recommended way to run the Tamil Nadu pipeline in order.
 From the project root:
 
 ```powershell
-cd "c:\Users\jaswi\OneDrive\Desktop\ALL\SEM_7\project\jammalamadugu\new_obj\tamilnadu_pipeline"
+cd era5-tamilnadu
 python run_all_tamilnadu.py
 ```
 
@@ -160,7 +167,7 @@ python run_all_tamilnadu.py --from 05_cluster_tamilnadu.py
 ## 6) If you want to run from PowerShell directly
 
 ```powershell
-Set-Location "c:\Users\jaswi\OneDrive\Desktop\ALL\SEM_7\project\jammalamadugu\new_obj\tamilnadu_pipeline"
+Set-Location era5-tamilnadu
 python .\run_all_tamilnadu.py --with-optional
 ```
 

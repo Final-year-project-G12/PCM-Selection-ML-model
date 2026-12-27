@@ -1,3 +1,14 @@
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - Avargani et al. (2021) is a CFD study of daytime operation. Where this file calls its 60 °C figure validated or tested, that is wrong.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** Outputs were re-run after this pass (files dated 2026-10-25), so "bit-identical" and ρ +0.169 / 6 of 26 / empty Köppen folder no longer describe the data: ρ -0.333 / +0.103 / +0.024, 9/26, Köppen ARI 0.067.
+
 # CORRECTIONS — Objective 1 (Tamil Nadu)
 
 **Applied 2026-11-09.** Every change below is a **documentation** change. No

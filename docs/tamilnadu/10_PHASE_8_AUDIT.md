@@ -1,3 +1,12 @@
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** Example PCM names/values below may be from an older run; quote only the current `data/processed/pcm/recommendation_cards.md` (consensus Top-1 RT57HC in all three clusters).
+
 # 10 — Phase 8 Audit: Recommendation Cards
 
 Script: `09_recommendation_cards.py`.

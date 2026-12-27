@@ -1,5 +1,12 @@
 # 08 — Phase 6: MCDM Ranking and Monte-Carlo Stability
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Assam:** K = 4 stands under one common rule (spatial-block ARI 0.49). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 **Script:** `08_mcdm_ranking.py`, the unified Rajasthan / Tamil Nadu engine. Runtime is about 11 minutes.
 
 ## Method
@@ -30,7 +37,7 @@
 - **Most Monte-Carlo-robust candidate overall:**
   - RT50 in C0, C1 and C3 (72–74 % Top-3), although it is consensus #4;
   - OM46 in C2 (84 %), where RT50 is not feasible.
-- **The methods agree weakly.** W < 0.6 in all clusters ("ambiguous" by the plan threshold), so the Top-3 should be read as a set, not an order.
+- **The methods agree weakly.** W < 0.6 in all clusters ("ambiguous" by the plan threshold), so the Top-3 should be read as a set, not an order. The canonical GRA step lacks a normalisation step (`gra()` in `08_mcdm_ranking.py`). In the audit copy with it fixed, the design (a) Top-1 is savE OM49 in C0, C1 and C3 and savE OM46 in C2; the canonical files are unchanged.
 - **Entropy weighting is load-bearing.**
   - Melting-point fitness gets 51–55 % of the entropy weight (flagged above the 40 % threshold).
   - With literature-prior weights only (λ = 0), the Top-3 becomes RT45HC, n-Docosane and savE OM49.

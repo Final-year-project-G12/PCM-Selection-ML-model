@@ -1,5 +1,12 @@
 # What 02b / 03 / 04 / 04b / 04c / 05 Actually Do — Uttarakhand, Objective 1
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 Scope for this document: **Uttarakhand only.** No other state's data
 exists in this repo yet, so nothing here clusters or compares across
 states. Where the original 4-state plan (v3.0) called for something
@@ -233,7 +240,7 @@ fallbacks were. Full pipeline rerun against the fix.
 The objective statement is "cluster meteorological data and identify
 Top-2/Top-3 PCM candidates per climatic regime" — nothing requires those
 regimes to span state boundaries. Clustering the 45 Uttarakhand points into
-their own regimes (Gaussian Mixture, BIC-selected K, K-Means reported as
+their own regimes (Gaussian Mixture, K picked by a silhouette/Davies-Bouldin/Calinski-Harabasz rank vote, K-Means reported as
 comparison) already gives you "different PCMs for different locations"
 within Uttarakhand.
 

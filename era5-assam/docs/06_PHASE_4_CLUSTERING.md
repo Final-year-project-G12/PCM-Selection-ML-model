@@ -1,5 +1,12 @@
 # 06 — Phase 4: Climate Regime Clustering
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Assam:** K = 4 stands under one common rule (spatial-block ARI 0.49). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 **Scripts**
 - `05_cluster_assam.py`: Rajasthan `05_cluster_rajasthan.py` with `STATE_NAME = "assam"`.
 - `cluster_lib.py`: identical to Rajasthan and Tamil Nadu.
@@ -55,7 +62,7 @@
   - K=3 would be the most stable (bootstrap ARI 0.946).
 - **Result:**
   - 80/80 points change cluster across seasons.
-  - Season tautology: ARI 0.683, NMI 0.816.
+  - Season tautology: ARI 0.686, NMI 0.817.
   - Each Level-B cluster is a single season, split into two spatial sub-regimes (contingency: `data/processed/level_b_season_contingency_assam.csv`).
 - **Reading:** Level B mostly re-discovers the seasons. The within-season spatial split is the only information beyond season. Report it as such, not as 8 distinct regimes.
 - **Figure:** `data/plots/qc/qc_level_b_regime_shift_sankey.html`.

@@ -1,6 +1,6 @@
 # Assam — Phase 8 Recommendation Cards
 
-Pure aggregation of Phase 4 (cluster_profile_cards_assam.md), Phase 6 (mcdm_full_rankings.csv), and Phase 7 (physics_validation_assam.csv) — no new PCM-selection decisions made here. Cross-phase cluster-identity precondition PASSED (fingerprint 3294_4_1797702130.881; medoid cross-check on all 4 clusters) — see this script's own console log for the full check.
+Pure aggregation of Phase 4 (cluster_profile_cards_assam.md), Phase 6 (mcdm_full_rankings.csv), and Phase 7 (physics_validation_assam.csv) — no new PCM-selection decisions made here. Cross-phase cluster-identity precondition PASSED (fingerprint 3294_4_1798330154.854; medoid cross-check on all 4 clusters) — see this script's own console log for the full check.
 
 ## Cross-cluster summary
 

@@ -1,5 +1,12 @@
 # 04 — Phase 2: Preprocessing and Quality Control
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Assam:** K = 4 stands under one common rule (spatial-block ARI 0.49). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 **Scripts**
 - `00_adapt_daily_to_rajasthan_format.py`: Tier-2 summary.
 - `04_preprocess_assam.py`: Rajasthan `04_preprocess_rajasthan.py`. Only file names and the season list were changed.
@@ -32,10 +39,10 @@ The daily integrals come from Assam's `02b`, rebuilt from the raw hourly POWER f
 |---|---|
 | 1. Inspection | 42 columns (39 + 3 hour-alignment audit columns), 0 duplicate (point, date, event) rows |
 | 2. Physical bounds; SZA ≥ 90° night mask | out-of-range values → NaN; night GHI = 0 |
-| 2b. Per-season quantile mapping ERA5 GHI → POWER (daytime) | Winter MBE 6.98 → 0.00; Pre-Monsoon 9.49 → −0.02; Monsoon −24.01 → −0.14; Post-Monsoon −11.28 → −0.08 W/m² (`data/preprocessed/ghi_quantile_mapping_report.csv`), on hour-aligned pairs ([03](03_PHASE_1_DATA_COLLECTION.md)) |
-| 3. Hampel filter (±15 occurrences, same point × event) | flagged → NaN: GHI 5.35 %, T 1.46 %, RH 1.53 %, wind 2.24 %, cloud 9.36 % |
+| 2b. Per-season quantile mapping ERA5 GHI → POWER (daytime) | Winter MBE 3.00 → −0.02; Pre-Monsoon 21.21 → −0.01; Monsoon −42.85 → −0.07; Post-Monsoon 1.76 → 0.06 W/m² (`data/preprocessed/ghi_quantile_mapping_report.csv`), on hour-aligned pairs ([03](03_PHASE_1_DATA_COLLECTION.md)) |
+| 3. Hampel filter (±15 occurrences, same point × event) | flagged → NaN: GHI 4.86 %, T 1.46 %, RH 1.53 %, wind 2.24 %, cloud 9.36 % |
 | 3b. Yeo-Johnson skew | diagnostic only (`yeo_johnson_skew.csv`) |
-| 4. Hierarchical imputation | 205 cells left after interpolation / ffill / bfill; 0 after point, zone and global median; MICE not needed |
+| 4. Hierarchical imputation | 224 cells left after interpolation / ffill / bfill; 0 after point, zone and global median; MICE not needed |
 | 5. Temporal validation | passed |
 | 6–9. Feature engineering, lags (1/7/30 occurrences), rolling (7/30), deltas | 7,200 lag-warm-up rows dropped → 869,520 rows |
 | 10–11. Pearson / Spearman correlation, VIF | reported (`correlation_*.csv`, `vif_report.csv`); nothing dropped |

@@ -1,5 +1,12 @@
 # What 03 / 04 / 04b / 05 Actually Do
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 One record per script, in run order. "Physical" = real-unit values (°C,
 W/m², %, etc). "Standardized"/"scaled" = transformed for ML, never for
 reading physical meaning off directly.
@@ -56,7 +63,7 @@ Reads the **physical-units** file only, plus `02b`'s
 3x-daily record into one row — this is the object Phase 4 actually
 clusters, not the raw data.
 
-- **18 named indices** (Ta_mean, Ta_p95/p05, DTR, GHI_mean, GHI_daily_kWh, kt_mean, kt_std, SAI, CCI, cloudy_frac, HDD18, CDD24, RH_mean, HSI, wind_mean, seasonality, monsoon_index, elevation_m) — each one line of physical justification (see the script's Table-8-equivalent docstring). Every index is computed from what the 3-events/day sampling actually supports; two are explicitly flagged as proxies (DTR = noon-sunrise, not true max-min; monsoon_index = a JJAS *fraction*, not an absolute rainfall total, since precipitation is only sampled 3x/day) — wherever `02b`'s true daily-integral value exists it's used as the canonical column instead (see `02b`'s section for which indices that covers). `elevation_m` is real per-point elevation (see the elevation note below), not a proxy.
+- **19 named indices** (Ta_mean, Ta_p95/p05, DTR, GHI_mean, GHI_daily_kWh, kt_mean, kt_std, SAI, CCI, cloudy_frac, HDD18, CDD24, RH_mean, HSI, wind_mean, seasonality, monsoon_index, elevation_m) — each one line of physical justification (see the script's Table-8-equivalent docstring). Every index is computed from what the 3-events/day sampling actually supports; two are explicitly flagged as proxies (DTR = noon-sunrise, not true max-min; monsoon_index = a JJAS *fraction*, not an absolute rainfall total, since precipitation is only sampled 3x/day) — wherever `02b`'s true daily-integral value exists it's used as the canonical column instead (see `02b`'s section for which indices that covers). `elevation_m` is real per-point elevation (see the elevation note below), not a proxy.
 - **Tm_target and L_required** — the corrected v2.0 rule: `Tm_target = T_delivery + delta_T_approach` (PCM sits *above* delivery temperature so heat flows PCM->water during discharge; the earlier subtract-based rule had the sign backwards). Comes out to a constant 57 C here (50 + 7, indirect-system assumption) — held constant across all points by design, not tuned per cluster.
 - **4 interaction terms** (GHI x kt_std, DTR x cloudy_frac, RH x (Ta-Tm), CCI x (1-SAI)). A 5th term,
   wind x (Ta-Tsoil), was removed — it reduced algebraically to a rescaled copy of `wind_mean`
@@ -85,7 +92,7 @@ Runs now, on Uttarakhand's own signature matrix alone — doesn't wait on
 any other state. Fits a **Gaussian Mixture Model** (soft/probabilistic
 clustering — not K-Means; the plan doc explicitly rejects K-Means here
 because climate is a continuous gradient, not hard-boundaried), selects K
-by BIC with a stated realistic silhouette acceptance band of 0.15-0.40 (a
+by a silhouette/Davies-Bouldin/Calinski-Harabasz rank vote, with a stated realistic silhouette acceptance band of 0.15-0.40 (a
 very high silhouette would mean the signature collapsed to 1-2 dominant
 variables, not that regimes are unusually crisp — say so if yours comes
 out high, given only 45 points). Outputs both hard cluster labels and full

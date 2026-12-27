@@ -1,5 +1,12 @@
 # 02 — Data Sources and Variables
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 All entries below are taken from the Uttarakhand scripts themselves
 (`01_download_era5_uttarakhand.py`, `01b_download_nasapower.py`, `00a_build_population_grid.py`,
 `02_combine_uttarakhand.py`, `02b_build_daily_aggregates.py`, `04_preprocess_uttarakhand.py`,
@@ -48,7 +55,7 @@ All entries below are taken from the Uttarakhand scripts themselves
 
 The accum request additionally downloads every target hour's **immediate predecessor**:
 `ACCUM_HOURS = INSTANT_HOURS union {(h - 1) mod 24 for h in INSTANT_HOURS}`, because
-`deaccumulate()` in `02_combine_uttarakhand.py` recovers hourly flux by `diff()`.
+`deaccumulate()` in `02_combine_uttarakhand.py` used to recover hourly flux by `diff()` (since 2026-09 it is a pass-through, so this extra hour is no longer needed).
 
 ### NASA POWER
 
@@ -273,13 +280,12 @@ sig["L_required_kJ_per_kg"] = (q_total_kJ * SHARE_PCM) / ASSUMED_PCM_MASS_KG
 
 Current `L_required` range across the 45 points: approximately 113-190 kJ/kg. Notes still current:
 - The `- 2.0` K mains-temperature offset is still unsourced in-code (a stated assumption, not a bug).
-- `Tsoil_proxy_C = Ta_mean - 3.0` is still defined only to feed the `int_wind_x_TaMinusTsoil`
-  interaction term and is dropped from the clustering matrix.
+- `Tsoil_proxy_C = Ta_mean - 3.0` is still defined but no interaction term uses it now (`int_wind_x_TaMinusTsoil` was removed);
+  it is dropped from the clustering matrix.
 
-### 5 interaction terms
+### 4 interaction terms
 
-`int_GHI_x_ktstd`, `int_DTR_x_cloudyfrac`, `int_RH_x_TaMinusTm`, `int_wind_x_TaMinusTsoil`,
-`int_CCI_x_1minusSAI`.
+`int_GHI_x_ktstd`, `int_DTR_x_cloudyfrac`, `int_RH_x_TaMinusTm`, `int_CCI_x_1minusSAI`.
 
 ### PCA block
 

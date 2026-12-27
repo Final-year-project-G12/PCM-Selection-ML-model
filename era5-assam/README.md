@@ -1,5 +1,12 @@
 # era5-assam — Assam Objective 1
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Assam:** K = 4 stands under one common rule (spatial-block ARI 0.49). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 **Objective 1.** Build a climate-region-aware recommendation framework. It clusters large-scale meteorological data and uses multi-criteria decision-making to pick the Top-2/Top-3 PCM candidates for each climatic regime.
 
 This folder holds the single, verified version of Assam Objective 1, alongside `era5-rajasthan` and `era5-tamilnadu`. It uses the same Phase 2.5–4 implementation as Rajasthan and Tamil Nadu, with the Assam design basis. The folder was cleaned on 2026-11-28:
@@ -51,19 +58,22 @@ Every change to ported code is listed in `docs/13_REPRODUCIBILITY_AND_CODE_CHANG
 - **Shortlist:** {savE OM46 (Tm 47 °C), savE OM49 (49 °C), n-Tricosane (47.5 °C)}. RT50 is the most Monte-Carlo-robust candidate in clusters 0, 1 and 3 (about 72–74 % Top-3); OM46 is in cluster 2 (84 %).
 - **MCDM method agreement is weak:** Kendall's W = 0.21–0.32. OM46 leads on the MCDM criteria, while the simulation slightly prefers OM49 and n-Tricosane (solar fractions within about 1 percentage point).
 - **Physics validation:** all 4 medoids are calibrated in band (solar fraction 68.5–72.3 %). Spearman ρ between the MCDM consensus and simulated solar fraction is 0.80 / 0.92 / 0.86 / 0.89 (p ≤ 1.3e-3). Part of the agreement comes from the shared melting-point criterion.
+- **Superseded (2026-12-23): this ρ comes from the legacy check `10_physics_validation.py`; do not quote it. `common_simulation/outputs_v2/RESULTS.md`, design (a), gives ρ = +0.71 / +0.70 / +0.78 / +0.75; the MCDM Top-1 loses 33.3 / 27.9 / 25.7 kWh/yr in C0 / C2 / C3 (0.0 in C1), and no added value over Tm-only is shown. The simulator is not validated against an experiment.**
+- The C1 and C2 medoids (ASP_0005, ASP_0039) have identical NASA POWER hourly files for 2016–2025 (same source grid cell), so their simulations are not independent.
 - **Seasonal sensitivity** (4 IMD seasons): in 15 of 16 cluster × season cases, the #1 PCM differs from the annual pick.
   - Winter needs 450–481 kJ/kg and favours OM49.
   - Pre-Monsoon, Monsoon and Post-Monsoon favour the paraffin / expanded-graphite composite (OM49 in C2).
   - This motivates the adaptive controller (O3).
 - **Supercooling sweep** (penalty k = 0–0.3): ρ is unchanged; supercooling does not alter any ranking in this model.
-- **Level B** (seasonal regimes): K=8. It mostly re-discovers the four seasons (season ARI 0.68).
+- **Level B** (seasonal regimes): K=8. It mostly re-discovers the four seasons (season ARI 0.69).
 - **ERA5 vs NASA POWER GHI** (hour-aligned): r = 0.93 at sunrise and 0.95 at sunset. At noon r = 0.67, which flags MANUAL_REVIEW under Rajasthan's rule; this is mitigated by per-season quantile mapping and by POWER-based daily indices.
 
 ### Caveats
 - GMM membership probabilities saturate at about 1.0 for all 80 points, so use the hard labels.
+- The canonical GRA step lacks a normalisation step (`gra()` in `08_mcdm_ranking.py`). In the audit copy with it fixed, the design (a) Top-1 is savE OM49 in C0, C1 and C3 and savE OM46 in C2; the canonical files are unchanged.
 - Köppen external validation was not run (raster not on disk).
 - `monsoon_index` is a GHI-fraction proxy (no NASA POWER precipitation downloaded).
-- In the lumped physics model, the 50 kg PCM tank does not beat a plain tank (−13.7 %).
+- In the lumped physics model, the 50 kg PCM tank does not beat a plain tank (−13.7 %; legacy comparator). The 2026-12-23 cross-check (equal total volume) finds the PCM tank beats water for Assam in all four designs.
 - Entropy weighting is load-bearing: with literature weights only, the Top-3 becomes RT45HC, n-Docosane and OM49.
 
 ## Documentation and figures

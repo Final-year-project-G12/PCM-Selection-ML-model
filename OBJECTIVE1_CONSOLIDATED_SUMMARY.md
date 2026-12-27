@@ -1,5 +1,17 @@
 # Objective 1 — Complete Consolidated Summary
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Rajasthan:** K = 3 stands under one common rule (spatial-block ARI 0.62). 1 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 2 of 3 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - **Assam:** K = 4 stands under one common rule (spatial-block ARI 0.49). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - Avargani et al. (2021) is a CFD study of daytime operation. Where this file calls its 60 °C figure validated or tested, that is wrong.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
 **Project:** Climate-Adaptive Intelligent Control and Optimization of PCM Thermal Storage for Solar Water Heating
 **Group 12 | Amrita School of Engineering | Guide: Dr. T. Deepika**
 **Scope of this file:** everything done under Objective 1 in the `PCM-Selection-ML-model` repo, followed by the Objective 2 statement.
@@ -10,6 +22,8 @@
 > `docs/cross_region_results_comparison.md` (Assam K=4, unanimous RT44HC) are **out of date**.
 >
 > **Update 2026-12-20:** Assam was rebuilt on 2026-11-28 with the verified Rajasthan/Tamil Nadu pipeline and re-run on 2026-12-20; section 4.4 and the Assam columns of 4.5–4.6 describe that version (K = 4, full MCDM and Monte Carlo). Uttarakhand's final run is K = 4 on a 50 °C basis (2026-11-13); where section 4.3 says K = 5 it describes the earlier main run. Older Assam statements elsewhere in this file (K = 3, no confirmed survivors, 129 points) are superseded.
+> **Update 2026-12-24:** every Spearman ρ and "physics verdict" below comes from the legacy per-state scripts and is superseded by `common_simulation/outputs_v2/RESULTS.md` (simulator not validated against an experiment). GRA in the Rajasthan, Tamil Nadu and Assam scripts lacks a normalisation step (`common_simulation/DISAGREEMENTS_v2.md` item 9).
+>
 > Rajasthan is the most complete and most recently corrected pipeline, so it is the reference
 > state in this file. Numbers are not mixed across states.
 
@@ -121,7 +135,7 @@ same numbered scripts. Cross-state constants live once in [pcm_shared_config.py]
 | #2 | Palmitic-stearic acid / expanded graphite | CrodaTherm 60 | n-Heptacosane (C27) |
 | #3 | Myristic acid / NBR-0.5 | n-Heptacosane (C27) | PureTemp 58 |
 | Kendall's W | 1.0000 | 0.7679 | 0.4170 (< 0.6) |
-| MC Top-3 inclusion of #1 | 100 % | 96.2 % | 63.1 % |
+| MC Top-3 inclusion of #1 | 100 % | 95.6 % | 62.2 % |
 | **Spearman ρ (MCDM vs physics)** | **−0.200** (negative) | **−0.168** (negative) | **+0.569** (partial) |
 | Simulated solar fraction of Top-3 | 65.5 / 65.7 / 65.5 % | 66.3 / 66.1 / 66.4 % | 65.4 / 64.6 / 65.1 % |
 
@@ -134,7 +148,7 @@ Other points worth stating plainly:
 - Physics wording (corrected 2026-11-10): the MCDM ranking was compared with the project's lumped-enthalpy physics model; agreement was weak and not statistically significant, so predictive validity was not established. Against the Borda ranking p = 0.80 / 0.69 / 0.067 for n = 4 / 8 / 11; only cluster 2 against the Copeland ranking reaches nominal significance (rho = +0.633, p = 0.036, uncorrected for multiple comparisons) (`era5-rajasthan/data/processed/spearman_rho_by_cluster_rajasthan.csv`). Kendall W (1.000 / 0.768 / 0.417) is internal robustness across methods, not performance evidence; cluster 2 also has a Borda/Copeland disagreement and cluster 0 rests on n = 4.
 
 ### 4.2 Tamil Nadu (re-run 2026-09-16)
-133 points (87.5 %), **k = 3** (auto-selected; a forced k = 5 was tried and reverted because it was the worst of 2–5 on silhouette and bootstrap ARI). κ-calibrated survivors **8 / 10 / 8** (n = 26). 9 criteria (Table 13 + `thermal_margin`), 4 methods, 5,000 MC draws. Kendall's W 0.848 / 0.477 / 0.780. Consensus #1 is `RT57HC` in all three clusters (flagged for an independent sanity check). Mean Spearman ρ = +0.169 (+0.381 / +0.103 / +0.024), none statistically significant (n = 8–10). Köppen raster missing in this copy.
+133 points (87.5 %), **k = 3** (auto-selected; a forced k = 5 was tried and reverted because it was the worst of 2–5 on silhouette and bootstrap ARI). κ-calibrated survivors **8 / 10 / 8** (n = 26). 9 criteria (Table 13 + `thermal_margin`), 4 methods, 5,000 MC draws. Kendall's W 0.848 / 0.477 / 0.780. Consensus #1 is `RT57HC` in all three clusters (flagged for an independent sanity check). Legacy Spearman ρ on disk = −0.333 / +0.103 / +0.024, none statistically significant (n = 8–10). Köppen raster missing in this copy.
 
 ### 4.3 Uttarakhand (older design basis)
 45 points, **K = 5** (diag GMM), silhouette 0.28, 55-row database, `Tm_target` still the old **57 °C** (50 + 7). Survivors 29 / 30 / 29 / 27 / 29 (regime cap from `07b` genuinely lowers the target for Clusters 1 and 2 to 55.16 / 56.51 °C). #1 is PureTemp 58 in Clusters 0/2/3/4 and PureTemp 53 in Cluster 1. Kendall's W 0.708–0.842. Physics: 0 % of simulations land in the 54–84 % band (≈12–19 %), ρ from −0.338 to +0.169, none significant. This state was **not** moved to the 60 °C delivery basis. **K = 5 is O1 main; O2 Uttarakhand used K = 4 outputs** (O1 commit `6be0dcd`, 2026-10-03, on `origin/tamilnadu-data`, not an ancestor of main); the two are not reconciled. Physics: n = 20 per cluster, all p >= 0.14 (`pcm/physics_validation_spearman.csv`); weights are entropy blended with the stated priors (`AHP_PRIOR`), no AHP elicitation. No Köppen-Geiger or NBC/ECBC comparison and no bootstrap stability exist for Uttarakhand.
@@ -175,7 +189,7 @@ Chronological record of design-basis fixes. Each was found by a specific diagnos
 | 2026-08-12 | PCM database 18/25 → 55 rows (62 evaluated) | Closed the row-count gap |
 | 2026-08-31 | `L_required` redefined with `SHARE_PCM = 0.5` | The all-latent version (400–550 kJ/kg) zeroed out every single-material PCM. Basis: Zhao 2022, Huang 2020, Abdelsalam 2020, Kožełj 2021 (range 0.4–0.78). Option A adopted; Option B (calibration loop) rejected as over-engineering |
 | 2026-09-08 | Phase 5 and 6 unified with Tamil Nadu | Same 8 constraints, same engine, supercooling entropy cap |
-| 2026-09-13 | `T_DELIVERY_C` 50 → 60 °C | Avargani 2021's 300 L/7 h figure is validated at 60 ± 2 °C. `Tm_target` 57 → 67 °C; `L_required` 285–344 → 410–469 kJ/kg |
+| 2026-09-13 | `T_DELIVERY_C` 50 → 60 °C | Based on Avargani 2021's 300 L/7 h figure at 60 ± 2 °C, which is a CFD result, not a tested discharge. `Tm_target` 57 → 67 °C; `L_required` 285–344 → 410–469 kJ/kg |
 | 2026-09-13 | Simulator tank mass `M_W_KG` 300 → 200 kg, with `COLLECTOR_UL_WM2K` 2.5 → 2.0 and `NIGHT_ISOLATION_FRACTION` 0.05 → 0.03 | Avargani's 300 L is a flow-through volume, not a tank. 200 kg sits inside Eldokaishi 2022's 50–240 L range. The UL/isolation retune is calibration to restore the 54–84 % band, not an independent literature choice |
 | 2026-09-13 | Seasonal-sensitivity script used a hard-coded κ = 0.7 | Fixed to use each cluster's own κ; the "degenerate" result disappeared |
 | 2026-09-17 | GHI quantile mapping confirmed wired in; Cluster 0 n = 4 policy decided | Cluster 0's small pool is a real climate finding (only 4 of 62 clear the melting/charging gates regardless of κ), not a calibration artefact |

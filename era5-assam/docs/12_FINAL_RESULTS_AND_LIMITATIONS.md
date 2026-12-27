@@ -1,5 +1,12 @@
 # 12 — Final Results and Limitations
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Assam:** K = 4 stands under one common rule (spatial-block ARI 0.49). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 ## Answer to Objective 1 (Assam)
 | Climate regime | Points / population | Defining traits | Recommended PCMs (Top-3) |
 |---|---|---|---|
@@ -15,14 +22,14 @@
   - RT50 is the most weight-robust alternative in C0, C1 and C3.
 
 ## Limitations (report in the paper)
-1. **MCDM methods agree weakly** (Kendall's W 0.21–0.32). Read the Top-3 as a set; Borda and Copeland disagree on Top-3 membership in 3 clusters.
+1. **MCDM methods agree weakly** (Kendall's W 0.21–0.32). Read the Top-3 as a set; Borda and Copeland disagree on Top-3 membership in 3 clusters. The canonical GRA step lacks a normalisation step (`gra()` in `08_mcdm_ranking.py`). In the audit copy with it fixed, the design (a) Top-1 is savE OM49 in C0, C1 and C3 and savE OM46 in C2; the canonical files are unchanged.
 2. **Entropy weighting is load-bearing.** Tm fitness gets 51–55 % of the weight. With literature-prior weights only, the Top-3 is RT45HC, n-Docosane and OM49.
 3. **Physics model:**
    - The 50 kg PCM tank gives a lower solar fraction than a plain tank (−13.7 %).
    - Solar fraction separates the Top-3 by only about 1 percentage point, and rankings change with PCM mass.
    - Supercooling has no effect.
    - The lumped capsule melts faster than CFD.
-4. **Physics agreement is partly built in:** it is driven by the shared melting-point criterion.
+4. **Physics agreement is partly built in:** it is driven by the shared melting-point criterion. Superseded (2026-12-23): this ρ comes from the legacy check `10_physics_validation.py`; do not quote it. `common_simulation/outputs_v2/RESULTS.md`, design (a), gives ρ = +0.71 / +0.70 / +0.78 / +0.75; the MCDM Top-1 loses 33.3 / 27.9 / 25.7 kWh/yr in C0 / C2 / C3 (0.0 in C1), and no added value over Tm-only is shown. The simulator is not validated against an experiment. The C1 and C2 medoids (ASP_0005, ASP_0039) have identical NASA POWER hourly files for 2016–2025 (same source grid cell), so their simulations are not independent.
 5. **ERA5 vs POWER at noon:** r = 0.67 (Rajasthan rule: MANUAL_REVIEW); sunrise / sunset agree at 0.93 / 0.95 once the hours are aligned. This is mitigated by per-season quantile mapping and by POWER-based daily indices.
 6. **Clustering:**
    - GMM memberships saturate at about 1, so the soft memberships carry no information.

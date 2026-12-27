@@ -1,5 +1,12 @@
 # 10 — Phase 8: Recommendation Cards and Seasonal Sensitivity
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Assam:** K = 4 stands under one common rule (spatial-block ARI 0.49). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 ## Recommendation cards (`09_recommendation_cards.py`)
 - Pure aggregation of Phases 4, 6 and 7. The cross-phase cluster-identity check (fingerprint plus medoid) passed for all 4 clusters.
 - Output: `outputs/recommendation_cards_assam.md`, with one card per cluster containing:
@@ -34,7 +41,7 @@
 
 Paraffin/EG = paraffin / expanded-graphite composite (85.56 % paraffin).
 
-- **15 of 16** cases change #1 PCM from the annual pick.
+- **15 of 16** cases change #1 PCM from the annual pick. Read with care: the annual pick is the four-method Borda consensus, but seasons are re-ranked with TOPSIS only. In C0 Pre-Monsoon the survivor count (13) and L_required (377 vs 381 kJ/kg) are close to annual, and the annual TOPSIS #1 is RT50, not the annual consensus OM46, so part of this count is a method mismatch rather than a season effect.
 - Winter's higher heat demand favours OM49 (224 kJ/kg at Tm 49 °C, the best melting-point fit just under the charging ceiling).
 - Warmer seasons favour the conductive paraffin/EG composite, except in cluster 2, where that composite is not feasible.
 - This is direct evidence for seasonally adaptive operation (Objective 3).

@@ -1,3 +1,11 @@
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
 > **⚠️ SUPERSEDED (2026-09-16).** This document describes a run of `08_mcdm_ranking.py` using
 > the **5-criterion bespoke Tamil Nadu script** (`f_Tm`, `latent_heat_margin_ratio`, `rho_H_MJ_m3`,
 > `TC_W_mK`, `cycles_confidence`), **k=5 clusters**, and an **uncorrected `Tm_target_C=57.0°C`**.

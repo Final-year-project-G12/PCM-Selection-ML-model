@@ -1,5 +1,13 @@
 # ERA5 Rajasthan Pipeline
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Rajasthan:** K = 3 stands under one common rule (spatial-block ARI 0.62). 1 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 2 of 3 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - Avargani et al. (2021) is a CFD study of daytime operation. Where this file calls its 60 °C figure validated or tested, that is wrong.
+<!-- /o1-review -->
+
 Builds a solar/climate dataset for Rajasthan, sampled at **population-weighted
 locations** and **astronomically computed sun-event times** (sunrise, solar
 noon, sunset) rather than a uniform grid on fixed clock hours. Pulls both
@@ -298,15 +306,15 @@ L_required = (SHARE_PCM * Q_night) / m_PCM
 
 with SHARE_PCM = 0.5 (central estimate; range 0.4–0.7). This shifts from an
 all-latent, zero-candidate baseline to a combined sensible+latent model where
-majority of candidates survive Phase 5 filtering. See `04b_climate_signature.py`'s
+only 4 / 8 / 11 of 62 candidates survive Phase 5 at the calibrated κ of 0.0 / 0.5 / 0.3 (none at the fixed κ = 0.7). See `04b_climate_signature.py`'s
 docstring (corrections #4–5) for full rationale, or CLAUDE.md §3.1 for the
 complete methodology justification and Phase 5 guidance. NOTE: `T_DELIVERY_C` (feeding this same
 `L_required` formula) was subsequently raised 50→60°C on 2026-09-13 to match Avargani et al.
 (2021)'s actual validated delivery temperature — see CLAUDE.md §3.2 and
-`docs/rajasthan/05_PHASE_3_AUDIT.md`; `L_required` now runs ~410–469 kJ/kg, not the ~285–344 kJ/kg
+`docs/rajasthan/05_PHASE_3_AUDIT.md`; `L_required` now runs 427–443 kJ/kg at cluster level, not the ~285–344 kJ/kg
 this section's SHARE_PCM=0.5 example predates.
 
-**HOW TO RUN:** `python 04b_climate_signature.py`
+**HOW TO RUN:** `python 04_preprocess_rajasthan.py` first (it writes `data/preprocessed/rajasthan_cleaned_physical.csv`), then `python 04b_climate_signature.py`
 
 ### `05_cluster_rajasthan.py` (PHASE 4)
 

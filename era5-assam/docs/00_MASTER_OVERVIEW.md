@@ -1,5 +1,12 @@
 # 00 — Master Overview: Assam Objective 1 (v2)
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Assam:** K = 4 stands under one common rule (spatial-block ARI 0.49). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 **Objective 1.** Build a climate-region-aware recommendation framework. It clusters large-scale meteorological data and uses multi-criteria decision-making to identify the Top-2/Top-3 PCM candidates for each climatic region.
 
 **What this is.** Assam Objective 1, built with the same Phase 2–4 implementation as Rajasthan and Tamil Nadu. Rajasthan's scripts are run on the Assam data, changing only file names and Assam-specific settings (design basis, IMD seasons, mains rule). Every step after the 80-point grid was verified against the raw data; see [01](01_PROJECT_CONTEXT_AND_VERIFICATION.md).
@@ -26,7 +33,7 @@
   - C2 Central north-bank band (16)
   - C3 Upper Assam (13)
 - **Shortlist (Top-3 in every cluster):** savE OM46 (Tm 47 °C), savE OM49 (49 °C) and n-Tricosane (47.5 °C). OM46 is #1 in C0, C2 and C3; OM49 is #1 in C1.
-- **Physics agreement:** MCDM vs simulation Spearman ρ = 0.80 / 0.92 / 0.86 / 0.89 (p ≤ 1.3e-3).
+- **Physics agreement:** MCDM vs simulation Spearman ρ = 0.80 / 0.92 / 0.86 / 0.89 (p ≤ 1.3e-3). Superseded (2026-12-23): this ρ comes from the legacy check `10_physics_validation.py`; do not quote it. `common_simulation/outputs_v2/RESULTS.md`, design (a), gives ρ = +0.71 / +0.70 / +0.78 / +0.75; the MCDM Top-1 loses 33.3 / 27.9 / 25.7 kWh/yr in C0 / C2 / C3 (0.0 in C1), and no added value over Tm-only is shown. The simulator is not validated against an experiment.
 - **Seasonal sensitivity:** the #1 PCM changes in 15 of 16 cluster × season cases, which motivates the adaptive control of O3.
 - **Key caveats** (details in [12](12_FINAL_RESULTS_AND_LIMITATIONS.md)):
   - MCDM methods agree weakly (Kendall's W 0.21–0.32).

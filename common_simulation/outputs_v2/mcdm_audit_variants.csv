@@ -1,0 +1,231 @@
+state,ranking,cluster_id,design,variant,rho,regret_kWh,top3_kept_vs_file,top1
+rajasthan,canonical,0,a,file_method,0.7999999999999999,3.2227241407172187,3,savE® OM55
+rajasthan,canonical,0,b,file_method,1.0,0.0,3,savE® OM55
+rajasthan,canonical,0,a,gra_fixed,0.7999999999999999,3.2227241407172187,3,savE® OM55
+rajasthan,canonical,0,b,gra_fixed,1.0,0.0,3,savE® OM55
+rajasthan,canonical,0,a,entropy_only,0.7999999999999999,3.2227241407172187,3,savE® OM55
+rajasthan,canonical,0,b,entropy_only,1.0,0.0,3,savE® OM55
+rajasthan,canonical,0,a,priors_only,0.7999999999999999,3.2227241407172187,3,savE® OM55
+rajasthan,canonical,0,b,priors_only,1.0,0.0,3,savE® OM55
+rajasthan,canonical,0,a,equal_weights,0.9486832980505139,1.6113620703586093,3,savE® OM55; Palmitic-stearic acid/Expanded graphite
+rajasthan,canonical,0,b,equal_weights,0.9486832980505139,1.4813508466268104,3,savE® OM55; Palmitic-stearic acid/Expanded graphite
+rajasthan,canonical,0,a,no_Tm,0.7999999999999999,3.2227241407172187,3,savE® OM55
+rajasthan,canonical,0,b,no_Tm,1.0,0.0,3,savE® OM55
+rajasthan,canonical,0,a,Tm_only_criterion,1.0,0.0,3,Palmitic-stearic acid/Expanded graphite
+rajasthan,canonical,0,b,Tm_only_criterion,0.7999999999999999,2.962701693253564,3,Palmitic-stearic acid/Expanded graphite
+rajasthan,canonical,1,a,file_method,0.6227656561948947,0.0,3,PureTemp 60
+rajasthan,canonical,1,b,file_method,-0.7784570702436183,11.860064202637204,3,PureTemp 60
+rajasthan,canonical,1,a,gra_fixed,0.6586944440522925,0.0,3,PureTemp 60
+rajasthan,canonical,1,b,gra_fixed,-0.8503146459584138,11.860064202637204,3,PureTemp 60
+rajasthan,canonical,1,a,entropy_only,0.5952380952380953,0.0,3,PureTemp 60
+rajasthan,canonical,1,b,entropy_only,-0.8095238095238096,11.860064202637204,3,PureTemp 60
+rajasthan,canonical,1,a,priors_only,0.9047619047619048,0.0,2,PureTemp 60
+rajasthan,canonical,1,b,priors_only,-0.5476190476190477,11.860064202637204,2,PureTemp 60
+rajasthan,canonical,1,a,equal_weights,0.9221722216732094,0.0,1,PureTemp 60
+rajasthan,canonical,1,b,equal_weights,-0.37126414119311024,11.860064202637204,1,PureTemp 60
+rajasthan,canonical,1,a,no_Tm,0.8333333333333335,12.872592147303749,1,n-Hexacosane (C26)
+rajasthan,canonical,1,b,no_Tm,-0.3333333333333334,5.596045571920229,1,n-Hexacosane (C26)
+rajasthan,canonical,1,a,Tm_only_criterion,0.554257096618662,0.0,3,PureTemp 60
+rajasthan,canonical,1,b,Tm_only_criterion,-0.8675328468813838,11.860064202637204,3,PureTemp 60
+rajasthan,canonical,2,a,file_method,0.4692495090055514,38.34657957777631,3,Palmitic-stearic acid/Expanded graphite
+rajasthan,canonical,2,b,file_method,0.086560589039859,2.852292106518064,3,Palmitic-stearic acid/Expanded graphite
+rajasthan,canonical,2,a,gra_fixed,0.3052399718773975,38.34657957777631,3,Palmitic-stearic acid/Expanded graphite
+rajasthan,canonical,2,b,gra_fixed,0.06378148666094874,2.852292106518064,3,Palmitic-stearic acid/Expanded graphite
+rajasthan,canonical,2,a,entropy_only,0.07339758434175737,38.34657957777631,3,Palmitic-stearic acid/Expanded graphite
+rajasthan,canonical,2,b,entropy_only,0.1743192628116738,2.852292106518064,3,Palmitic-stearic acid/Expanded graphite
+rajasthan,canonical,2,a,priors_only,0.8382709675438977,3.0358691704057037,1,n-Heptacosane (C27)
+rajasthan,canonical,2,b,priors_only,-0.4236913042477309,14.364129005974121,1,n-Heptacosane (C27)
+rajasthan,canonical,2,a,equal_weights,0.24601430569223082,38.34657957777631,2,Palmitic-stearic acid/Expanded graphite
+rajasthan,canonical,2,b,equal_weights,0.3052399718773975,2.852292106518064,2,Palmitic-stearic acid/Expanded graphite
+rajasthan,canonical,2,a,no_Tm,-0.07272727272727274,38.34657957777631,2,Palmitic-stearic acid/Expanded graphite
+rajasthan,canonical,2,b,no_Tm,0.5,2.852292106518064,2,Palmitic-stearic acid/Expanded graphite
+rajasthan,canonical,2,a,Tm_only_criterion,0.6544404239342069,3.0358691704057037,1,n-Heptacosane (C27)
+rajasthan,canonical,2,b,Tm_only_criterion,-0.7051365131122087,14.364129005974121,1,n-Heptacosane (C27)
+assam,canonical,0,a,file_method,0.7087912087912087,33.29402908964403,3,savE® OM46
+assam,canonical,0,b,file_method,0.39010989010989006,8.533182114741294,3,savE® OM46
+assam,canonical,0,a,gra_fixed,0.5447047794019222,0.0,2,savE® OM49
+assam,canonical,0,b,gra_fixed,0.14305378044898964,5.385488860727378,2,savE® OM49
+assam,canonical,0,a,entropy_only,0.4484185810227945,49.653612653447226,2,RT50
+assam,canonical,0,b,entropy_only,0.060522753266880246,14.27691083533125,2,RT50
+assam,canonical,0,a,priors_only,0.9196993479064927,0.0,1,savE® OM49
+assam,canonical,0,b,priors_only,0.725786834793678,5.385488860727378,1,savE® OM49
+assam,canonical,0,a,equal_weights,0.30769230769230765,41.0508347098812,0,savE® OM42
+assam,canonical,0,b,equal_weights,0.5549450549450549,7.404669213694774,0,savE® OM42
+assam,canonical,0,a,no_Tm,0.20082549947646627,41.0508347098812,0,savE® OM42
+assam,canonical,0,b,no_Tm,0.5171944370078857,7.404669213694774,0,savE® OM42
+assam,canonical,0,a,Tm_only_criterion,0.38122128787578263,0.0,1,savE® OM49
+assam,canonical,0,b,Tm_only_criterion,-0.04419956960878639,5.385488860727378,1,savE® OM49
+assam,canonical,1,a,file_method,0.70151373104793,0.0,3,savE® OM49
+assam,canonical,1,b,file_method,0.3053648005738049,5.182808725980976,3,savE® OM49
+assam,canonical,1,a,gra_fixed,0.5694640875565551,0.0,2,savE® OM49
+assam,canonical,1,b,gra_fixed,0.16506205436421884,5.182808725980976,2,savE® OM49
+assam,canonical,1,a,entropy_only,0.4539206495016019,46.16596274740186,1,RT50
+assam,canonical,1,b,entropy_only,0.03576344511224741,13.521654562436652,1,RT50
+assam,canonical,1,a,priors_only,0.8839913921757278,0.0,2,savE® OM49
+assam,canonical,1,b,priors_only,0.6906182751372874,5.182808725980976,2,savE® OM49
+assam,canonical,1,a,equal_weights,0.29986273209499753,38.72439720581315,0,savE® OM42
+assam,canonical,1,b,equal_weights,0.5474558136413258,6.876187899692582,0,savE® OM42
+assam,canonical,1,a,no_Tm,0.14876089505565535,38.72439720581315,0,savE® OM42
+assam,canonical,1,b,no_Tm,0.49586965018551776,6.876187899692582,0,savE® OM42
+assam,canonical,1,a,Tm_only_criterion,0.4033210726801758,0.0,1,savE® OM49
+assam,canonical,1,b,Tm_only_criterion,-0.04419956960878639,5.182808725980976,1,savE® OM49
+assam,canonical,2,a,file_method,0.7781190959104828,27.856375876008542,3,savE® OM46
+assam,canonical,2,b,file_method,0.2553203283456271,7.810670155226376,3,savE® OM46
+assam,canonical,2,a,gra_fixed,0.5957474328064633,27.856375876008542,3,savE® OM46
+assam,canonical,2,b,gra_fixed,0.012158110873601293,7.810670155226376,3,savE® OM46
+assam,canonical,2,a,entropy_only,0.6890371996505877,0.0,3,savE® OM49
+assam,canonical,2,b,entropy_only,0.04878139466552834,5.342494984902487,3,savE® OM49
+assam,canonical,2,a,priors_only,0.7439162686493072,4.806963912764786,1,n-Docosane (C22); savE® OM49
+assam,canonical,2,b,priors_only,0.5548883643203848,2.6712474924512435,1,n-Docosane (C22); savE® OM49
+assam,canonical,2,a,equal_weights,-0.18845071854082002,33.80514457889558,0,savE® OM42
+assam,canonical,2,b,equal_weights,0.3100318272768329,6.5765526161355865,0,savE® OM42
+assam,canonical,2,a,no_Tm,-0.24390697332764166,33.80514457889558,0,savE® OM42
+assam,canonical,2,b,no_Tm,0.3231767396591252,6.5765526161355865,0,savE® OM42
+assam,canonical,2,a,Tm_only_criterion,0.7294866524160775,0.0,3,savE® OM49
+assam,canonical,2,b,Tm_only_criterion,0.042553388057604516,5.342494984902487,3,savE® OM49
+assam,canonical,3,a,file_method,0.7472527472527472,25.720101215179966,3,savE® OM46
+assam,canonical,3,b,file_method,0.2582417582417582,7.303518509332889,3,savE® OM46
+assam,canonical,3,a,gra_fixed,0.5667130533171513,0.0,2,savE® OM49
+assam,canonical,3,b,gra_fixed,0.016506205436421884,5.401542755591777,2,savE® OM49
+assam,canonical,3,a,entropy_only,0.475928923416831,38.553852315507584,2,RT50
+assam,canonical,3,b,entropy_only,-0.08803309566091672,12.35280554019971,2,RT50
+assam,canonical,3,a,priors_only,0.9350154436290934,0.0,1,savE® OM49
+assam,canonical,3,b,priors_only,0.6583836555731487,5.401542755591777,1,savE® OM49
+assam,canonical,3,a,equal_weights,0.3131868131868132,34.91436890602313,0,savE® OM42
+assam,canonical,3,b,equal_weights,0.532967032967033,6.118781979292407,0,savE® OM42
+assam,canonical,3,a,no_Tm,0.18181887173468986,34.91436890602313,0,savE® OM42
+assam,canonical,3,b,no_Tm,0.54270178381415,6.118781979292407,0,savE® OM42
+assam,canonical,3,a,Tm_only_criterion,0.4033210726801758,0.0,1,savE® OM49
+assam,canonical,3,b,Tm_only_criterion,-0.15469849363075233,5.401542755591777,1,savE® OM49
+tamilnadu,canonical,0,a,file_method,-0.7142857142857144,21.292863225580618,3,RT57HC
+tamilnadu,canonical,0,b,file_method,0.8095238095238096,0.0,3,RT57HC
+tamilnadu,canonical,0,a,gra_fixed,-0.5301589619830679,22.487188689154323,3,n-Hexacosane (C26); RT57HC
+tamilnadu,canonical,0,b,gra_fixed,0.686796837114429,2.598374111235671,3,n-Hexacosane (C26); RT57HC
+tamilnadu,canonical,0,a,entropy_only,-0.8554837795635868,21.292863225580618,2,RT57HC
+tamilnadu,canonical,0,b,entropy_only,0.6386005678432409,0.0,2,RT57HC
+tamilnadu,canonical,0,a,priors_only,0.3592878785739777,0.0,2,n-Octacosane (C28)
+tamilnadu,canonical,0,b,priors_only,0.02395252523826518,7.739575272182151,2,n-Octacosane (C28)
+tamilnadu,canonical,0,a,equal_weights,0.7857142857142858,0.0,0,n-Octacosane (C28)
+tamilnadu,canonical,0,b,equal_weights,-0.38095238095238104,7.739575272182151,0,n-Octacosane (C28)
+tamilnadu,canonical,0,a,no_Tm,-0.710894971750023,22.487188689154323,3,n-Hexacosane (C26); RT57HC
+tamilnadu,canonical,0,b,no_Tm,0.8313856449279927,2.598374111235671,3,n-Hexacosane (C26); RT57HC
+tamilnadu,canonical,0,a,Tm_only_criterion,0.8916309815169778,0.0,0,n-Octacosane (C28)
+tamilnadu,canonical,0,b,Tm_only_criterion,-0.7229440390678199,7.739575272182151,0,n-Octacosane (C28)
+tamilnadu,canonical,1,a,file_method,-0.6121212121212121,7.519057068675693,3,RT57HC
+tamilnadu,canonical,1,b,file_method,0.7696969696969697,0.0,3,RT57HC
+tamilnadu,canonical,1,a,gra_fixed,-0.40368671387966554,8.676938700177516,3,n-Hexacosane (C26); RT57HC
+tamilnadu,canonical,1,b,gra_fixed,0.37922085243241305,2.3956685341873936,3,n-Hexacosane (C26); RT57HC
+tamilnadu,canonical,1,a,entropy_only,-0.8024353176576853,27.46925675401542,1,savE® OM55; Palmitic-stearic acid/Expanded graphite
+tamilnadu,canonical,1,b,entropy_only,0.21884599572482327,6.120818586330415,1,savE® OM55; Palmitic-stearic acid/Expanded graphite
+tamilnadu,canonical,1,a,priors_only,0.7622092916488802,3.716594773859697,2,CrodaTherm 60
+tamilnadu,canonical,1,b,priors_only,-0.18293022999573122,13.726011385279037,2,CrodaTherm 60
+tamilnadu,canonical,1,a,equal_weights,0.7720400404736821,3.716594773859697,1,CrodaTherm 60
+tamilnadu,canonical,1,b,equal_weights,-0.24316221747202585,13.726011385279037,1,CrodaTherm 60
+tamilnadu,canonical,1,a,no_Tm,-0.579279061653149,8.676938700177516,2,n-Hexacosane (C26); RT57HC
+tamilnadu,canonical,1,b,no_Tm,0.5670837129867669,2.3956685341873936,2,n-Hexacosane (C26); RT57HC
+tamilnadu,canonical,1,a,Tm_only_criterion,0.9085534756454652,0.0,0,PureTemp 60
+tamilnadu,canonical,1,b,Tm_only_criterion,-0.6158651076522952,9.491010843372862,0,PureTemp 60
+tamilnadu,canonical,2,a,file_method,-0.7590912410212108,14.871514574269327,3,RT57HC
+tamilnadu,canonical,2,b,file_method,0.8434347122457899,0.0,3,RT57HC
+tamilnadu,canonical,2,a,gra_fixed,-0.5212982933415373,23.624396826405814,3,n-Pentacosane (C25); n-Hexacosane (C26)
+tamilnadu,canonical,2,b,gra_fixed,0.424312564347763,3.893365476188478,3,n-Pentacosane (C25); n-Hexacosane (C26)
+tamilnadu,canonical,2,a,entropy_only,-0.6107893935757621,22.59942087451327,3,n-Pentacosane (C25); RT57HC
+tamilnadu,canonical,2,b,entropy_only,0.45509797952703834,1.5084926829590586,3,n-Pentacosane (C25); RT57HC
+tamilnadu,canonical,2,a,priors_only,0.04761904761904763,16.921466478054526,2,n-Hexacosane (C26)
+tamilnadu,canonical,2,b,priors_only,0.023809523809523815,4.769745586458896,2,n-Hexacosane (C26)
+tamilnadu,canonical,2,a,equal_weights,0.5269555552418339,14.871514574269327,1,RT57HC
+tamilnadu,canonical,2,b,equal_weights,-0.09581010095306072,0.0,1,RT57HC
+tamilnadu,canonical,2,a,no_Tm,-0.7563225565351133,20.706769409026947,3,n-Pentacosane (C25); n-Hexacosane (C26); RT57HC
+tamilnadu,canonical,2,b,no_Tm,0.7075275528876865,2.595576984125671,3,n-Pentacosane (C25); n-Hexacosane (C26); RT57HC
+tamilnadu,canonical,2,a,Tm_only_criterion,0.9398272507881659,0.0,0,PureTemp 60
+tamilnadu,canonical,2,b,Tm_only_criterion,-0.7470421737034139,8.902280393574642,0,PureTemp 60
+tamilnadu,no_margin_posthoc,0,a,file_method,0.9761904761904763,0.0,3,n-Octacosane (C28)
+tamilnadu,no_margin_posthoc,0,b,file_method,-0.5952380952380953,7.739575272182151,3,n-Octacosane (C28)
+tamilnadu,no_margin_posthoc,0,a,gra_fixed,0.9285714285714287,0.0,3,n-Octacosane (C28)
+tamilnadu,no_margin_posthoc,0,b,gra_fixed,-0.6904761904761906,7.739575272182151,3,n-Octacosane (C28)
+tamilnadu,no_margin_posthoc,0,a,entropy_only,0.8263621207201486,0.0,3,n-Octacosane (C28)
+tamilnadu,no_margin_posthoc,0,b,entropy_only,-0.7545045450053531,7.739575272182151,3,n-Octacosane (C28)
+tamilnadu,no_margin_posthoc,0,a,priors_only,0.9221722216732094,0.0,3,n-Octacosane (C28)
+tamilnadu,no_margin_posthoc,0,b,priors_only,-0.6347419188140273,7.739575272182151,3,n-Octacosane (C28)
+tamilnadu,no_margin_posthoc,0,a,equal_weights,0.8982196964349441,0.0,3,n-Octacosane (C28)
+tamilnadu,no_margin_posthoc,0,b,equal_weights,-0.6467181814331598,7.739575272182151,3,n-Octacosane (C28)
+tamilnadu,no_margin_posthoc,0,a,no_Tm,0.7619047619047621,0.0,2,n-Octacosane (C28)
+tamilnadu,no_margin_posthoc,0,b,no_Tm,-0.523809523809524,7.739575272182151,2,n-Octacosane (C28)
+tamilnadu,no_margin_posthoc,0,a,Tm_only_criterion,0.8916309815169778,0.0,3,n-Octacosane (C28)
+tamilnadu,no_margin_posthoc,0,b,Tm_only_criterion,-0.7229440390678199,7.739575272182151,3,n-Octacosane (C28)
+tamilnadu,no_margin_posthoc,1,a,file_method,0.9636363636363635,0.0,3,PureTemp 60
+tamilnadu,no_margin_posthoc,1,b,file_method,-0.4787878787878787,9.491010843372862,3,PureTemp 60
+tamilnadu,no_margin_posthoc,1,a,gra_fixed,0.9483326481409007,0.0,3,PureTemp 60
+tamilnadu,no_margin_posthoc,1,b,gra_fixed,-0.5045616012544536,9.491010843372862,3,PureTemp 60
+tamilnadu,no_margin_posthoc,1,a,entropy_only,0.9118583155200968,1.8582973869298485,3,CrodaTherm 60; PureTemp 60
+tamilnadu,no_margin_posthoc,1,b,entropy_only,-0.6139845991168652,11.60851111432595,3,CrodaTherm 60; PureTemp 60
+tamilnadu,no_margin_posthoc,1,a,priors_only,0.9848069807617046,0.0,3,PureTemp 60
+tamilnadu,no_margin_posthoc,1,b,priors_only,-0.4194548251392446,9.491010843372862,3,PureTemp 60
+tamilnadu,no_margin_posthoc,1,a,equal_weights,0.9602850618046589,1.8582973869298485,3,CrodaTherm 60; PureTemp 60
+tamilnadu,no_margin_posthoc,1,b,equal_weights,-0.49543369430686224,11.60851111432595,3,CrodaTherm 60; PureTemp 60
+tamilnadu,no_margin_posthoc,1,a,no_Tm,0.7256232456497339,5.617825921267695,1,RT57HC; CrodaTherm 60
+tamilnadu,no_margin_posthoc,1,b,no_Tm,-0.19512557866211336,6.86300569263949,1,RT57HC; CrodaTherm 60
+tamilnadu,no_margin_posthoc,1,a,Tm_only_criterion,0.9085534756454652,0.0,3,PureTemp 60
+tamilnadu,no_margin_posthoc,1,b,Tm_only_criterion,-0.6158651076522952,9.491010843372862,3,PureTemp 60
+tamilnadu,no_margin_posthoc,2,a,file_method,0.9940297973880049,0.0,3,PureTemp 60
+tamilnadu,no_margin_posthoc,2,b,file_method,-0.5628843430992316,8.902280393574642,3,PureTemp 60
+tamilnadu,no_margin_posthoc,2,a,gra_fixed,0.9221722216732094,0.0,3,PureTemp 60
+tamilnadu,no_margin_posthoc,2,b,gra_fixed,-0.730552019767088,8.902280393574642,3,PureTemp 60
+tamilnadu,no_margin_posthoc,2,a,entropy_only,0.9285714285714287,0.0,3,PureTemp 60
+tamilnadu,no_margin_posthoc,2,b,entropy_only,-0.7380952380952381,8.902280393574642,3,PureTemp 60
+tamilnadu,no_margin_posthoc,2,a,priors_only,0.7319250547114,0.0,2,PureTemp 60
+tamilnadu,no_margin_posthoc,2,b,priors_only,-0.5611425419454067,8.902280393574642,2,PureTemp 60
+tamilnadu,no_margin_posthoc,2,a,equal_weights,0.8333333333333335,0.0,2,PureTemp 60
+tamilnadu,no_margin_posthoc,2,b,equal_weights,-0.4285714285714286,8.902280393574642,2,PureTemp 60
+tamilnadu,no_margin_posthoc,2,a,no_Tm,0.31716752370827334,12.150980233733321,1,n-Hexacosane (C26); RT57HC; CrodaTherm 60
+tamilnadu,no_margin_posthoc,2,b,no_Tm,-0.17078251276599335,5.9736952286259,1,n-Hexacosane (C26); RT57HC; CrodaTherm 60
+tamilnadu,no_margin_posthoc,2,a,Tm_only_criterion,0.9398272507881659,0.0,3,PureTemp 60
+tamilnadu,no_margin_posthoc,2,b,Tm_only_criterion,-0.7470421737034139,8.902280393574642,3,PureTemp 60
+uttarakhand,canonical,0,a,file_method,0.43010223260098407,46.93557157588498,3,PureTemp 58
+uttarakhand,canonical,0,b,file_method,0.44611405683870686,6.180905706238946,3,PureTemp 58
+uttarakhand,canonical,0,a,entropy_only,0.31751521740993743,28.183156901882512,0,Palmitic-stearic acid/Expanded graphite; savE® OM55
+uttarakhand,canonical,0,b,entropy_only,0.15604591041963542,7.316822454381622,0,Palmitic-stearic acid/Expanded graphite; savE® OM55
+uttarakhand,canonical,0,a,priors_only,0.42133796151119995,35.627761544389614,1,n-Hexacosane (C26)
+uttarakhand,canonical,0,b,priors_only,0.5561168299010398,7.701597557938953,1,n-Hexacosane (C26)
+uttarakhand,canonical,0,a,equal_weights,0.23752619584607995,119.71650779793401,2,n-Octacosane (C28)
+uttarakhand,canonical,0,b,equal_weights,0.43217940613488,10.876851116137004,2,n-Octacosane (C28)
+uttarakhand,canonical,0,a,no_Tm,0.11529933831064901,119.71650779793401,1,n-Octacosane (C28)
+uttarakhand,canonical,0,b,no_Tm,0.3185513769992931,10.876851116137004,1,n-Octacosane (C28)
+uttarakhand,canonical,0,a,Tm_only_criterion,0.5560353564797444,32.62428925870108,1,n-Hexacosane (C26); RT57HC
+uttarakhand,canonical,0,b,Tm_only_criterion,0.3526077870359356,6.109806073275649,1,n-Hexacosane (C26); RT57HC
+uttarakhand,canonical,1,a,file_method,0.3998029344280625,52.97999570933848,3,PureTemp 58
+uttarakhand,canonical,1,b,file_method,0.4581845089563748,6.032808274053991,3,PureTemp 58
+uttarakhand,canonical,1,a,entropy_only,0.30025895559418,31.70067441670676,0,Palmitic-stearic acid/Expanded graphite; savE® OM55
+uttarakhand,canonical,1,b,entropy_only,0.22704310189018043,6.634182693642629,0,Palmitic-stearic acid/Expanded graphite; savE® OM55
+uttarakhand,canonical,1,a,priors_only,0.38955281704631994,39.68223563759193,1,n-Hexacosane (C26)
+uttarakhand,canonical,1,b,priors_only,0.5132438443437599,7.219966688666773,1,n-Hexacosane (C26)
+uttarakhand,canonical,1,a,equal_weights,0.2069730337248,135.52917825467625,2,n-Octacosane (C28)
+uttarakhand,canonical,1,b,equal_weights,0.38930642057759995,11.313108824913343,2,n-Octacosane (C28)
+uttarakhand,canonical,1,a,no_Tm,0.11406750777314209,135.52917825467625,1,n-Octacosane (C28)
+uttarakhand,canonical,1,b,no_Tm,0.3050012410867169,11.313108824913343,1,n-Octacosane (C28)
+uttarakhand,canonical,1,a,Tm_only_criterion,0.5592408818164349,36.54679361834769,1,n-Hexacosane (C26); RT57HC
+uttarakhand,canonical,1,b,Tm_only_criterion,0.42386908105928195,5.822465986942802,1,n-Hexacosane (C26); RT57HC
+uttarakhand,canonical,2,a,file_method,0.5256673621360114,48.19102645975204,3,PureTemp 58
+uttarakhand,canonical,2,b,file_method,0.5473850747500814,5.215676633785279,3,PureTemp 58
+uttarakhand,canonical,2,a,entropy_only,0.45038843339127,37.6659646995779,2,savE® OM55
+uttarakhand,canonical,2,b,entropy_only,0.34709738052266453,5.50733331435265,2,savE® OM55
+uttarakhand,canonical,2,a,priors_only,0.45268610722227715,38.01024379770911,1,n-Hexacosane (C26)
+uttarakhand,canonical,2,b,priors_only,0.5542139657827444,6.469875256643604,1,n-Hexacosane (C26)
+uttarakhand,canonical,2,a,equal_weights,0.31637306583647995,131.59018731464107,1,n-Octacosane (C28)
+uttarakhand,canonical,2,b,equal_weights,0.4624861717874399,9.976516485566208,1,n-Octacosane (C28)
+uttarakhand,canonical,2,a,no_Tm,0.130574036975735,131.59018731464107,0,n-Octacosane (C28)
+uttarakhand,canonical,2,b,no_Tm,0.265582663886495,9.976516485566208,0,n-Octacosane (C28)
+uttarakhand,canonical,2,a,Tm_only_criterion,0.6403653307219055,34.34765920889595,1,n-Hexacosane (C26); RT57HC
+uttarakhand,canonical,2,b,Tm_only_criterion,0.5259527340892662,5.239413479599534,1,n-Hexacosane (C26); RT57HC
+uttarakhand,canonical,3,a,file_method,0.5809036854176867,0.0,3,PureTemp 53
+uttarakhand,canonical,3,b,file_method,0.6614734686058868,0.0,3,PureTemp 53
+uttarakhand,canonical,3,a,entropy_only,0.5744492000241568,45.20652981651892,0,RT55
+uttarakhand,canonical,3,b,entropy_only,0.5858001915782957,6.324556989846542,0,RT55
+uttarakhand,canonical,3,a,priors_only,0.4564371012071529,46.19989551020899,3,n-Hexacosane (C26)
+uttarakhand,canonical,3,b,priors_only,0.5387782652474487,4.693580603251803,3,n-Hexacosane (C26)
+uttarakhand,canonical,3,a,equal_weights,0.3420556221475437,110.29260160524336,2,n-Octacosane (C28)
+uttarakhand,canonical,3,b,equal_weights,0.46164147442178255,7.534602134333909,2,n-Octacosane (C28)
+uttarakhand,canonical,3,a,no_Tm,0.16130826665619502,110.29260160524336,1,n-Octacosane (C28)
+uttarakhand,canonical,3,b,no_Tm,0.31482923768071164,7.534602134333909,1,n-Octacosane (C28)
+uttarakhand,canonical,3,a,Tm_only_criterion,0.6199067255099422,17.88461506691783,0,Palmitic-stearic acid/Expanded graphite
+uttarakhand,canonical,3,b,Tm_only_criterion,0.5809398875199133,2.0675034418950418,0,Palmitic-stearic acid/Expanded graphite

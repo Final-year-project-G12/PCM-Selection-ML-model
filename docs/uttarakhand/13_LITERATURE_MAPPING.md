@@ -1,5 +1,14 @@
 # 13 — Literature Mapping
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - Avargani et al. (2021) is a CFD study of daytime operation. Where this file calls its 60 °C figure validated or tested, that is wrong.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
 > **2026-11-10 note (citation status, checked against `.claude/Sources/references.bib`; nothing invented).** The bib already holds entries for TOPSIS (`Hwang1981`), PROMETHEE (`Brans1985`, flagged VERIFY), VIKOR (`Opricovic2004`, `Opricovic1998`, flagged VERIFY), GRA (`Deng1982`), AHP (`Saaty1980`), SPA (`Reda2004`), clear-sky (`Ineichen2002`), MICE (`vanBuuren2011`) and quantile mapping (`Cannon2015`, flagged VERIFY); this document does not cite them yet. Not in the bib: Borda / Saari aggregation and Shannon / Zeleny entropy weighting. Clustering caveats: `Baudry2010CombiningMixtureComponents`, `Baldo2022WeatherRegimesProbabilistic`, `Babanov2023WeatherRegimeClustering` (Babanov, Semenov and Mokhov).
 
 > **Consolidation note.** Temporal- and spatial-processing justifications now live in
@@ -11,7 +20,7 @@
 ## Method
 
 Every entry below was checked against the **contents of `era5-uttarakhand/`** — the Python scripts,
-their docstrings and comments, and the four markdown files (`README.md`, `README_PREPROCESSING.md`,
+their docstrings and comments, and the five markdown files (`README.md`, `README_PREPROCESSING.md`,
 `PREPROCESSING_STEPS.md`, `NEXT_STEPS.md`, `VERIFICATION_METHODOLOGY.md`). Nothing was asserted from
 general knowledge and nothing was imported from another state's documentation.
 

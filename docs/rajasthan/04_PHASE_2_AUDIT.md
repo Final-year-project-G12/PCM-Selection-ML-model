@@ -1,5 +1,14 @@
 # 04 — Phase 2 Audit: Preprocessing, Cross-Source Validation, and Quality Control
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Rajasthan:** K = 3 stands under one common rule (spatial-block ARI 0.62). 1 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 2 of 3 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** several script names below do not exist (`03_qc_plots.py`, `03c_plots_raw_rajasthan.py`, `03b_coverage_viz`, `03b_qmap_before_after_viz`, `03d_interactive_raw_qa`, `04d_postprocess_plots`, `04e_interactive_postprocess_qc`); the files on disk are `03_plots_raw.py`, `03b_interactive_raw_qa.py`, `04c_postprocess_plots.py`, `04c_interactive_postprocess_qc.py`. Per-season GHI quantile mapping is applied to the data by `04_preprocess_rajasthan.py` (step 2b), and `04b_climate_signature.py` reads `data/preprocessed/rajasthan_cleaned_physical.csv`.
+
 **Scope of this file:** Phase 2 (raw combine + cross-source validation) and Phase 2.5 (quality
 control + cleaning), combined into a single audit because Phase 2.5 sits directly between Phase 2
 and Phase 3 and cannot be understood in isolation from Phase 2's output.

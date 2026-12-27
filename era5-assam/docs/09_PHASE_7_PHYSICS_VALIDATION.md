@@ -1,5 +1,12 @@
 # 09 — Phase 7: Physics Validation
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Assam:** K = 4 stands under one common rule (spatial-block ARI 0.49). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 **Scripts:** `10_physics_validation.py`, `physics_lib.py` and `08_phase8_supercooling_sweep.py`. The Assam-corrected lumped model (bounded collector gain, 90 °C cutoff, UA tank loss) is inherited unchanged from the earlier Assam repository.
 
 ## Setup
@@ -19,6 +26,8 @@
 | 3 | 0.885 | 5.9e-5 | 0.892 | strong |
 
 Part of the agreement comes from the shared melting-point criterion.
+
+**Superseded (2026-12-23): this ρ comes from the legacy check `10_physics_validation.py`; do not quote it. `common_simulation/outputs_v2/RESULTS.md`, design (a), gives ρ = +0.71 / +0.70 / +0.78 / +0.75; the MCDM Top-1 loses 33.3 / 27.9 / 25.7 kWh/yr in C0 / C2 / C3 (0.0 in C1), and no added value over Tm-only is shown. The simulator is not validated against an experiment.** The C1 and C2 medoids (ASP_0005, ASP_0039) have identical NASA POWER hourly files for 2016–2025 (same source grid cell), so their simulations are not independent.
 
 - **Solar fraction of the Top-3:** within about 1 percentage point of each other in every cluster (0.718–0.754). The simulation slightly prefers OM49 and n-Tricosane over the MCDM #1 (OM46). For example, OM46 ranks 5th in simulation in C0 and 3rd in C2 and C3.
 - **PCM vs plain tank** (C0 medoid): 72.3 % vs 83.8 % (−13.7 %). The literature cites +4–30 %. This is a tank-dominated 50 kg configuration and the model's limitation; it is reported, not tuned.

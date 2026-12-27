@@ -1,5 +1,12 @@
 # 01 — Project Context and Verification
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Assam:** K = 4 stands under one common rule (spatial-block ARI 0.49). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 ## Context
 Assam is one of four states in the PCM-selection study. This folder runs the same Phase 2–4 implementation as Rajasthan and Tamil Nadu: their `cluster_lib.py` is byte-identical, and so is the K-selection rule. Only file names and Assam-specific settings differ:
 - the design basis;

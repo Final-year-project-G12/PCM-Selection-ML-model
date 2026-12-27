@@ -1,5 +1,14 @@
 # Rajasthan PCM Pipeline — PLOTSV2 Plots & Verification Guide
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Rajasthan:** K = 3 stands under one common rule (spatial-block ARI 0.62). 1 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 2 of 3 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** result figures quoted in this guide (9/14/16 survivors, Top-3 tables, capped targets 48.4/52.3/51.1, rho -0.385/+0.125/-0.097, bootstrap ARI 0.827) are old, and `phase1_data_collection_rajasthan.py` is not in this folder. Current Phase 5/6 values: calibrated κ = 0.0/0.5/0.3 with 4/8/11 survivors; 5,000 Monte Carlo draws; Tm fitness σ = 4 K below / 2 K above `Tm_target_capped_C`; Top-1 savE OM55 / PureTemp 60 / Palmitic-stearic/EG; Kendall's W 1.000/0.768/0.417. Capped targets are 55.47/61.06/59.19 °C; bootstrap ARI 0.808. Legacy Borda-vs-simulation rho is -0.200 / -0.168 / +0.569. 
+
 > **Project:** Climate-Adaptive PCM Thermal Storage for Solar Water Heating — Objective 1 (climate-region-aware PCM recommendation)
 > **State:** Rajasthan | **Plot set:** V2 — the same 13 objective-1 plots + 4 verification suites that `tamilnadu_pipeline/plots/` and `era5-uttarakhand/` produce, regenerated on Rajasthan data with the same figure sizes, palette and filenames.
 

@@ -1,4 +1,17 @@
 # Objective 1: Methods Summary Table
+
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Rajasthan:** K = 3 stands under one common rule (spatial-block ARI 0.62). 1 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 2 of 3 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - **Assam:** K = 4 stands under one common rule (spatial-block ARI 0.49). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** this is an early Uttarakhand-only draft and does **not** describe the current code; do not quote its data period, record counts, feature list, 25-PCM database, five constraints, five-criterion TOPSIS+GRA ranking, cluster descriptions or example results. Current Uttarakhand pipeline: 2016-2025 data, 45 points, K = 4 (10/23/9/3), `Tm_target` 57 °C, melting window Tm_target −5/+8 °C, 55 PCMs (29/29/29/30 survivors), TOPSIS + PROMETHEE II + VIKOR + GRA with Monte Carlo. See `era5-uttarakhand/README.md` and `OBJECTIVE1_CONSOLIDATED_SUMMARY.md`.
 ## Quick Lookup Guide for Each Technique
 
 ---
@@ -32,8 +45,8 @@
 | **5f** | Constraint 5 | Absolute temperature band (0-60°C) | Safety: avoid hazardous extremes | Tm_PCM | Boolean: pass/fail | 0°C ≤ Tm ≤ 60°C |
 | **6a** | Criteria Prep | Min-Max normalization (criterion-level) | Equalize scales across different units | Criteria matrix M | M_norm ∈ [0,1] | max-min = 1 per criterion |
 | **6b** | Weighting A | Entropy weighting (Shannon entropy) | Data-driven: criteria that discriminate get higher weight | Normalized criteria | w_entropy vector | Σw = 1 |
-| **6c** | Weighting B | AHP prior (Analytic Hierarchy Process) | Expert weights from domain knowledge | Expert judgment | w_AHP vector | Σw = 1, f_Tm=0.3 (highest) |
-| **6d** | Weighting C | Hybrid weighting (50% entropy + 50% AHP) | Balance data + expertise | w_entropy, w_AHP | w_final vector | Σw = 1 |
+| **6c** | Weighting B | Fixed project prior (not AHP) | Weights set by the project | No pairwise comparison | w_AHP vector | Σw = 1, f_Tm=0.3 (highest) |
+| **6d** | Weighting C | Hybrid weighting (50% entropy + 50% fixed prior) | Balance data + prior judgement | w_entropy, w_AHP | w_final vector | Σw = 1 |
 | **6e** | Ranking Method 1 | TOPSIS (distance to ideal solution) | Favors excellence (good in key criteria) | M_norm, w_final | TOPSIS_score ∈ [0,1] | Score ∈ [0,1], 1=ideal |
 | **6f** | TOPSIS Detail | S⁺ = √(Σ wⱼ(Mᵢⱼ-ideal)²), S⁻ = √(Σ wⱼ(Mᵢⱼ-negative)²) | Euclidean distance (normalized) | Normalized criteria | S⁺, S⁻ per candidate | Positive distance to ideal |
 | **6g** | TOPSIS Score | TOPSIS = S⁻/(S⁺+S⁻) | Relative closeness to ideal solution | S⁺, S⁻ | TOPSIS_score | Score ∈ [0,1] |
@@ -117,7 +130,7 @@ STAGE 5: Feasibility Filtering
 STAGE 6: MCDM Ranking
 ├─ Min-Max Normalization (per cluster)
 ├─ Entropy Weighting (Shannon entropy)
-├─ AHP Prior (expert weights)
+├─ Fixed project prior
 ├─ Hybrid Weighting (50-50 blend)
 ├─ TOPSIS (Euclidean distance to ideal)
 ├─ GRA (correlation with ideal pattern)
@@ -163,8 +176,8 @@ STAGE 7: Recommendations
 | **Cycling threshold** | 1000+ cycles | Feasibility | Industry standard for stability proof |
 | **Supercooling limit** | ≤5K | Feasibility | Acceptable subcooling range |
 | **Gaussian σ (Tm fit)** | 10°C | Ranking | Bell curve width for temperature match |
-| **Entropy-AHP lambda** | 0.5 | Ranking | Equal weighting of data + expertise |
-| **AHP prior weights** | f_Tm=0.3, L=0.3, ρH=0.2, Cp=0.1, cycles=0.1 | Ranking | Expert consensus from PCM literature |
+| **Entropy-prior lambda** | 0.5 | Ranking | Equal weighting of data and prior |
+| **Prior weights** | f_Tm=0.3, L=0.3, ρH=0.2, Cp=0.1, cycles=0.1 | Ranking | Set by the project; not elicited |
 | **Borda n** | # candidates in cluster | Ranking | Dynamic based on survivors |
 
 ---

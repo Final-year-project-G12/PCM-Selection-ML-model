@@ -1,5 +1,13 @@
 # ERA5 Uttarakhand Pipeline
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
 Builds a solar/climate dataset for Uttarakhand, sampled at **population-weighted
 locations** and **astronomically computed sun-event times** (sunrise, solar
 noon, sunset) rather than a uniform grid on fixed clock hours. Pulls both
@@ -9,6 +17,10 @@ builds a per-point climate signature, clusters the state into climate
 regimes, and screens/ranks PCM (phase-change-material) candidates for each
 regime, ending in one recommendation card per regime.
 
+> **Status (2026-12):** the physics rank check in `10_physics_validation.py` is superseded by `common_simulation/outputs_v2/RESULTS.md`
+> (simulator unvalidated), and the Monte Carlo stability figures were re-run on 2026-12-24 after fixing a noise bug in `09b`.
+> `PCM_data/01_preprocess.py`, mentioned below, is not in this folder; only its cleaned CSV is.
+>
 > **Status (2026-11):** Phases 1-8 are complete at **K = 4** (sizes 10/23/9/3) with the **50 C
 > delivery basis** (`Tm_target` = 57 C, regime-capped to 56.51 / 55.16 C for Clusters 2 / 3). The
 > whole chain, including `09b_monte_carlo_stability.py` and `11_level_b_seasonal_analysis.py`, runs
@@ -93,7 +105,7 @@ python run_all_uttarakhand.py --include-setup # ALSO run the raw-data download s
 python run_all_uttarakhand.py --from 05_cluster_uttarakhand.py   # resume from a given stage
 ```
 
-It does not run `02_combine_uttarakhand.py`, `05c_explore_interactive.py`
+It does not run `05c_explore_interactive.py`
 (a Streamlit app — launch that one yourself) — see its own docstring
 for the full explanation. Otherwise it's exactly the same steps as below,
 in the same order, via `subprocess`.
@@ -507,8 +519,8 @@ Not a full independent seasonal GMM re-clustering (that's a bigger
 addition); this is the cheaper "nearly free" version the plan permits as
 a starting point. `L_required_season` is computed with the exact same
 formula as `04b_climate_signature.py`'s annual `L_required`
-(`DRAW_RATE_KG_PER_S` continuous overnight draw over 7 hours, no
-Tamil-Nadu-style `SHARE_PCM` split), just re-evaluated on each season's
+(`DRAW_RATE_KG_PER_S` continuous overnight draw over 7 hours, with the
+same `SHARE_PCM` split), just re-evaluated on each season's
 own mean temperature — so annual and seasonal values are on the same
 basis within this pipeline. Worth watching closely for Uttarakhand given
 how much elevation its population points span (~200–2000m, Terai plains
