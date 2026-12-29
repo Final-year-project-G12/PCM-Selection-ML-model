@@ -111,6 +111,9 @@ def main():
                                "moderate agreement — discuss the disagreement" if kw >= 0.6 else
                                "weak agreement — this regime's PCM choice is genuinely ambiguous")
             lines.append(f"\n*Kendall's W = {kw:.3f} ({agreement_note})*")
+            if "borda_copeland_agree" in cluster_top.columns and not cluster_top["borda_copeland_agree"].iloc[0]:
+                lines.append("\n*Borda and Copeland consensus disagree on #1 for this cluster "
+                              "— report both, per plan v3.0 Section 9.5.*")
         else:
             lines.append("\n**No ranked candidates** — this cluster had <2 feasibility "
                           "survivors. Widen the PCM database or relax the melting window "

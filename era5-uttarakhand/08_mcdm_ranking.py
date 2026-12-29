@@ -247,6 +247,24 @@ def borda_from_ranks(rank_series_list):
     return borda, W
 
 
+def copeland(rank_series_list):
+    """Copeland pairwise-majority consensus over the method rankings (same
+    rule as era5-tamilnadu / era5-rajasthan 08_mcdm_ranking.py). For every
+    pair (a, b): +1 to a if a beats b in a majority of methods, -1 if it
+    loses a majority, 0 on a tie. Higher score = better. Reported alongside
+    Borda as a robustness check; Borda stays the headline consensus_rank."""
+    ids = list(rank_series_list[0].index)
+    score = pd.Series(0, index=ids)
+    for a in ids:
+        for b in ids:
+            if a == b:
+                continue
+            wins = sum(1 for r in rank_series_list if r[a] < r[b])
+            losses = sum(1 for r in rank_series_list if r[a] > r[b])
+            score[a] += (1 if wins > losses else (-1 if losses > wins else 0))
+    return score
+
+
 def rank_cluster(df):
     """df: survivors for one cluster, passes_all==True rows only."""
     df = df.copy().reset_index(drop=True)
@@ -288,13 +306,21 @@ def rank_cluster(df):
     vikor_valid, vikor_note = vikor_compromise_check(vikor_q, vikor_s, vikor_r, df["name"].values)
     df["vikor_compromise_note"] = vikor_note
 
-    borda, kendall_w = borda_from_ranks([df.set_index("name")["topsis_rank"],
-                                          df.set_index("name")["gra_rank"],
-                                          df.set_index("name")["promethee_rank"],
-                                          df.set_index("name")["vikor_rank"]])
+    method_ranks = [df.set_index("name")["topsis_rank"],
+                    df.set_index("name")["gra_rank"],
+                    df.set_index("name")["promethee_rank"],
+                    df.set_index("name")["vikor_rank"]]
+    borda, kendall_w = borda_from_ranks(method_ranks)
     df["borda_score"] = df["name"].map(borda)
     df["consensus_rank"] = df["borda_score"].rank(ascending=False, method="min").astype(int)
     df["kendall_w"] = kendall_w
+
+    copeland_scores = copeland(method_ranks)
+    df["copeland_score"] = df["name"].map(copeland_scores).astype(int)
+    df["copeland_rank"] = df["copeland_score"].rank(ascending=False, method="min").astype(int)
+    borda_top1 = df.loc[df["consensus_rank"] == 1, "name"]
+    copeland_top1 = df.loc[df["copeland_rank"] == 1, "name"]
+    df["borda_copeland_agree"] = bool(set(borda_top1) & set(copeland_top1))
 
     for i, c in enumerate(CRITERIA):
         df[f"weight_{c}"] = w_final[i]
@@ -338,6 +364,13 @@ def main():
                   f"PROMETHEE={row['promethee_flow']:+.3f}(r{row['promethee_rank']})  "
                   f"VIKOR_Q={row['vikor_Q']:.3f}(r{row['vikor_rank']})")
         print(f"    VIKOR compromise check: {ranked['vikor_compromise_note'].iloc[0]}")
+        borda_top3 = list(ranked.sort_values("consensus_rank").head(3)["name"])
+        copeland_top3 = list(ranked.sort_values(["copeland_rank", "consensus_rank"]).head(3)["name"])
+        if set(borda_top3) != set(copeland_top3):
+            print(f"    [FLAG] Borda Top-3 {borda_top3} != Copeland Top-3 {copeland_top3} — reporting both.")
+        else:
+            print(f"    Copeland Top-3 matches Borda Top-3 "
+                  f"(#1 agree: {ranked['borda_copeland_agree'].iloc[0]}).")
         topk_rows.append(top3)
 
     if not full_rows:
