@@ -301,7 +301,7 @@ a tie, not by a margin.**
 | PROMETHEE II | Was "not implemented" — **now implemented and run** |
 | VIKOR | Was "not implemented" — **now implemented and run**; its compromise-check bug (see the update notice) is fixed |
 | CoCoSo | Still not implemented |
-| Copeland pairwise consensus | Still not implemented (Borda only) |
+| Copeland pairwise consensus | Was "not implemented" — **now implemented in `08_mcdm_ranking.py` (2026-12-30)**, same rule as Rajasthan/Tamil Nadu. Reported alongside Borda (`copeland_score`, `copeland_rank`, `borda_copeland_agree`); Borda stays the headline `consensus_rank`. Copeland #1 = Borda #1 in all 4 clusters; Top-3 identical in clusters 2–3; in clusters 0–1 Copeland's #3 is n-Hexacosane (C26) instead of Borda's PlusICE A58 |
 | Monte Carlo weight/property perturbation | Was "not implemented" — **now implemented in `09b_monte_carlo_stability.py` and run** (2,000 draws/cluster by default; `--draws 5000` for the full spec) |
 | Top-3 inclusion probability | Was "not computed" — **now computed**; `09_monte_carlo_top3_probability.png` exists and is populated |
 | Analytical criterion contributions | Still not implemented in `08` or `09` |
@@ -382,5 +382,5 @@ actually runs before `07` and produces a real effect. Result: a partly different
 recommendation (the high-elevation Cluster 3 genuinely different; Clusters 0 and 1 identical),
 Kendall's W of 0.782-0.842 (a much healthier agreement picture than the old pooled −0.930), and
 Monte Carlo-quantified stability. The remaining
-open items are the ones listed above that were never about the degeneracy (CoCoSo, Copeland
-consensus, a real AHP elicitation) — genuine future work, not correctness bugs.
+open items are the ones listed above that were never about the degeneracy (CoCoSo and a real AHP
+elicitation) — genuine future work, not correctness bugs.
