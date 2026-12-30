@@ -1,0 +1,35 @@
+============================================================================
+  PHASE 8 SUPERCOOLING PENALTY SENSITIVITY SWEEP SUMMARY
+============================================================================
+
+SPEARMAN RHO BY CLUSTER AND K VALUE:
+
+k_value          0.0       0.1       0.2       0.3
+cluster_id                                        
+0           0.858323  0.858323  0.858323  0.858323
+1           0.863825  0.863825  0.863825  0.863825
+2           0.765961  0.765961  0.765961  0.765961
+3           0.869327  0.869327  0.869327  0.869327
+
+BASELINE (k=0, no supercooling penalty) = the Phase 7 rho of this same run:
+  Cluster 0: +0.858
+  Cluster 1: +0.864
+  Cluster 2: +0.766
+  Cluster 3: +0.869
+
+INTERPRETATION:
+  k=0.1, Cluster 0: rho=0.858 (Δ=+0.000) — unchanged
+  k=0.1, Cluster 1: rho=0.864 (Δ=+0.000) — unchanged
+  k=0.1, Cluster 2: rho=0.766 (Δ=+0.000) — unchanged
+  k=0.1, Cluster 3: rho=0.869 (Δ=+0.000) — unchanged
+  k=0.2, Cluster 0: rho=0.858 (Δ=+0.000) — unchanged
+  k=0.2, Cluster 1: rho=0.864 (Δ=+0.000) — unchanged
+  k=0.2, Cluster 2: rho=0.766 (Δ=+0.000) — unchanged
+  k=0.2, Cluster 3: rho=0.869 (Δ=+0.000) — unchanged
+  k=0.3, Cluster 0: rho=0.858 (Δ=+0.000) — unchanged
+  k=0.3, Cluster 1: rho=0.864 (Δ=+0.000) — unchanged
+  k=0.3, Cluster 2: rho=0.766 (Δ=+0.000) — unchanged
+  k=0.3, Cluster 3: rho=0.869 (Δ=+0.000) — unchanged
+
+CONCLUSION:
+  Changes of |delta rho| <= ~0.05 are within the noise expected at n=13 candidates; the ranking agreement is not sensitive to the supercooling penalty.

@@ -1,5 +1,8 @@
 # 12 — Final Readiness Report: Uttarakhand
 
+<!-- o1-uniform-2026-12-30 -->
+> **Superseded for PCM selection (2026-12-30):** see [Uttarakhand current results](../../docs/uttarakhand/OBJECTIVE1_CURRENT.md). Design basis, PCM pool, ranking, recommendation and simulation numbers below are from the earlier per-state pipeline. Uttarakhand's features and regimes were also rebuilt.
+
 <!-- o1-review-2026-12-24 -->
 > **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
 >
@@ -30,7 +33,7 @@ readiness verdict for the `era5-uttarakhand/` pipeline.
 | 2 QA — Raw checks | `03`, `03b`, `03b_agreement_analysis` | **COMPLETE, RESOLVED 2026-09** | Noon peaks GHI (timezone OK); post-deaccumulation-fix **GHI MBE +19.55 W/m², r = 0.759**, `03b_agreement_analysis.py` decision branch **QUANTILE_MAP** (was MBE −211.4/−602 W/m², r = 0.432/-0.03 pre-fix, branch MANUAL_REVIEW) |
 | 2 — Preprocessing & QC | `04`, `04c` ×2 | **COMPLETE** | 493,155 → **489,105 rows** (99.2 %); 37 → 90 columns; **zero residual NaN** |
 | 3 — Climate Signature | `04b`, `04d` | **COMPLETE** | Two-tier merge; `Tm_target` fixed at **57 °C** for every point; real per-point `elevation_m` (196-2510m) replaces the old pressure-derived `elev_proxy` |
-| 4 — Regime Clustering | `05`, `05b` | **COMPLETE, K revised 2026-10** | **K = 4** (was 5), GMM **diagonal** covariance; sizes **10 / 23 / 9 / 3**; silhouette **0.362**, DB 0.935, CH 28.9 — best DB/CH of K = 2…10, tied-best silhouette, most seed/subsample-stable (K = 5 was worse on all three metrics) |
+| 4 — Regime Clustering | `05`, `05b` | **COMPLETE, K revised 2026-10** | **K = 4** (was 5), GMM **diagonal** covariance; sizes **10 / 23 / 9 / 3**; silhouette **0.362**, DB 0.939, CH 28.7 — best silhouette/CH of K = 2…10, second-best DB, most seed/subsample-stable (K = 5 was worse on all three metrics) |
 | 5 — Feasibility Filtering | `06`, `07`, `07b` | **COMPLETE** | 55-candidate database; window [52, 65] °C at Tm_target=57; **29/29/29/30 survivors**; `07b`'s regime cap gives Clusters 2/3 56.51/55.16 °C, but only Cluster 3's survivor set changes. A floating-point edge in the window comparison (made Cluster 0 drop two `Tm` = 52.0 °C candidates) fixed 2026-10 |
 | 6 — MCDM Ranking | `08` | **COMPLETE** | TOPSIS + GRA + PROMETHEE II + VIKOR + Borda (was TOPSIS+GRA only); **PureTemp 58 #1 in Clusters 0/1/2, PureTemp 53 in Cluster 3** (high Himalaya); Clusters 0 and 1 rank identically; Kendall's W 0.782-0.842 per cluster (was pooled TOPSIS-vs-GRA ρ = −0.930, a two-method-era figure) |
 | 7 — Physics Validation | `10_physics_validation.py` | **COMPLETE, RESOLVED 2026-09** | Backward-Euler grey-box tank model, two solver bugs fixed (verified against `scipy.integrate.solve_ivp`); **0% in [54%, 84%] SF band** (actual ~12-20%) — the previous 92%/+0.124 figures were inflated by those bugs and are not valid; current per-cluster ρ ranges −0.338 to +0.105 (n = 20, all p >= 0.14; file `physics_validation_spearman.csv`), none significant; predictive validity not established. The high-elevation Cluster 3 never meets the delivery target (0 h/yr). A later Phase 3/Phase 7 tank/PCM/collector sizing reconciliation (also 2026-09) left this result essentially unchanged, confirming it as a genuine climate-vs-design finding rather than a sizing bug — see `09_PHASE_7_AUDIT.md` |
@@ -124,7 +127,7 @@ readiness verdict for the `era5-uttarakhand/` pipeline.
 
 8. **No committed bootstrap stability and no external climate classification.** Phase 7 and Monte
    Carlo now exist (both give weak-agreement results), and the K = 4 choice was checked once by hand
-   with a subsample ARI (mean 0.91), but the partition still has no external validation.
+   with a subsample ARI (mean 0.90), but the partition still has no external validation.
 
 9. **59.1 % of the PCM database's flagged property cells are MICE-RF-PMM estimates**, and three of
    the five MCDM criteria (`TC_W_mK` 34–39/55 imputed, `cycles_confidence` 48/55,
@@ -179,11 +182,11 @@ readiness verdict for the `era5-uttarakhand/` pipeline.
 
 ### Open, medium priority
 
-8. **The Hampel filter flagged 10.0 % of `era5_cloud_cover` and 6.9 % of `era5_GHI`** — a known
+8. **The Hampel filter flagged 10.0 % of `era5_cloud_cover` and 6.6 % of `era5_GHI`** — a known
    weakness of univariate MAD filtering on bounded bimodal and high-variance-by-nature variables.
-   113,226 values across five columns were replaced by imputation. Clouds are weather, not errors.
+   111,813 values across five columns were replaced by imputation. Clouds are weather, not errors.
 
-9. **Imputed and flagged climate cells are unmarked in the output.** 113,226 Hampel-NaN'd plus
+9. **Imputed and flagged climate cells are unmarked in the output.** 111,813 Hampel-NaN'd plus
    182,899 bounds-NaN'd values were imputed with no `{col}_imputed` flag. The *PCM* database carries
    such flags; the climate data does not.
 
@@ -341,7 +344,7 @@ readiness verdict for the `era5-uttarakhand/` pipeline.
   four-method run (PureTemp 58/53 are). The current pick is decided across four methods with
   Kendall's W 0.782-0.842, materially more agreement than the old two-method Borda tie.
 - That the K = 4 partition is externally valid (no Köppen-Geiger) — still true. Its internal
-  stability was checked once by hand (subsample ARI mean 0.91), but no stability check is part of
+  stability was checked once by hand (subsample ARI mean 0.90), but no stability check is part of
   the pipeline.
 - That AHP informed the weights (it did not — entropy weights were blended with a fixed placeholder prior) — still true.
 - ~~That soft cluster membership captured boundary behaviour (all 45 points came back at 1.000).~~

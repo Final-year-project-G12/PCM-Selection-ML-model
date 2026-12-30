@@ -180,8 +180,10 @@ def build_tier2_row(point_id, daily_df):
     row["Ta_mean_true"] = daily_df["Ta_mean_true"].mean()
     row["Ta_p95_true"] = daily_df["Ta_mean_true"].quantile(0.95)
     row["Ta_p05_true"] = daily_df["Ta_mean_true"].quantile(0.05)
-    row["HDD18_true"] = np.maximum(0, 18 - daily_df["Ta_mean_true"]).sum()
-    row["CDD24_true"] = np.maximum(0, daily_df["Ta_mean_true"] - 24).sum()
+    # per year, as in Tamil Nadu (was a multi-year total)
+    n_years = max(pd.to_datetime(daily_df["date"]).dt.year.nunique(), 1)
+    row["HDD18_true"] = np.maximum(0, 18 - daily_df["Ta_mean_true"]).sum() / n_years
+    row["CDD24_true"] = np.maximum(0, daily_df["Ta_mean_true"] - 24).sum() / n_years
     row["RH_mean_true"] = daily_df["RH_mean_true"].mean()
     row["wind_mean_true"] = daily_df["wind_mean_true"].mean()
 

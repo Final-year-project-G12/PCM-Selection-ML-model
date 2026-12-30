@@ -1,0 +1,824 @@
+state,cluster_id,ranking,change,material,pairs_reversed,leader_among_originals_changed,new_material_rank
+rajasthan,0,canonical,removed,Myristic acid/NBR-1.0,0,False,
+rajasthan,0,canonical,removed,Myristic acid/NBR-0.5,0,False,
+rajasthan,0,canonical,removed,savE® OM55,0,False,
+rajasthan,0,canonical,removed,Palmitic-stearic acid/Expanded graphite,0,False,
+rajasthan,0,canonical,added_near_miss,RT44HC,0,False,1.0
+rajasthan,0,canonical,added_near_miss,savE® OM42,0,False,2.0
+rajasthan,0,canonical,added_near_miss,RT47,0,False,3.0
+rajasthan,0,canonical,added_near_miss,n-Docosane (C22),0,False,1.0
+rajasthan,0,canonical,added_near_miss,Lauric acid (C12),0,False,2.0
+rajasthan,0,canonical,added_near_miss,RT45HC,0,False,1.0
+rajasthan,0,canonical,added_near_miss,savE® OM46,0,False,3.0
+rajasthan,0,canonical,added_near_miss,n-Tricosane (C23),0,False,2.0
+rajasthan,0,canonical,added_near_miss,RT50,0,False,3.0
+rajasthan,0,canonical,added_near_miss,Paraffin/Expanded graphite (85.56% paraffin),0,False,3.0
+rajasthan,0,canonical,added_near_miss,savE® OM49,0,False,2.0
+rajasthan,0,canonical,added_near_miss,Paraffin/HDPE PCM3,0,False,2.0
+rajasthan,0,canonical,added_near_miss,PlusICE A50,0,False,3.0
+rajasthan,0,canonical,added_near_miss,savE® OM50,0,False,2.0
+rajasthan,0,canonical,added_near_miss,Paraffin/HDPE PCM6,0,False,2.0
+rajasthan,0,canonical,added_near_miss,Paraffin/HDPE PCM2,0,False,2.0
+rajasthan,0,canonical,added_near_miss,savE® OM48,0,False,3.0
+rajasthan,0,canonical,added_near_miss,PlusICE A52,0,False,2.0
+rajasthan,0,canonical,added_near_miss,n-Tetracosane (C24),0,False,1.0
+rajasthan,0,canonical,added_near_miss,Paraffin/Expanded graphite (92% paraffin),0,False,3.0
+rajasthan,0,canonical,added_near_miss,Myristic acid (C14),0,False,1.0
+rajasthan,0,canonical,added_near_miss,PureTemp 53,0,False,1.0
+rajasthan,0,canonical,added_near_miss,RT54HC,0,False,2.0
+rajasthan,0,canonical,added_near_miss,RT55,0,False,2.0
+rajasthan,0,canonical,added_near_miss,n-Pentacosane (C25),0,False,1.0
+rajasthan,0,canonical,added_near_miss,RT57HC,0,False,1.0
+rajasthan,0,canonical,added_near_miss,n-Hexacosane (C26),0,False,1.0
+rajasthan,0,canonical,added_near_miss,PlusICE A58,0,False,1.0
+rajasthan,0,canonical,added_near_miss,PureTemp 58,0,False,1.0
+rajasthan,0,canonical,added_near_miss,RT60,0,False,3.0
+rajasthan,0,canonical,added_near_miss,n-Heptacosane (C27),0,False,1.0
+rajasthan,0,canonical,added_near_miss,CrodaTherm 60,0,False,1.0
+rajasthan,0,canonical,added_near_miss,Palmitic acid/Expanded graphite (80/20),0,False,3.0
+rajasthan,0,canonical,added_near_miss,PureTemp 60,0,False,1.0
+rajasthan,0,canonical,added_near_miss,RT65,0,False,3.0
+rajasthan,0,canonical,added_near_miss,n-Octacosane (C28),0,False,1.0
+rajasthan,0,canonical,added_near_miss,PlusICE A62,0,False,2.0
+rajasthan,0,canonical,added_near_miss,RT62HC,0,False,2.0
+rajasthan,0,canonical,added_near_miss,Palmitic acid (C16),0,False,2.0
+rajasthan,0,canonical,added_near_miss,PureTemp 63,0,False,2.0
+rajasthan,0,canonical,added_near_miss,RT64HC,0,False,1.0
+rajasthan,0,canonical,added_near_miss,n-Nonacosane (C29),0,False,2.0
+rajasthan,0,canonical,added_near_miss,n-Triacontane (C30),0,False,1.0
+rajasthan,0,canonical,added_near_miss,savE® OM65,0,False,2.0
+rajasthan,0,canonical,added_near_miss,Stearic acid (C18),0,False,1.0
+rajasthan,0,canonical,added_near_miss,PureTemp 68,0,False,2.0
+rajasthan,0,canonical,added_near_miss,n-Hentriacontane (C31),0,False,1.0
+rajasthan,0,canonical,added_near_miss,RT69HC,0,False,1.0
+rajasthan,0,canonical,added_near_miss,n-Dotriacontane (C32),0,False,3.0
+rajasthan,0,canonical,added_near_miss,RT70HC,0,False,1.0
+rajasthan,0,canonical,added_near_miss,Myristic acid,0,False,2.0
+rajasthan,0,canonical,added_near_miss,Palmitic acid,0,False,2.0
+rajasthan,0,canonical,added_near_miss,Myristic-Palmitic eutectic (58/42),0,False,3.0
+rajasthan,0,canonical,added_near_miss,Palmitic-Stearic eutectic (64.2/35.8),0,False,2.0
+rajasthan,0,canonical,added_near_miss,Paraffin wax (generic),0,False,3.0
+rajasthan,0,canonical,added_near_miss,C22H46 (docosane-class paraffin),0,False,2.0
+rajasthan,0,canonical,added_near_miss,C30H62 (triacontane-class paraffin),0,False,2.0
+rajasthan,1,canonical,removed,n-Pentacosane (C25),0,False,
+rajasthan,1,canonical,removed,RT57HC,0,False,
+rajasthan,1,canonical,removed,n-Hexacosane (C26),0,False,
+rajasthan,1,canonical,removed,PlusICE A58,0,False,
+rajasthan,1,canonical,removed,PureTemp 58,0,False,
+rajasthan,1,canonical,removed,n-Heptacosane (C27),0,False,
+rajasthan,1,canonical,removed,CrodaTherm 60,0,False,
+rajasthan,1,canonical,removed,PureTemp 60,0,False,
+rajasthan,1,canonical,added_near_miss,RT44HC,0,False,8.0
+rajasthan,1,canonical,added_near_miss,n-Docosane (C22),0,False,8.0
+rajasthan,1,canonical,added_near_miss,RT45HC,0,False,8.0
+rajasthan,1,canonical,added_near_miss,n-Tricosane (C23),0,False,9.0
+rajasthan,1,canonical,added_near_miss,savE® OM49,0,False,9.0
+rajasthan,1,canonical,added_near_miss,PlusICE A52,0,False,9.0
+rajasthan,1,canonical,added_near_miss,n-Tetracosane (C24),0,False,8.0
+rajasthan,1,canonical,added_near_miss,PureTemp 53,0,False,8.0
+rajasthan,1,canonical,added_near_miss,RT55,0,False,8.0
+rajasthan,1,canonical,added_near_miss,Myristic acid/NBR-1.0,0,False,8.0
+rajasthan,1,canonical,added_near_miss,Myristic acid/NBR-0.5,0,False,8.0
+rajasthan,1,canonical,added_near_miss,savE® OM55,0,False,7.0
+rajasthan,1,canonical,added_near_miss,Palmitic-stearic acid/Expanded graphite,0,False,8.0
+rajasthan,1,canonical,added_near_miss,RT60,0,False,8.0
+rajasthan,1,canonical,added_near_miss,Palmitic acid/Expanded graphite (80/20),0,False,3.0
+rajasthan,1,canonical,added_near_miss,n-Octacosane (C28),0,False,1.0
+rajasthan,1,canonical,added_near_miss,RT62HC,0,False,6.0
+rajasthan,1,canonical,added_near_miss,RT64HC,0,False,7.0
+rajasthan,1,canonical,added_near_miss,n-Nonacosane (C29),0,False,8.0
+rajasthan,1,canonical,added_near_miss,n-Triacontane (C30),0,False,5.0
+rajasthan,1,canonical,added_near_miss,Stearic acid (C18),0,False,4.0
+rajasthan,1,canonical,added_near_miss,n-Hentriacontane (C31),0,False,5.0
+rajasthan,1,canonical,added_near_miss,RT69HC,0,False,8.0
+rajasthan,1,canonical,added_near_miss,RT70HC,0,False,6.0
+rajasthan,1,canonical,added_near_miss,C22H46 (docosane-class paraffin),0,False,8.0
+rajasthan,1,canonical,added_near_miss,C30H62 (triacontane-class paraffin),0,False,7.0
+rajasthan,2,canonical,removed,RT55,0,False,
+rajasthan,2,canonical,removed,n-Pentacosane (C25),1,False,
+rajasthan,2,canonical,removed,Myristic acid/NBR-0.5,1,True,
+rajasthan,2,canonical,removed,savE® OM55,0,False,
+rajasthan,2,canonical,removed,Palmitic-stearic acid/Expanded graphite,0,True,
+rajasthan,2,canonical,removed,RT57HC,1,False,
+rajasthan,2,canonical,removed,n-Hexacosane (C26),1,False,
+rajasthan,2,canonical,removed,PlusICE A58,0,False,
+rajasthan,2,canonical,removed,PureTemp 58,0,False,
+rajasthan,2,canonical,removed,RT60,0,False,
+rajasthan,2,canonical,removed,n-Heptacosane (C27),0,False,
+rajasthan,2,canonical,added_near_miss,RT44HC,0,False,10.0
+rajasthan,2,canonical,added_near_miss,savE® OM42,0,False,8.0
+rajasthan,2,canonical,added_near_miss,RT47,1,False,12.0
+rajasthan,2,canonical,added_near_miss,n-Docosane (C22),1,False,10.0
+rajasthan,2,canonical,added_near_miss,Lauric acid (C12),1,True,12.0
+rajasthan,2,canonical,added_near_miss,RT45HC,0,False,9.0
+rajasthan,2,canonical,added_near_miss,savE® OM46,0,False,10.0
+rajasthan,2,canonical,added_near_miss,n-Tricosane (C23),0,True,12.0
+rajasthan,2,canonical,added_near_miss,RT50,1,False,12.0
+rajasthan,2,canonical,added_near_miss,Paraffin/Expanded graphite (85.56% paraffin),1,False,12.0
+rajasthan,2,canonical,added_near_miss,savE® OM49,1,False,12.0
+rajasthan,2,canonical,added_near_miss,Paraffin/HDPE PCM3,0,False,12.0
+rajasthan,2,canonical,added_near_miss,PlusICE A50,1,False,12.0
+rajasthan,2,canonical,added_near_miss,savE® OM50,0,False,9.0
+rajasthan,2,canonical,added_near_miss,Paraffin/HDPE PCM6,0,False,12.0
+rajasthan,2,canonical,added_near_miss,Paraffin/HDPE PCM2,1,True,12.0
+rajasthan,2,canonical,added_near_miss,savE® OM48,1,False,12.0
+rajasthan,2,canonical,added_near_miss,PlusICE A52,1,False,12.0
+rajasthan,2,canonical,added_near_miss,n-Tetracosane (C24),1,False,10.0
+rajasthan,2,canonical,added_near_miss,Paraffin/Expanded graphite (92% paraffin),1,False,9.0
+rajasthan,2,canonical,added_near_miss,Myristic acid (C14),1,False,11.0
+rajasthan,2,canonical,added_near_miss,PureTemp 53,0,False,7.0
+rajasthan,2,canonical,added_near_miss,RT54HC,0,False,12.0
+rajasthan,2,canonical,added_near_miss,Myristic acid/NBR-1.0,0,False,10.0
+rajasthan,2,canonical,added_near_miss,CrodaTherm 60,1,False,1.0
+rajasthan,2,canonical,added_near_miss,Palmitic acid/Expanded graphite (80/20),1,False,1.0
+rajasthan,2,canonical,added_near_miss,PureTemp 60,0,False,5.0
+rajasthan,2,canonical,added_near_miss,RT65,0,False,12.0
+rajasthan,2,canonical,added_near_miss,n-Octacosane (C28),0,False,5.0
+rajasthan,2,canonical,added_near_miss,PlusICE A62,0,False,12.0
+rajasthan,2,canonical,added_near_miss,RT62HC,0,False,11.0
+rajasthan,2,canonical,added_near_miss,Palmitic acid (C16),0,False,11.0
+rajasthan,2,canonical,added_near_miss,PureTemp 63,0,False,11.0
+rajasthan,2,canonical,added_near_miss,RT64HC,2,False,9.0
+rajasthan,2,canonical,added_near_miss,n-Nonacosane (C29),1,False,11.0
+rajasthan,2,canonical,added_near_miss,n-Triacontane (C30),1,False,9.0
+rajasthan,2,canonical,added_near_miss,savE® OM65,0,False,9.0
+rajasthan,2,canonical,added_near_miss,Stearic acid (C18),1,False,6.0
+rajasthan,2,canonical,added_near_miss,PureTemp 68,1,True,12.0
+rajasthan,2,canonical,added_near_miss,n-Hentriacontane (C31),1,False,7.0
+rajasthan,2,canonical,added_near_miss,RT69HC,1,False,10.0
+rajasthan,2,canonical,added_near_miss,n-Dotriacontane (C32),1,True,9.0
+rajasthan,2,canonical,added_near_miss,RT70HC,1,False,8.0
+rajasthan,2,canonical,added_near_miss,Myristic acid,0,False,7.0
+rajasthan,2,canonical,added_near_miss,Palmitic acid,0,False,9.0
+rajasthan,2,canonical,added_near_miss,Myristic-Palmitic eutectic (58/42),1,False,9.0
+rajasthan,2,canonical,added_near_miss,Palmitic-Stearic eutectic (64.2/35.8),0,False,9.0
+rajasthan,2,canonical,added_near_miss,Paraffin wax (generic),0,False,12.0
+rajasthan,2,canonical,added_near_miss,C22H46 (docosane-class paraffin),1,False,8.0
+rajasthan,2,canonical,added_near_miss,C30H62 (triacontane-class paraffin),1,False,8.0
+tamilnadu,0,canonical,removed,n-Hexacosane (C26),0,False,
+tamilnadu,0,canonical,removed,RT57HC,0,False,
+tamilnadu,0,canonical,removed,PlusICE A58,0,False,
+tamilnadu,0,canonical,removed,PureTemp 58,0,False,
+tamilnadu,0,canonical,removed,n-Heptacosane (C27),0,False,
+tamilnadu,0,canonical,removed,CrodaTherm 60,0,False,
+tamilnadu,0,canonical,removed,PureTemp 60,0,False,
+tamilnadu,0,canonical,removed,n-Octacosane (C28),1,False,
+tamilnadu,0,canonical,added_near_miss,RT44HC,9,True,1.0
+tamilnadu,0,canonical,added_near_miss,n-Docosane (C22),5,False,1.0
+tamilnadu,0,canonical,added_near_miss,C22H46 (docosane-class paraffin),6,False,1.0
+tamilnadu,0,canonical,added_near_miss,RT45HC,7,False,1.0
+tamilnadu,0,canonical,added_near_miss,n-Tricosane (C23),6,False,1.0
+tamilnadu,0,canonical,added_near_miss,savE® OM49,5,False,1.0
+tamilnadu,0,canonical,added_near_miss,PlusICE A52,3,True,1.0
+tamilnadu,0,canonical,added_near_miss,n-Tetracosane (C24),3,True,1.0
+tamilnadu,0,canonical,added_near_miss,PureTemp 53,4,True,1.0
+tamilnadu,0,canonical,added_near_miss,n-Pentacosane (C25),3,True,1.0
+tamilnadu,0,canonical,added_near_miss,Myristic acid/NBR-1.0,1,False,3.0
+tamilnadu,0,canonical,added_near_miss,Myristic acid/NBR-0.5,1,False,5.0
+tamilnadu,0,canonical,added_near_miss,savE® OM55,0,False,3.0
+tamilnadu,0,canonical,added_near_miss,Palmitic-stearic acid/Expanded graphite,1,False,3.0
+tamilnadu,0,canonical,added_near_miss,RT60,1,False,7.0
+tamilnadu,0,canonical,added_near_miss,Palmitic acid/Expanded graphite (80/20),1,False,9.0
+tamilnadu,0,canonical,added_near_miss,RT65,1,False,9.0
+tamilnadu,0,canonical,added_near_miss,PlusICE A62,0,False,9.0
+tamilnadu,0,canonical,added_near_miss,RT62HC,0,False,9.0
+tamilnadu,0,canonical,added_near_miss,PureTemp 63,0,False,9.0
+tamilnadu,0,canonical,added_near_miss,RT64HC,0,True,9.0
+tamilnadu,0,canonical,added_near_miss,n-Nonacosane (C29),1,True,9.0
+tamilnadu,0,canonical,added_near_miss,n-Triacontane (C30),3,True,8.0
+tamilnadu,0,canonical,added_near_miss,C30H62 (triacontane-class paraffin),4,False,8.0
+tamilnadu,0,canonical,added_near_miss,Stearic acid (C18),6,False,9.0
+tamilnadu,0,canonical,added_near_miss,PureTemp 68,4,False,9.0
+tamilnadu,0,canonical,added_near_miss,n-Hentriacontane (C31),9,False,9.0
+tamilnadu,0,canonical,added_near_miss,RT69HC,7,False,9.0
+tamilnadu,0,canonical,added_near_miss,RT70HC,8,False,9.0
+tamilnadu,0,no_margin_posthoc,removed,n-Hexacosane (C26),1,False,
+tamilnadu,0,no_margin_posthoc,removed,RT57HC,1,False,
+tamilnadu,0,no_margin_posthoc,removed,PlusICE A58,0,False,
+tamilnadu,0,no_margin_posthoc,removed,PureTemp 58,0,False,
+tamilnadu,0,no_margin_posthoc,removed,n-Heptacosane (C27),0,False,
+tamilnadu,0,no_margin_posthoc,removed,CrodaTherm 60,0,False,
+tamilnadu,0,no_margin_posthoc,removed,PureTemp 60,0,False,
+tamilnadu,0,no_margin_posthoc,removed,n-Octacosane (C28),1,False,
+tamilnadu,0,no_margin_posthoc,added_near_miss,RT44HC,1,False,9.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,n-Docosane (C22),0,False,9.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,C22H46 (docosane-class paraffin),0,False,8.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,RT45HC,1,False,9.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,n-Tricosane (C23),0,False,9.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,savE® OM49,0,False,9.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,PlusICE A52,0,False,9.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,n-Tetracosane (C24),0,False,9.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,PureTemp 53,0,False,9.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,n-Pentacosane (C25),0,False,9.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,Myristic acid/NBR-1.0,1,False,9.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,Myristic acid/NBR-0.5,1,False,9.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,savE® OM55,0,False,9.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,Palmitic-stearic acid/Expanded graphite,1,False,9.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,RT60,3,False,8.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,Palmitic acid/Expanded graphite (80/20),2,False,4.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,RT65,3,False,4.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,PlusICE A62,0,False,4.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,RT62HC,0,False,4.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,PureTemp 63,1,False,5.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,RT64HC,0,False,4.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,n-Nonacosane (C29),0,False,8.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,n-Triacontane (C30),0,False,4.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,C30H62 (triacontane-class paraffin),0,False,7.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,Stearic acid (C18),0,False,5.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,PureTemp 68,0,False,9.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,n-Hentriacontane (C31),0,False,5.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,RT69HC,0,False,8.0
+tamilnadu,0,no_margin_posthoc,added_near_miss,RT70HC,0,False,5.0
+tamilnadu,1,canonical,removed,n-Pentacosane (C25),3,False,
+tamilnadu,1,canonical,removed,savE® OM55,0,False,
+tamilnadu,1,canonical,removed,Palmitic-stearic acid/Expanded graphite,1,False,
+tamilnadu,1,canonical,removed,n-Hexacosane (C26),0,False,
+tamilnadu,1,canonical,removed,RT57HC,1,False,
+tamilnadu,1,canonical,removed,PlusICE A58,0,False,
+tamilnadu,1,canonical,removed,PureTemp 58,0,False,
+tamilnadu,1,canonical,removed,n-Heptacosane (C27),0,False,
+tamilnadu,1,canonical,removed,CrodaTherm 60,0,False,
+tamilnadu,1,canonical,removed,PureTemp 60,1,False,
+tamilnadu,1,canonical,added_near_miss,RT44HC,21,False,1.0
+tamilnadu,1,canonical,added_near_miss,savE® OM42,19,False,1.0
+tamilnadu,1,canonical,added_near_miss,n-Docosane (C22),17,False,1.0
+tamilnadu,1,canonical,added_near_miss,C22H46 (docosane-class paraffin),13,False,1.0
+tamilnadu,1,canonical,added_near_miss,Lauric acid (C12),18,False,1.0
+tamilnadu,1,canonical,added_near_miss,RT45HC,18,False,1.0
+tamilnadu,1,canonical,added_near_miss,savE® OM46,13,False,1.0
+tamilnadu,1,canonical,added_near_miss,n-Tricosane (C23),15,False,1.0
+tamilnadu,1,canonical,added_near_miss,savE® OM49,9,False,1.0
+tamilnadu,1,canonical,added_near_miss,Paraffin/HDPE PCM3,11,False,1.0
+tamilnadu,1,canonical,added_near_miss,PlusICE A50,10,False,1.0
+tamilnadu,1,canonical,added_near_miss,savE® OM50,11,False,1.0
+tamilnadu,1,canonical,added_near_miss,Paraffin/HDPE PCM6,11,False,1.0
+tamilnadu,1,canonical,added_near_miss,Paraffin/HDPE PCM2,8,False,1.0
+tamilnadu,1,canonical,added_near_miss,PlusICE A52,5,False,2.0
+tamilnadu,1,canonical,added_near_miss,n-Tetracosane (C24),4,False,1.0
+tamilnadu,1,canonical,added_near_miss,Palmitic-Stearic eutectic (64.2/35.8),5,False,1.0
+tamilnadu,1,canonical,added_near_miss,Myristic acid,2,False,1.0
+tamilnadu,1,canonical,added_near_miss,Myristic acid (C14),2,False,2.0
+tamilnadu,1,canonical,added_near_miss,PureTemp 53,2,False,1.0
+tamilnadu,1,canonical,added_near_miss,RT54HC,7,False,2.0
+tamilnadu,1,canonical,added_near_miss,RT55,0,False,2.0
+tamilnadu,1,canonical,added_near_miss,Myristic acid/NBR-1.0,2,False,11.0
+tamilnadu,1,canonical,added_near_miss,Myristic acid/NBR-0.5,2,False,11.0
+tamilnadu,1,canonical,added_near_miss,RT60,0,False,11.0
+tamilnadu,1,canonical,added_near_miss,Palmitic acid/Expanded graphite (80/20),0,False,11.0
+tamilnadu,1,canonical,added_near_miss,n-Octacosane (C28),1,False,6.0
+tamilnadu,1,canonical,added_near_miss,PlusICE A62,0,False,11.0
+tamilnadu,1,canonical,added_near_miss,RT62HC,0,False,11.0
+tamilnadu,1,canonical,added_near_miss,Palmitic acid (C16),0,False,11.0
+tamilnadu,1,canonical,added_near_miss,Palmitic acid,0,False,11.0
+tamilnadu,1,canonical,added_near_miss,PureTemp 63,0,False,11.0
+tamilnadu,1,canonical,added_near_miss,RT64HC,4,False,11.0
+tamilnadu,1,canonical,added_near_miss,n-Nonacosane (C29),3,False,11.0
+tamilnadu,1,canonical,added_near_miss,n-Triacontane (C30),3,False,11.0
+tamilnadu,1,canonical,added_near_miss,C30H62 (triacontane-class paraffin),3,False,11.0
+tamilnadu,1,canonical,added_near_miss,savE® OM65,4,False,11.0
+tamilnadu,1,canonical,added_near_miss,Stearic acid (C18),5,False,11.0
+tamilnadu,1,canonical,added_near_miss,PureTemp 68,4,False,11.0
+tamilnadu,1,canonical,added_near_miss,n-Hentriacontane (C31),6,False,11.0
+tamilnadu,1,canonical,added_near_miss,RT69HC,5,False,11.0
+tamilnadu,1,canonical,added_near_miss,RT70HC,11,False,11.0
+tamilnadu,1,no_margin_posthoc,removed,n-Pentacosane (C25),0,True,
+tamilnadu,1,no_margin_posthoc,removed,savE® OM55,1,True,
+tamilnadu,1,no_margin_posthoc,removed,Palmitic-stearic acid/Expanded graphite,1,False,
+tamilnadu,1,no_margin_posthoc,removed,n-Hexacosane (C26),0,False,
+tamilnadu,1,no_margin_posthoc,removed,RT57HC,0,False,
+tamilnadu,1,no_margin_posthoc,removed,PlusICE A58,0,False,
+tamilnadu,1,no_margin_posthoc,removed,PureTemp 58,0,False,
+tamilnadu,1,no_margin_posthoc,removed,n-Heptacosane (C27),0,False,
+tamilnadu,1,no_margin_posthoc,removed,CrodaTherm 60,1,False,
+tamilnadu,1,no_margin_posthoc,removed,PureTemp 60,0,False,
+tamilnadu,1,no_margin_posthoc,added_near_miss,RT44HC,0,True,10.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,savE® OM42,0,False,11.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,n-Docosane (C22),0,False,8.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,C22H46 (docosane-class paraffin),0,False,8.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,Lauric acid (C12),0,False,11.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,RT45HC,0,True,8.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,savE® OM46,0,False,11.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,n-Tricosane (C23),0,True,11.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,savE® OM49,0,True,11.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,Paraffin/HDPE PCM3,0,False,11.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,PlusICE A50,0,False,11.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,savE® OM50,0,False,11.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,Paraffin/HDPE PCM6,0,False,11.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,Paraffin/HDPE PCM2,0,False,11.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,PlusICE A52,0,False,11.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,n-Tetracosane (C24),0,False,9.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,Palmitic-Stearic eutectic (64.2/35.8),0,False,8.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,Myristic acid,0,False,8.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,Myristic acid (C14),0,False,9.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,PureTemp 53,0,False,8.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,RT54HC,0,False,11.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,RT55,1,False,8.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,Myristic acid/NBR-1.0,2,True,11.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,Myristic acid/NBR-0.5,2,True,11.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,RT60,3,False,8.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,Palmitic acid/Expanded graphite (80/20),3,True,5.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,n-Octacosane (C28),1,False,1.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,PlusICE A62,0,False,3.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,RT62HC,0,False,4.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,Palmitic acid (C16),0,False,6.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,Palmitic acid,1,False,6.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,PureTemp 63,0,False,7.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,RT64HC,0,False,6.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,n-Nonacosane (C29),0,False,8.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,n-Triacontane (C30),1,False,7.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,C30H62 (triacontane-class paraffin),0,False,8.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,savE® OM65,0,False,11.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,Stearic acid (C18),4,True,7.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,PureTemp 68,1,True,11.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,n-Hentriacontane (C31),1,False,7.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,RT69HC,1,False,8.0
+tamilnadu,1,no_margin_posthoc,added_near_miss,RT70HC,3,False,7.0
+tamilnadu,2,canonical,removed,n-Pentacosane (C25),1,False,
+tamilnadu,2,canonical,removed,n-Hexacosane (C26),1,False,
+tamilnadu,2,canonical,removed,RT57HC,0,False,
+tamilnadu,2,canonical,removed,PlusICE A58,0,False,
+tamilnadu,2,canonical,removed,PureTemp 58,0,False,
+tamilnadu,2,canonical,removed,n-Heptacosane (C27),0,False,
+tamilnadu,2,canonical,removed,CrodaTherm 60,0,False,
+tamilnadu,2,canonical,removed,PureTemp 60,0,False,
+tamilnadu,2,canonical,added_near_miss,RT44HC,9,False,1.0
+tamilnadu,2,canonical,added_near_miss,n-Docosane (C22),7,False,1.0
+tamilnadu,2,canonical,added_near_miss,C22H46 (docosane-class paraffin),6,False,1.0
+tamilnadu,2,canonical,added_near_miss,RT45HC,7,False,1.0
+tamilnadu,2,canonical,added_near_miss,n-Tricosane (C23),6,False,1.0
+tamilnadu,2,canonical,added_near_miss,savE® OM49,4,False,1.0
+tamilnadu,2,canonical,added_near_miss,PlusICE A52,0,False,2.0
+tamilnadu,2,canonical,added_near_miss,n-Tetracosane (C24),0,False,1.0
+tamilnadu,2,canonical,added_near_miss,PureTemp 53,0,False,1.0
+tamilnadu,2,canonical,added_near_miss,RT55,0,False,1.0
+tamilnadu,2,canonical,added_near_miss,Myristic acid/NBR-1.0,0,False,6.0
+tamilnadu,2,canonical,added_near_miss,Myristic acid/NBR-0.5,0,False,6.0
+tamilnadu,2,canonical,added_near_miss,savE® OM55,0,False,3.0
+tamilnadu,2,canonical,added_near_miss,Palmitic-stearic acid/Expanded graphite,0,False,3.0
+tamilnadu,2,canonical,added_near_miss,RT60,1,False,9.0
+tamilnadu,2,canonical,added_near_miss,Palmitic acid/Expanded graphite (80/20),0,False,9.0
+tamilnadu,2,canonical,added_near_miss,n-Octacosane (C28),0,True,4.0
+tamilnadu,2,canonical,added_near_miss,PlusICE A62,0,False,9.0
+tamilnadu,2,canonical,added_near_miss,RT62HC,0,False,9.0
+tamilnadu,2,canonical,added_near_miss,PureTemp 63,0,False,9.0
+tamilnadu,2,canonical,added_near_miss,RT64HC,0,False,9.0
+tamilnadu,2,canonical,added_near_miss,n-Nonacosane (C29),0,False,9.0
+tamilnadu,2,canonical,added_near_miss,n-Triacontane (C30),0,True,9.0
+tamilnadu,2,canonical,added_near_miss,C30H62 (triacontane-class paraffin),0,False,9.0
+tamilnadu,2,canonical,added_near_miss,Stearic acid (C18),3,True,9.0
+tamilnadu,2,canonical,added_near_miss,PureTemp 68,0,False,9.0
+tamilnadu,2,canonical,added_near_miss,n-Hentriacontane (C31),2,False,9.0
+tamilnadu,2,canonical,added_near_miss,RT69HC,1,False,9.0
+tamilnadu,2,canonical,added_near_miss,RT70HC,4,True,9.0
+tamilnadu,2,no_margin_posthoc,removed,n-Pentacosane (C25),0,False,
+tamilnadu,2,no_margin_posthoc,removed,n-Hexacosane (C26),0,False,
+tamilnadu,2,no_margin_posthoc,removed,RT57HC,0,False,
+tamilnadu,2,no_margin_posthoc,removed,PlusICE A58,0,False,
+tamilnadu,2,no_margin_posthoc,removed,PureTemp 58,0,False,
+tamilnadu,2,no_margin_posthoc,removed,n-Heptacosane (C27),0,False,
+tamilnadu,2,no_margin_posthoc,removed,CrodaTherm 60,0,False,
+tamilnadu,2,no_margin_posthoc,removed,PureTemp 60,0,False,
+tamilnadu,2,no_margin_posthoc,added_near_miss,RT44HC,0,False,8.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,n-Docosane (C22),0,False,8.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,C22H46 (docosane-class paraffin),0,False,8.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,RT45HC,0,False,8.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,n-Tricosane (C23),0,False,9.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,savE® OM49,0,False,9.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,PlusICE A52,0,False,9.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,n-Tetracosane (C24),0,False,8.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,PureTemp 53,0,False,8.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,RT55,0,False,8.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,Myristic acid/NBR-1.0,1,False,9.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,Myristic acid/NBR-0.5,1,False,9.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,savE® OM55,0,False,8.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,Palmitic-stearic acid/Expanded graphite,0,False,8.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,RT60,0,False,8.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,Palmitic acid/Expanded graphite (80/20),1,False,4.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,n-Octacosane (C28),0,False,1.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,PlusICE A62,0,False,3.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,RT62HC,0,False,3.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,PureTemp 63,0,False,7.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,RT64HC,0,False,4.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,n-Nonacosane (C29),0,False,8.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,n-Triacontane (C30),0,False,4.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,C30H62 (triacontane-class paraffin),0,False,7.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,Stearic acid (C18),0,False,4.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,PureTemp 68,0,False,8.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,n-Hentriacontane (C31),0,False,5.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,RT69HC,0,False,7.0
+tamilnadu,2,no_margin_posthoc,added_near_miss,RT70HC,1,False,5.0
+uttarakhand,0,canonical,removed,PlusICE A52,0,False,
+uttarakhand,0,canonical,removed,n-Tetracosane (C24),4,False,
+uttarakhand,0,canonical,removed,Paraffin/Expanded graphite (92% paraffin),0,False,
+uttarakhand,0,canonical,removed,Myristic acid (C14),2,False,
+uttarakhand,0,canonical,removed,PureTemp 53,0,False,
+uttarakhand,0,canonical,removed,RT54HC,0,False,
+uttarakhand,0,canonical,removed,RT55,0,False,
+uttarakhand,0,canonical,removed,n-Pentacosane (C25),0,False,
+uttarakhand,0,canonical,removed,Myristic acid/NBR-1.0,3,True,
+uttarakhand,0,canonical,removed,Myristic acid/NBR-0.5,1,False,
+uttarakhand,0,canonical,removed,savE® OM55,3,True,
+uttarakhand,0,canonical,removed,Palmitic-stearic acid/Expanded graphite,0,False,
+uttarakhand,0,canonical,removed,RT57HC,0,False,
+uttarakhand,0,canonical,removed,n-Hexacosane (C26),1,False,
+uttarakhand,0,canonical,removed,PlusICE A58,0,False,
+uttarakhand,0,canonical,removed,PureTemp 58,0,True,
+uttarakhand,0,canonical,removed,RT60,0,False,
+uttarakhand,0,canonical,removed,n-Heptacosane (C27),0,False,
+uttarakhand,0,canonical,removed,CrodaTherm 60,0,False,
+uttarakhand,0,canonical,removed,Palmitic acid/Expanded graphite (80/20),1,False,
+uttarakhand,0,canonical,removed,PureTemp 60,0,False,
+uttarakhand,0,canonical,removed,RT65,2,False,
+uttarakhand,0,canonical,removed,n-Octacosane (C28),2,False,
+uttarakhand,0,canonical,removed,PlusICE A62,0,False,
+uttarakhand,0,canonical,removed,RT62HC,0,False,
+uttarakhand,0,canonical,removed,Palmitic acid (C16),1,False,
+uttarakhand,0,canonical,removed,PureTemp 63,1,False,
+uttarakhand,0,canonical,removed,RT64HC,1,False,
+uttarakhand,0,canonical,removed,n-Nonacosane (C29),1,False,
+uttarakhand,0,canonical,added_near_miss,RT44HC,35,True,28.0
+uttarakhand,0,canonical,added_near_miss,savE® OM42,11,True,26.0
+uttarakhand,0,canonical,added_near_miss,RT47,18,True,30.0
+uttarakhand,0,canonical,added_near_miss,n-Docosane (C22),10,True,26.0
+uttarakhand,0,canonical,added_near_miss,Lauric acid (C12),8,True,28.0
+uttarakhand,0,canonical,added_near_miss,RT45HC,35,True,28.0
+uttarakhand,0,canonical,added_near_miss,savE® OM46,10,True,28.0
+uttarakhand,0,canonical,added_near_miss,n-Tricosane (C23),33,True,30.0
+uttarakhand,0,canonical,added_near_miss,RT50,13,False,30.0
+uttarakhand,0,canonical,added_near_miss,Paraffin/Expanded graphite (85.56% paraffin),3,False,28.0
+uttarakhand,0,canonical,added_near_miss,savE® OM49,31,False,30.0
+uttarakhand,0,canonical,added_near_miss,Paraffin/HDPE PCM3,1,False,24.0
+uttarakhand,0,canonical,added_near_miss,PlusICE A50,2,False,30.0
+uttarakhand,0,canonical,added_near_miss,savE® OM50,1,False,23.0
+uttarakhand,0,canonical,added_near_miss,Paraffin/HDPE PCM6,1,False,23.0
+uttarakhand,0,canonical,added_near_miss,Paraffin/HDPE PCM2,1,False,22.0
+uttarakhand,0,canonical,added_near_miss,savE® OM48,0,False,26.0
+uttarakhand,0,canonical,added_near_miss,n-Triacontane (C30),3,False,15.0
+uttarakhand,0,canonical,added_near_miss,savE® OM65,9,True,28.0
+uttarakhand,0,canonical,added_near_miss,Stearic acid (C18),10,False,15.0
+uttarakhand,0,canonical,added_near_miss,PureTemp 68,12,True,29.0
+uttarakhand,0,canonical,added_near_miss,n-Hentriacontane (C31),7,True,18.0
+uttarakhand,0,canonical,added_near_miss,RT69HC,9,True,19.0
+uttarakhand,0,canonical,added_near_miss,n-Dotriacontane (C32),11,True,29.0
+uttarakhand,0,canonical,added_near_miss,RT70HC,10,True,24.0
+uttarakhand,1,canonical,removed,PlusICE A52,0,False,
+uttarakhand,1,canonical,removed,n-Tetracosane (C24),4,False,
+uttarakhand,1,canonical,removed,Paraffin/Expanded graphite (92% paraffin),0,False,
+uttarakhand,1,canonical,removed,Myristic acid (C14),2,False,
+uttarakhand,1,canonical,removed,PureTemp 53,0,False,
+uttarakhand,1,canonical,removed,RT54HC,0,False,
+uttarakhand,1,canonical,removed,RT55,0,False,
+uttarakhand,1,canonical,removed,n-Pentacosane (C25),0,False,
+uttarakhand,1,canonical,removed,Myristic acid/NBR-1.0,3,True,
+uttarakhand,1,canonical,removed,Myristic acid/NBR-0.5,1,False,
+uttarakhand,1,canonical,removed,savE® OM55,3,True,
+uttarakhand,1,canonical,removed,Palmitic-stearic acid/Expanded graphite,0,False,
+uttarakhand,1,canonical,removed,RT57HC,0,False,
+uttarakhand,1,canonical,removed,n-Hexacosane (C26),1,False,
+uttarakhand,1,canonical,removed,PlusICE A58,0,False,
+uttarakhand,1,canonical,removed,PureTemp 58,0,True,
+uttarakhand,1,canonical,removed,RT60,0,False,
+uttarakhand,1,canonical,removed,n-Heptacosane (C27),0,False,
+uttarakhand,1,canonical,removed,CrodaTherm 60,0,False,
+uttarakhand,1,canonical,removed,Palmitic acid/Expanded graphite (80/20),1,False,
+uttarakhand,1,canonical,removed,PureTemp 60,0,False,
+uttarakhand,1,canonical,removed,RT65,2,False,
+uttarakhand,1,canonical,removed,n-Octacosane (C28),2,False,
+uttarakhand,1,canonical,removed,PlusICE A62,0,False,
+uttarakhand,1,canonical,removed,RT62HC,0,False,
+uttarakhand,1,canonical,removed,Palmitic acid (C16),1,False,
+uttarakhand,1,canonical,removed,PureTemp 63,1,False,
+uttarakhand,1,canonical,removed,RT64HC,1,False,
+uttarakhand,1,canonical,removed,n-Nonacosane (C29),1,False,
+uttarakhand,1,canonical,added_near_miss,RT44HC,35,True,28.0
+uttarakhand,1,canonical,added_near_miss,savE® OM42,11,True,26.0
+uttarakhand,1,canonical,added_near_miss,RT47,18,True,30.0
+uttarakhand,1,canonical,added_near_miss,n-Docosane (C22),10,True,26.0
+uttarakhand,1,canonical,added_near_miss,Lauric acid (C12),8,True,28.0
+uttarakhand,1,canonical,added_near_miss,RT45HC,35,True,28.0
+uttarakhand,1,canonical,added_near_miss,savE® OM46,10,True,28.0
+uttarakhand,1,canonical,added_near_miss,n-Tricosane (C23),33,True,30.0
+uttarakhand,1,canonical,added_near_miss,RT50,13,False,30.0
+uttarakhand,1,canonical,added_near_miss,Paraffin/Expanded graphite (85.56% paraffin),3,False,28.0
+uttarakhand,1,canonical,added_near_miss,savE® OM49,31,False,30.0
+uttarakhand,1,canonical,added_near_miss,Paraffin/HDPE PCM3,1,False,24.0
+uttarakhand,1,canonical,added_near_miss,PlusICE A50,2,False,30.0
+uttarakhand,1,canonical,added_near_miss,savE® OM50,1,False,23.0
+uttarakhand,1,canonical,added_near_miss,Paraffin/HDPE PCM6,1,False,23.0
+uttarakhand,1,canonical,added_near_miss,Paraffin/HDPE PCM2,1,False,22.0
+uttarakhand,1,canonical,added_near_miss,savE® OM48,0,False,26.0
+uttarakhand,1,canonical,added_near_miss,n-Triacontane (C30),3,False,15.0
+uttarakhand,1,canonical,added_near_miss,savE® OM65,9,True,28.0
+uttarakhand,1,canonical,added_near_miss,Stearic acid (C18),10,False,15.0
+uttarakhand,1,canonical,added_near_miss,PureTemp 68,12,True,29.0
+uttarakhand,1,canonical,added_near_miss,n-Hentriacontane (C31),7,True,18.0
+uttarakhand,1,canonical,added_near_miss,RT69HC,9,True,19.0
+uttarakhand,1,canonical,added_near_miss,n-Dotriacontane (C32),11,True,29.0
+uttarakhand,1,canonical,added_near_miss,RT70HC,10,True,24.0
+uttarakhand,2,canonical,removed,PlusICE A52,1,False,
+uttarakhand,2,canonical,removed,n-Tetracosane (C24),3,False,
+uttarakhand,2,canonical,removed,Paraffin/Expanded graphite (92% paraffin),1,False,
+uttarakhand,2,canonical,removed,Myristic acid (C14),0,False,
+uttarakhand,2,canonical,removed,PureTemp 53,1,False,
+uttarakhand,2,canonical,removed,RT54HC,0,False,
+uttarakhand,2,canonical,removed,RT55,1,False,
+uttarakhand,2,canonical,removed,n-Pentacosane (C25),3,False,
+uttarakhand,2,canonical,removed,Myristic acid/NBR-1.0,9,False,
+uttarakhand,2,canonical,removed,Myristic acid/NBR-0.5,0,False,
+uttarakhand,2,canonical,removed,savE® OM55,4,False,
+uttarakhand,2,canonical,removed,Palmitic-stearic acid/Expanded graphite,1,False,
+uttarakhand,2,canonical,removed,RT57HC,1,False,
+uttarakhand,2,canonical,removed,n-Hexacosane (C26),3,False,
+uttarakhand,2,canonical,removed,PlusICE A58,1,False,
+uttarakhand,2,canonical,removed,PureTemp 58,0,True,
+uttarakhand,2,canonical,removed,RT60,1,False,
+uttarakhand,2,canonical,removed,n-Heptacosane (C27),0,False,
+uttarakhand,2,canonical,removed,CrodaTherm 60,0,False,
+uttarakhand,2,canonical,removed,Palmitic acid/Expanded graphite (80/20),1,False,
+uttarakhand,2,canonical,removed,PureTemp 60,0,False,
+uttarakhand,2,canonical,removed,RT65,0,False,
+uttarakhand,2,canonical,removed,n-Octacosane (C28),4,False,
+uttarakhand,2,canonical,removed,PlusICE A62,0,False,
+uttarakhand,2,canonical,removed,RT62HC,0,False,
+uttarakhand,2,canonical,removed,Palmitic acid (C16),0,False,
+uttarakhand,2,canonical,removed,PureTemp 63,0,False,
+uttarakhand,2,canonical,removed,RT64HC,5,False,
+uttarakhand,2,canonical,removed,n-Nonacosane (C29),0,False,
+uttarakhand,2,canonical,added_near_miss,RT44HC,33,True,29.0
+uttarakhand,2,canonical,added_near_miss,savE® OM42,7,False,27.0
+uttarakhand,2,canonical,added_near_miss,RT47,12,False,30.0
+uttarakhand,2,canonical,added_near_miss,n-Docosane (C22),9,False,27.0
+uttarakhand,2,canonical,added_near_miss,Lauric acid (C12),7,False,28.0
+uttarakhand,2,canonical,added_near_miss,RT45HC,31,True,29.0
+uttarakhand,2,canonical,added_near_miss,savE® OM46,4,False,28.0
+uttarakhand,2,canonical,added_near_miss,n-Tricosane (C23),29,True,30.0
+uttarakhand,2,canonical,added_near_miss,RT50,5,False,30.0
+uttarakhand,2,canonical,added_near_miss,Paraffin/Expanded graphite (85.56% paraffin),2,False,28.0
+uttarakhand,2,canonical,added_near_miss,savE® OM49,28,True,29.0
+uttarakhand,2,canonical,added_near_miss,Paraffin/HDPE PCM3,1,False,21.0
+uttarakhand,2,canonical,added_near_miss,PlusICE A50,3,False,30.0
+uttarakhand,2,canonical,added_near_miss,savE® OM50,1,False,21.0
+uttarakhand,2,canonical,added_near_miss,Paraffin/HDPE PCM6,0,False,21.0
+uttarakhand,2,canonical,added_near_miss,Paraffin/HDPE PCM2,0,False,19.0
+uttarakhand,2,canonical,added_near_miss,savE® OM48,1,False,23.0
+uttarakhand,2,canonical,added_near_miss,n-Triacontane (C30),5,False,15.0
+uttarakhand,2,canonical,added_near_miss,savE® OM65,5,False,27.0
+uttarakhand,2,canonical,added_near_miss,Stearic acid (C18),7,False,16.0
+uttarakhand,2,canonical,added_near_miss,PureTemp 68,9,False,30.0
+uttarakhand,2,canonical,added_near_miss,n-Hentriacontane (C31),9,False,21.0
+uttarakhand,2,canonical,added_near_miss,RT69HC,9,False,21.0
+uttarakhand,2,canonical,added_near_miss,n-Dotriacontane (C32),9,False,28.0
+uttarakhand,2,canonical,added_near_miss,RT70HC,9,False,21.0
+uttarakhand,3,canonical,removed,Paraffin/HDPE PCM6,0,False,
+uttarakhand,3,canonical,removed,Paraffin/HDPE PCM2,0,False,
+uttarakhand,3,canonical,removed,savE® OM48,0,False,
+uttarakhand,3,canonical,removed,PlusICE A52,1,False,
+uttarakhand,3,canonical,removed,n-Tetracosane (C24),8,False,
+uttarakhand,3,canonical,removed,Paraffin/Expanded graphite (92% paraffin),0,False,
+uttarakhand,3,canonical,removed,Myristic acid (C14),1,True,
+uttarakhand,3,canonical,removed,PureTemp 53,1,False,
+uttarakhand,3,canonical,removed,RT54HC,0,False,
+uttarakhand,3,canonical,removed,RT55,0,False,
+uttarakhand,3,canonical,removed,n-Pentacosane (C25),0,False,
+uttarakhand,3,canonical,removed,Myristic acid/NBR-1.0,6,True,
+uttarakhand,3,canonical,removed,Myristic acid/NBR-0.5,0,False,
+uttarakhand,3,canonical,removed,savE® OM55,7,True,
+uttarakhand,3,canonical,removed,Palmitic-stearic acid/Expanded graphite,1,True,
+uttarakhand,3,canonical,removed,RT57HC,0,False,
+uttarakhand,3,canonical,removed,n-Hexacosane (C26),0,False,
+uttarakhand,3,canonical,removed,PlusICE A58,0,True,
+uttarakhand,3,canonical,removed,PureTemp 58,2,True,
+uttarakhand,3,canonical,removed,RT60,1,False,
+uttarakhand,3,canonical,removed,n-Heptacosane (C27),0,False,
+uttarakhand,3,canonical,removed,CrodaTherm 60,0,False,
+uttarakhand,3,canonical,removed,Palmitic acid/Expanded graphite (80/20),0,False,
+uttarakhand,3,canonical,removed,PureTemp 60,0,False,
+uttarakhand,3,canonical,removed,RT65,0,False,
+uttarakhand,3,canonical,removed,n-Octacosane (C28),15,False,
+uttarakhand,3,canonical,removed,PlusICE A62,0,True,
+uttarakhand,3,canonical,removed,RT62HC,0,False,
+uttarakhand,3,canonical,removed,Palmitic acid (C16),0,False,
+uttarakhand,3,canonical,removed,PureTemp 63,3,True,
+uttarakhand,3,canonical,added_near_miss,RT44HC,36,True,27.0
+uttarakhand,3,canonical,added_near_miss,savE® OM42,9,False,28.0
+uttarakhand,3,canonical,added_near_miss,RT47,9,False,31.0
+uttarakhand,3,canonical,added_near_miss,n-Docosane (C22),7,False,23.0
+uttarakhand,3,canonical,added_near_miss,Lauric acid (C12),7,False,28.0
+uttarakhand,3,canonical,added_near_miss,RT45HC,35,True,27.0
+uttarakhand,3,canonical,added_near_miss,savE® OM46,3,False,28.0
+uttarakhand,3,canonical,added_near_miss,n-Tricosane (C23),27,True,28.0
+uttarakhand,3,canonical,added_near_miss,RT50,2,False,31.0
+uttarakhand,3,canonical,added_near_miss,Paraffin/Expanded graphite (85.56% paraffin),0,False,25.0
+uttarakhand,3,canonical,added_near_miss,savE® OM49,25,True,25.0
+uttarakhand,3,canonical,added_near_miss,Paraffin/HDPE PCM3,0,False,22.0
+uttarakhand,3,canonical,added_near_miss,PlusICE A50,0,False,29.0
+uttarakhand,3,canonical,added_near_miss,savE® OM50,1,False,19.0
+uttarakhand,3,canonical,added_near_miss,RT64HC,10,False,21.0
+uttarakhand,3,canonical,added_near_miss,n-Nonacosane (C29),7,False,24.0
+uttarakhand,3,canonical,added_near_miss,n-Triacontane (C30),7,False,16.0
+uttarakhand,3,canonical,added_near_miss,savE® OM65,9,False,28.0
+uttarakhand,3,canonical,added_near_miss,Stearic acid (C18),10,False,18.0
+uttarakhand,3,canonical,added_near_miss,PureTemp 68,11,False,30.0
+uttarakhand,3,canonical,added_near_miss,n-Hentriacontane (C31),7,False,23.0
+uttarakhand,3,canonical,added_near_miss,RT69HC,9,False,23.0
+uttarakhand,3,canonical,added_near_miss,n-Dotriacontane (C32),7,False,30.0
+uttarakhand,3,canonical,added_near_miss,RT70HC,10,False,23.0
+assam,0,canonical,removed,RT44HC,3,True,
+assam,0,canonical,removed,savE® OM42,1,False,
+assam,0,canonical,removed,RT47,0,False,
+assam,0,canonical,removed,n-Docosane (C22),1,True,
+assam,0,canonical,removed,Lauric acid (C12),1,False,
+assam,0,canonical,removed,RT45HC,2,False,
+assam,0,canonical,removed,savE® OM46,3,False,
+assam,0,canonical,removed,n-Tricosane (C23),2,True,
+assam,0,canonical,removed,RT50,0,False,
+assam,0,canonical,removed,Paraffin/Expanded graphite (85.56% paraffin),1,True,
+assam,0,canonical,removed,savE® OM49,3,False,
+assam,0,canonical,removed,Myristic-Palmitic eutectic (58/42),0,False,
+assam,0,canonical,removed,C22H46 (docosane-class paraffin),2,False,
+assam,0,canonical,added_near_miss,RT42,1,False,14.0
+assam,0,canonical,added_near_miss,Paraffin/HDPE PCM3,3,False,1.0
+assam,0,canonical,added_near_miss,PlusICE A50,2,True,3.0
+assam,0,canonical,added_near_miss,savE® OM50,3,False,1.0
+assam,0,canonical,added_near_miss,Paraffin/HDPE PCM6,4,False,1.0
+assam,0,canonical,added_near_miss,Paraffin/HDPE PCM2,3,False,1.0
+assam,0,canonical,added_near_miss,savE® OM48,2,False,12.0
+assam,0,canonical,added_near_miss,PlusICE A52,1,True,13.0
+assam,0,canonical,added_near_miss,n-Tetracosane (C24),1,False,10.0
+assam,0,canonical,added_near_miss,Paraffin/Expanded graphite (92% paraffin),4,True,12.0
+assam,0,canonical,added_near_miss,Myristic acid (C14),0,False,13.0
+assam,0,canonical,added_near_miss,PureTemp 53,2,False,10.0
+assam,0,canonical,added_near_miss,RT54HC,2,False,14.0
+assam,0,canonical,added_near_miss,RT55,6,True,13.0
+assam,0,canonical,added_near_miss,n-Pentacosane (C25),0,False,13.0
+assam,0,canonical,added_near_miss,savE® OM55,5,True,12.0
+assam,0,canonical,added_near_miss,Palmitic-stearic acid/Expanded graphite,5,True,13.0
+assam,0,canonical,added_near_miss,RT57HC,5,False,11.0
+assam,0,canonical,added_near_miss,n-Hexacosane (C26),4,False,12.0
+assam,0,canonical,added_near_miss,PlusICE A58,4,False,13.0
+assam,0,canonical,added_near_miss,PureTemp 58,4,False,13.0
+assam,0,canonical,added_near_miss,RT60,3,False,14.0
+assam,0,canonical,added_near_miss,n-Heptacosane (C27),4,True,13.0
+assam,0,canonical,added_near_miss,CrodaTherm 60,7,True,11.0
+assam,0,canonical,added_near_miss,PureTemp 60,2,False,13.0
+assam,0,canonical,added_near_miss,n-Octacosane (C28),5,False,10.0
+assam,0,canonical,added_near_miss,PlusICE A62,2,False,13.0
+assam,0,canonical,added_near_miss,RT62HC,1,False,13.0
+assam,0,canonical,added_near_miss,Palmitic acid (C16),2,False,13.0
+assam,0,canonical,added_near_miss,PureTemp 63,2,False,14.0
+assam,0,canonical,added_near_miss,RT64HC,1,False,13.0
+assam,0,canonical,added_near_miss,n-Nonacosane (C29),1,False,14.0
+assam,0,canonical,added_near_miss,n-Triacontane (C30),2,False,13.0
+assam,0,canonical,added_near_miss,Myristic acid,2,False,12.0
+assam,0,canonical,added_near_miss,Palmitic acid,8,False,13.0
+assam,0,canonical,added_near_miss,Palmitic-Stearic eutectic (64.2/35.8),2,False,10.0
+assam,0,canonical,added_near_miss,Paraffin wax (generic),8,False,13.0
+assam,1,canonical,removed,RT44HC,3,False,
+assam,1,canonical,removed,savE® OM42,1,True,
+assam,1,canonical,removed,RT47,1,False,
+assam,1,canonical,removed,n-Docosane (C22),0,False,
+assam,1,canonical,removed,Lauric acid (C12),1,False,
+assam,1,canonical,removed,RT45HC,1,False,
+assam,1,canonical,removed,savE® OM46,1,False,
+assam,1,canonical,removed,n-Tricosane (C23),1,False,
+assam,1,canonical,removed,RT50,1,False,
+assam,1,canonical,removed,Paraffin/Expanded graphite (85.56% paraffin),1,False,
+assam,1,canonical,removed,savE® OM49,2,True,
+assam,1,canonical,removed,Myristic-Palmitic eutectic (58/42),1,False,
+assam,1,canonical,removed,C22H46 (docosane-class paraffin),2,False,
+assam,1,canonical,added_near_miss,RT42,1,False,14.0
+assam,1,canonical,added_near_miss,Paraffin/HDPE PCM3,2,False,1.0
+assam,1,canonical,added_near_miss,PlusICE A50,1,False,1.0
+assam,1,canonical,added_near_miss,savE® OM50,2,False,1.0
+assam,1,canonical,added_near_miss,Paraffin/HDPE PCM6,2,True,1.0
+assam,1,canonical,added_near_miss,Paraffin/HDPE PCM2,1,False,1.0
+assam,1,canonical,added_near_miss,savE® OM48,1,False,10.0
+assam,1,canonical,added_near_miss,PlusICE A52,3,False,12.0
+assam,1,canonical,added_near_miss,n-Tetracosane (C24),1,False,6.0
+assam,1,canonical,added_near_miss,Paraffin/Expanded graphite (92% paraffin),2,False,10.0
+assam,1,canonical,added_near_miss,Myristic acid (C14),1,False,13.0
+assam,1,canonical,added_near_miss,PureTemp 53,0,False,10.0
+assam,1,canonical,added_near_miss,RT54HC,0,False,13.0
+assam,1,canonical,added_near_miss,RT55,4,False,13.0
+assam,1,canonical,added_near_miss,n-Pentacosane (C25),1,False,14.0
+assam,1,canonical,added_near_miss,savE® OM55,3,False,12.0
+assam,1,canonical,added_near_miss,Palmitic-stearic acid/Expanded graphite,2,False,13.0
+assam,1,canonical,added_near_miss,RT57HC,3,False,11.0
+assam,1,canonical,added_near_miss,n-Hexacosane (C26),2,False,12.0
+assam,1,canonical,added_near_miss,PlusICE A58,2,False,13.0
+assam,1,canonical,added_near_miss,PureTemp 58,2,False,13.0
+assam,1,canonical,added_near_miss,RT60,2,False,14.0
+assam,1,canonical,added_near_miss,n-Heptacosane (C27),2,False,13.0
+assam,1,canonical,added_near_miss,CrodaTherm 60,5,False,11.0
+assam,1,canonical,added_near_miss,PureTemp 60,2,True,13.0
+assam,1,canonical,added_near_miss,n-Octacosane (C28),3,True,10.0
+assam,1,canonical,added_near_miss,PlusICE A62,1,True,13.0
+assam,1,canonical,added_near_miss,RT62HC,1,True,13.0
+assam,1,canonical,added_near_miss,Palmitic acid (C16),1,True,13.0
+assam,1,canonical,added_near_miss,PureTemp 63,1,True,14.0
+assam,1,canonical,added_near_miss,RT64HC,1,True,12.0
+assam,1,canonical,added_near_miss,n-Nonacosane (C29),1,False,14.0
+assam,1,canonical,added_near_miss,n-Triacontane (C30),2,True,13.0
+assam,1,canonical,added_near_miss,Myristic acid,1,False,11.0
+assam,1,canonical,added_near_miss,Palmitic acid,5,False,13.0
+assam,1,canonical,added_near_miss,Palmitic-Stearic eutectic (64.2/35.8),1,False,10.0
+assam,1,canonical,added_near_miss,Paraffin wax (generic),6,False,13.0
+assam,1,canonical,added_near_miss,C30H62 (triacontane-class paraffin),4,True,13.0
+assam,2,canonical,removed,RT44HC,0,False,
+assam,2,canonical,removed,savE® OM42,0,False,
+assam,2,canonical,removed,n-Docosane (C22),0,False,
+assam,2,canonical,removed,Lauric acid (C12),0,False,
+assam,2,canonical,removed,RT45HC,0,False,
+assam,2,canonical,removed,savE® OM46,0,True,
+assam,2,canonical,removed,n-Tricosane (C23),0,True,
+assam,2,canonical,removed,savE® OM49,0,False,
+assam,2,canonical,removed,Myristic-Palmitic eutectic (58/42),2,False,
+assam,2,canonical,removed,C22H46 (docosane-class paraffin),1,False,
+assam,2,canonical,added_near_miss,RT42,1,True,11.0
+assam,2,canonical,added_near_miss,RT47,1,False,11.0
+assam,2,canonical,added_near_miss,RT50,1,False,4.0
+assam,2,canonical,added_near_miss,Paraffin/Expanded graphite (85.56% paraffin),0,False,4.0
+assam,2,canonical,added_near_miss,Paraffin/HDPE PCM3,0,False,1.0
+assam,2,canonical,added_near_miss,PlusICE A50,0,False,3.0
+assam,2,canonical,added_near_miss,savE® OM50,0,False,1.0
+assam,2,canonical,added_near_miss,Paraffin/HDPE PCM6,0,False,1.0
+assam,2,canonical,added_near_miss,Paraffin/HDPE PCM2,0,False,2.0
+assam,2,canonical,added_near_miss,savE® OM48,0,False,9.0
+assam,2,canonical,added_near_miss,PlusICE A52,1,False,11.0
+assam,2,canonical,added_near_miss,n-Tetracosane (C24),1,False,9.0
+assam,2,canonical,added_near_miss,Paraffin/Expanded graphite (92% paraffin),0,True,9.0
+assam,2,canonical,added_near_miss,Myristic acid (C14),1,False,11.0
+assam,2,canonical,added_near_miss,PureTemp 53,0,False,9.0
+assam,2,canonical,added_near_miss,RT54HC,1,False,11.0
+assam,2,canonical,added_near_miss,RT55,2,True,11.0
+assam,2,canonical,added_near_miss,n-Pentacosane (C25),1,False,11.0
+assam,2,canonical,added_near_miss,savE® OM55,0,True,11.0
+assam,2,canonical,added_near_miss,Palmitic-stearic acid/Expanded graphite,1,True,11.0
+assam,2,canonical,added_near_miss,RT57HC,1,True,9.0
+assam,2,canonical,added_near_miss,n-Hexacosane (C26),1,True,10.0
+assam,2,canonical,added_near_miss,PlusICE A58,1,True,11.0
+assam,2,canonical,added_near_miss,PureTemp 58,1,True,11.0
+assam,2,canonical,added_near_miss,n-Heptacosane (C27),3,True,11.0
+assam,2,canonical,added_near_miss,CrodaTherm 60,3,True,9.0
+assam,2,canonical,added_near_miss,PureTemp 60,1,True,11.0
+assam,2,canonical,added_near_miss,n-Octacosane (C28),3,True,8.0
+assam,2,canonical,added_near_miss,PlusICE A62,1,True,11.0
+assam,2,canonical,added_near_miss,RT62HC,1,False,11.0
+assam,2,canonical,added_near_miss,Palmitic acid (C16),1,False,11.0
+assam,2,canonical,added_near_miss,PureTemp 63,1,True,11.0
+assam,2,canonical,added_near_miss,RT64HC,1,False,11.0
+assam,2,canonical,added_near_miss,n-Nonacosane (C29),1,False,11.0
+assam,2,canonical,added_near_miss,Myristic acid,1,False,11.0
+assam,2,canonical,added_near_miss,Palmitic acid,3,False,11.0
+assam,2,canonical,added_near_miss,Palmitic-Stearic eutectic (64.2/35.8),0,False,9.0
+assam,2,canonical,added_near_miss,Paraffin wax (generic),3,False,11.0
+assam,3,canonical,removed,RT44HC,3,True,
+assam,3,canonical,removed,savE® OM42,1,False,
+assam,3,canonical,removed,RT47,0,False,
+assam,3,canonical,removed,n-Docosane (C22),3,True,
+assam,3,canonical,removed,Lauric acid (C12),1,False,
+assam,3,canonical,removed,RT45HC,2,False,
+assam,3,canonical,removed,savE® OM46,3,False,
+assam,3,canonical,removed,n-Tricosane (C23),2,True,
+assam,3,canonical,removed,RT50,0,False,
+assam,3,canonical,removed,Paraffin/Expanded graphite (85.56% paraffin),1,True,
+assam,3,canonical,removed,savE® OM49,3,False,
+assam,3,canonical,removed,Myristic-Palmitic eutectic (58/42),0,False,
+assam,3,canonical,removed,C22H46 (docosane-class paraffin),3,False,
+assam,3,canonical,added_near_miss,RT42,1,False,14.0
+assam,3,canonical,added_near_miss,Paraffin/HDPE PCM3,4,False,1.0
+assam,3,canonical,added_near_miss,PlusICE A50,3,True,3.0
+assam,3,canonical,added_near_miss,savE® OM50,4,False,1.0
+assam,3,canonical,added_near_miss,Paraffin/HDPE PCM6,4,False,1.0
+assam,3,canonical,added_near_miss,Paraffin/HDPE PCM2,3,False,3.0
+assam,3,canonical,added_near_miss,savE® OM48,2,False,12.0
+assam,3,canonical,added_near_miss,PlusICE A52,1,True,13.0
+assam,3,canonical,added_near_miss,n-Tetracosane (C24),0,False,10.0
+assam,3,canonical,added_near_miss,Paraffin/Expanded graphite (92% paraffin),4,True,12.0
+assam,3,canonical,added_near_miss,Myristic acid (C14),0,False,13.0
+assam,3,canonical,added_near_miss,PureTemp 53,2,False,10.0
+assam,3,canonical,added_near_miss,RT54HC,2,False,14.0
+assam,3,canonical,added_near_miss,RT55,6,True,13.0
+assam,3,canonical,added_near_miss,n-Pentacosane (C25),0,False,13.0
+assam,3,canonical,added_near_miss,savE® OM55,4,True,12.0
+assam,3,canonical,added_near_miss,Palmitic-stearic acid/Expanded graphite,3,True,13.0
+assam,3,canonical,added_near_miss,RT57HC,5,False,11.0
+assam,3,canonical,added_near_miss,n-Hexacosane (C26),4,False,12.0
+assam,3,canonical,added_near_miss,PlusICE A58,4,False,13.0
+assam,3,canonical,added_near_miss,PureTemp 58,4,False,13.0
+assam,3,canonical,added_near_miss,RT60,2,False,14.0
+assam,3,canonical,added_near_miss,n-Heptacosane (C27),4,True,13.0
+assam,3,canonical,added_near_miss,CrodaTherm 60,6,True,11.0
+assam,3,canonical,added_near_miss,PureTemp 60,3,False,13.0
+assam,3,canonical,added_near_miss,n-Octacosane (C28),4,False,10.0
+assam,3,canonical,added_near_miss,PlusICE A62,2,True,13.0
+assam,3,canonical,added_near_miss,RT62HC,1,False,13.0
+assam,3,canonical,added_near_miss,Palmitic acid (C16),5,False,13.0
+assam,3,canonical,added_near_miss,PureTemp 63,2,False,14.0
+assam,3,canonical,added_near_miss,RT64HC,1,False,13.0
+assam,3,canonical,added_near_miss,n-Nonacosane (C29),1,False,14.0
+assam,3,canonical,added_near_miss,n-Triacontane (C30),2,False,13.0
+assam,3,canonical,added_near_miss,Myristic acid,2,False,12.0
+assam,3,canonical,added_near_miss,Palmitic acid,8,False,13.0
+assam,3,canonical,added_near_miss,Palmitic-Stearic eutectic (64.2/35.8),2,False,10.0
+assam,3,canonical,added_near_miss,Paraffin wax (generic),8,False,13.0

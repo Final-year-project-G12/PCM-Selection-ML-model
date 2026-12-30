@@ -1,5 +1,8 @@
 # 01 — Project Context
 
+<!-- o1-uniform-2026-12-30 -->
+> **Superseded for PCM selection (2026-12-30):** see [Tamil Nadu current results](../../docs/tamilnadu/OBJECTIVE1_CURRENT.md). Design basis, PCM pool, ranking, recommendation and simulation numbers below are from the earlier per-state pipeline.
+
 <!-- o1-review-2026-12-24 -->
 > **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
 >

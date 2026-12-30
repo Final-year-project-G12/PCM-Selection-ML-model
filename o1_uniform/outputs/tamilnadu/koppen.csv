@@ -1,0 +1,2 @@
+state,n_points,n_regimes,n_classes,largest_class_share,ari,nmi
+tamilnadu,133,3,3,0.7368421052631579,0.06715585046541289,0.14989809480257876

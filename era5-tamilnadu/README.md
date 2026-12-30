@@ -1,3 +1,5 @@
+> **2026-12-30:** PCM selection is now done by the uniform pipeline in `../o1_uniform/` (see its README). The ranking, recommendation and simulation results described below are the earlier per-state (legacy) ones.
+
 <!-- o1-review-2026-12-24 -->
 > **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
 >
@@ -121,8 +123,8 @@ ranking tracks simulated solar fraction and largely found that it does not:
 mean Spearman rho = **+0.169**, per cluster +0.381 / +0.103 / +0.024, and
 **none of these is statistically significant** (n=8-10 per cluster,
 p = 0.12-0.96). 6 of 26 simulations land in the published 54-84 % band. There
-is also **no external cluster validation** - the Koppen-Geiger raster was never
-sourced into this copy and NBC/ECBC is stubbed. Criterion weights are a 50/50
+is a Koppen-Geiger check with very weak agreement (ARI 0.07) and NBC/ECBC is stubbed.
+ Criterion weights are a 50/50
 blend of Shannon-entropy weights and literature priors, **not** elicited AHP.
 The disagreement is a reported finding, not a defect; see
 `docs/tamilnadu/09_PHASE_7_AUDIT.md` section 5.

@@ -17,6 +17,8 @@ from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
 from config import DATA_DIR, PROCESSED_DIR
 
 KOPPEN_DIR = DATA_DIR / "raw" / "koppen"
+if not (KOPPEN_DIR / "legend.txt").exists():   # the map is stored once, under Rajasthan
+    KOPPEN_DIR = DATA_DIR.parent.parent / "era5-rajasthan" / "data" / "raw" / "koppen"
 
 legend = {}
 for line in (KOPPEN_DIR / "legend.txt").read_text(errors="ignore").splitlines():

@@ -34,7 +34,8 @@ bugs (timezone, units, source disagreement) while they're still cheap to fix.
 
 ## `04_preprocess_uttarakhand.py` — Phase 2, Preprocessing & QC
 
-13 steps, run in this order, on the long `(point_id, date, event)` table.
+13 steps, run in this order, on the long `(point_id, date, event)` table. After step 2, step 2b applies
+per-season quantile mapping of daytime `era5_GHI` onto NASA POWER and recomputes `era5_CSI`.
 
 1. **Dataset inspection.** Shape, dtypes, duplicate `(point_id, date, event)` rows, missing % per column — the baseline everything else is measured against.
 2. **Physical validation.** Every column checked against a hard physical range (e.g. GHI in [0, 1400] W/m^2, T in [-30, 55] C, RH in [0, 100] %). Out-of-range -> `NaN`, never silently clipped (clipping hides how much data was actually bad). Solar fields (GHI/DNI/DHI/GHI_clearsky/CSI) are additionally forced to 0 whenever `era5_SZA >= 90 deg` — this is the night-masking check, applied per-row since every row here is already a discrete sun-event, not an hour in a continuous series.

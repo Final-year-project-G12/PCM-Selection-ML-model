@@ -1,3 +1,5 @@
+> **2026-12-30:** PCM selection is now done by the uniform pipeline in `../o1_uniform/` (see its README). The ranking, recommendation and simulation results described below are the earlier per-state (legacy) ones.
+
 # era5-assam — Assam Objective 1
 
 <!-- o1-review-2026-12-24 -->

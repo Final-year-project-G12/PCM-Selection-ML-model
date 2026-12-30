@@ -199,8 +199,8 @@ source of the cleaned-file distribution table in `04_PHASE_2_AUDIT.md` Part B.8.
 ### `verify_02_clustering.py` — 6 plots, trustworthy
 
 Uses the **saved** cluster labels rather than re-fitting — a good design choice, stated in its
-docstring. **Current K = 4 run: average silhouette 0.362, Davies-Bouldin 0.935,
-Calinski-Harabasz 28.9, cluster sizes 10/23/9/3** — see `06_PHASE_4_AUDIT.md`. (Earlier
+docstring. **Current K = 4 run: average silhouette 0.362, Davies-Bouldin 0.939,
+Calinski-Harabasz 28.7, cluster sizes 10/23/9/3** — see `06_PHASE_4_AUDIT.md`. (Earlier
 captures reported 0.279 for sizes 12/9/3/7/14 and 0.234 for 7/3/9/10/16, both at K = 5.)
 
 **Feature-space caveat — RESOLVED (2026-10).** The script used to build its matrix from *every*

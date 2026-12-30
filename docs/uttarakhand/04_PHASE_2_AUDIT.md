@@ -95,7 +95,7 @@ clear-sky-plus-cloud climatology.
 
 > **RESOLVED (2026-09).** This anomaly is fixed — see "What can and cannot be concluded" below for
 > the confirmed mechanism and the corrected numbers throughout this section. Noon `era5_GHI` now
-> averages **≈ 683 W/m²** (was ≈ 61); the whole-file mean is **243.1 W/m²**, max **1079.1 W/m²**
+> averages **≈ 685 W/m²** (was ≈ 61); the whole-file mean is **240.5 W/m²**, max **1101.0 W/m²**
 > (was mean 21.03, max 702.74). The historical numbers in this section are kept as the audit trail
 > that correctly diagnosed the bug — only the diagnosis is what changed status, not the numbers
 > themselves at the time they were recorded.
@@ -517,16 +517,15 @@ problem; it has no flags since the fix.
 | all five solar fields | forced `0.0` where `SZA ≥ 90°` | `04` | logged to `qc_report.txt`, not committed |
 
 Not one of the five directly-solar columns triggered a physical-bounds flag. Before the 2026-09 fix
-that was because the values were too small; since the fix the cleaned `era5_GHI` reaches 1,079 W/m²
+that was because the values were too small; since the fix the cleaned `era5_GHI` reaches 1,101 W/m²
 and still sits inside its [0, 1400] bound.
 
 ## A.8 Cross-Source Validation Decision — RESOLVED (2026-09): a decision now exists, but it is still never applied to the pipeline's data
 
 **This section used to say no dedicated agreement-analysis script or decision file existed at
 all. That is no longer true** — `03b_agreement_analysis.py` was added and has been run; see
-`00_MASTER_OVERVIEW.md` and the "What can and cannot be concluded" note in A.3. What remains true
-is narrower: the decision is computed and recorded, but nothing downstream ever reads it back into
-the cleaned data.
+`00_MASTER_OVERVIEW.md` and the "What can and cannot be concluded" note in A.3. Since 2026-12-29 the
+mapping is also applied to the cleaned data, by step 2b of `04_preprocess_uttarakhand.py`.
 
 | Component | Status in `era5-uttarakhand/` |
 |---|---|
@@ -535,7 +534,7 @@ the cleaned data.
 | Dedicated agreement-analysis script | **Yes** — `03b_agreement_analysis.py`, run |
 | Bias decision file | **Yes** — `outputs/bias_decision_uttarakhand.txt` (committed): `GHI noon: n=164,385  MBE=19.55 W/m²  r=0.7586`, `DECISION: QUANTILE_MAP`, plus a per-season before/after quantile-mapping table (Winter/Summer/Monsoon/Retreat) |
 | Threshold-based decision logic | **Yes** — `03b_agreement_analysis.py`'s `CORR_GOOD=0.90`, `CORR_SEVERE=0.70`, `MBE_SMALL_FRAC=0.05` drive the BACKBONE/QUANTILE_MAP/MANUAL_REVIEW branch choice |
-| Bias-correction / quantile-mapping step actually applied inside `04` | **No.** `04_preprocess_uttarakhand.py`'s 13-step sequence contains no call into `03b`'s mapping and does not read `bias_decision_uttarakhand.txt` — confirmed by grep, no match. |
+| Bias-correction / quantile-mapping step actually applied inside `04` | **Yes (since 2026-12-29).** Step 2b maps daytime `era5_GHI` onto NASA POWER per season and recomputes `era5_CSI`, the same code as Tamil Nadu. It refits the mapping itself rather than reading `bias_decision_uttarakhand.txt`. |
 
 **What the pipeline says it will do**, in three separate places:
 
@@ -549,12 +548,12 @@ ERA5-vs-POWER MBE is expected and gets addressed in 04**."
 **stop and fix that before running `04`** — these are exactly the 'most silent failures at this
 stage' the plan doc warns about."
 
-**Remaining genuine gap (not a doc error): `03b_agreement_analysis.py` computes and fits the
-per-season quantile mapping and prints what it *would* do, and writes the decision file, but
-`04_preprocess_uttarakhand.py` never imports or applies it — the cleaned physical file that feeds
-`04b`/`05`/`06` onward is still built from the raw (post-deaccumulation-fix, pre-quantile-map)
-ERA5 values.** This is a real scope gap in the pipeline, flagged here rather than silently fixed,
-since fixing it would require editing `04_preprocess_uttarakhand.py` itself.
+**Gap closed (2026-12-29).** Until this date `03b` fitted the per-season mapping but `04` never applied
+it, so `04b` onward was built from unmapped ERA5 GHI. Step 2b now applies it. Daytime MBE (ERA5 minus
+POWER, W/m²) went from 17.27 to 0.05 (Winter), 34.14 to 0.15 (Summer), −30.03 to −0.03 (Monsoon) and
+−13.22 to −0.11 (Retreat); see `data/preprocessed/ghi_quantile_mapping_report.csv`. The pipeline was
+re-run from `04`: cluster membership, PCM rankings and physics-validation results did not change, while
+the irradiance-based signature indices and clustering metrics did.
 
 ### Variable pairs compared
 
@@ -715,11 +714,11 @@ event*, roughly ±15 days. **Policy: flag → `NaN`, never delete.**
 | Column | Flagged | % of 493,155 |
 |---|---|---|
 | `era5_cloud_cover` | **49,519** | 10.04 % |
-| `era5_GHI` | **33,781** | 6.85 % |
+| `era5_GHI` | **32,368** | 6.56 % |
 | `era5_W_spd` | 11,350 | 2.30 % |
 | `era5_T_amb` | 9,762 | 1.98 % |
 | `era5_RHum` | 8,814 | 1.79 % |
-| **Total** | **113,226** | |
+| **Total** | **111,813** | |
 
 **Both high rates have the same cause: univariate MAD filtering misapplied to variables whose
 variance is the signal.** `era5_cloud_cover` is a bounded [0, 1] strongly bimodal variable (clear or
@@ -751,8 +750,8 @@ clustering, just named `impute_zone` to avoid confusion with it." With 45 points
 averages 5–6 points; `README_PREPROCESSING.md` warns this "will produce noticeably coarser zones
 with 45 points to group."
 
-**Tier counts (from the local, git-ignored `qc_report.txt`):** 296,344 cells were imputed in total
-(2.861 % of the imputable matrix); 174,903 were still missing after tiers (a)+(b), 0 after the
+**Tier counts (from the local, git-ignored `qc_report.txt`):** 294,931 cells were imputed in total
+(2.848 % of the imputable matrix); 175,093 were still missing after tiers (a)+(b), 0 after the
 median tier (c), so **MICE (d) was not needed in the current run**. `04c`'s parser extracts only the
 `physical_bounds` and `hampel_MAD` categories into the committed CSV.
 
@@ -876,7 +875,7 @@ From `data/plots/verify_preprocessing/01_climate_distributions.png` (regenerated
 | `era5_RHum` (%) | 68.99 | 19.00 | 8.96 | 100.00 |
 | `era5_W_spd` (m/s) | 1.43 | 0.75 | 0.00 | 9.08 |
 | `era5_P_atm` (hPa) | 901.90 | 47.66 | **850.00** | 1001.65 |
-| `era5_GHI` (W/m²) | **243.14** | 343.06 | 0.00 | **1079.11** |
+| `era5_GHI` (W/m²) | **240.47** | 330.36 | 0.00 | **1101.00** |
 | `era5_precipitation` (mm) | 0.19 | 0.80 | 0.00 | 63.91 |
 
 Three observations for a write-up:
@@ -898,7 +897,7 @@ Three observations for a write-up:
    geopotential instead, so `PCA_BLOCK` no longer touches `era5_P_atm` at all. The 850 hPa
    truncation is therefore a real, still-unfixed data-quality issue for `era5_P_atm` itself (and
    anything still reading that column directly), but it no longer contaminates elevation/clustering.
-3. **`era5_GHI` was anomalously low before the 2026-09 deaccumulation fix** (mean 21.03, max 702.74 W/m²) — see Part A.3. Post-fix the mean is 243.14 W/m² and the maximum 1,079.11 W/m².
+3. **`era5_GHI` was anomalously low before the 2026-09 deaccumulation fix** (mean 21.03, max 702.74 W/m²) — see Part A.3. Post-fix, with the quantile mapping of step 2b, the mean is 240.47 W/m² and the maximum 1,101.00 W/m².
 
 ## B.9 Post-cleaning QA (`04c_postprocess_plots.py`)
 
@@ -955,10 +954,10 @@ Ranked by severity.
 4. **~~`era5_LW_down`'s 50 W/m² bound destroyed 73.7%~~ RESOLVED.** Was a second independent
    fingerprint of the deaccumulation bug (item 1) — no longer appears in `C_qc_flag_counts.csv` at
    all post-fix.
-5. **The Hampel filter flagged 10.0 % of `era5_cloud_cover` and 6.9 % of `era5_GHI`** — a known
+5. **The Hampel filter flagged 10.0 % of `era5_cloud_cover` and 6.6 % of `era5_GHI`** — a known
    weakness of univariate MAD filtering on bounded bimodal and high-variance-by-nature variables.
-   113,226 values across five columns were replaced by imputation.
-6. **Imputed and flagged cells are unmarked in the output.** With 113,226 Hampel-NaN'd values plus
+   111,813 values across five columns were replaced by imputation.
+6. **Imputed and flagged cells are unmarked in the output.** With 111,813 Hampel-NaN'd values plus
    182,899 bounds-NaN'd values (`era5_P_atm` only, post-fix) all imputed and unlabelled, a consumer of
    `uttarakhand_cleaned_physical.csv` cannot distinguish measured from reconstructed values. Adding
    `{col}_imputed` booleans would cost little and would let `09`'s caveat text be specific. (The

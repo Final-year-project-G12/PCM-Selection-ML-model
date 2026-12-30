@@ -1,5 +1,8 @@
 # 06 — Phase 4 Audit: Climate Regime Clustering
 
+<!-- o1-uniform-2026-12-30 -->
+> **Superseded for PCM selection (2026-12-30):** see [Uttarakhand current results](../../docs/uttarakhand/OBJECTIVE1_CURRENT.md). Design basis, PCM pool, ranking, recommendation and simulation numbers below are from the earlier per-state pipeline. Uttarakhand's features and regimes were also rebuilt.
+
 <!-- o1-review-2026-12-24 -->
 > **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
 >
@@ -127,32 +130,32 @@ now renders the same four curves in the same feature space (see "Choice of K").
 
 | K | BIC | Silhouette | Davies-Bouldin ↓ | Calinski-Harabasz ↑ | K-Means silhouette |
 |---|---|---|---|---|---|
-| 2 | 308.5 | 0.262 | 1.064 | 12.3 | 0.254 |
-| 3 | 31.6 | 0.301 | 1.284 | 16.0 | 0.340 |
-| **4** | **−899.8** | **0.362** | **0.935** | **28.9** | 0.377 |
-| 5 | −1047.7 | 0.279 | 1.351 | 24.8 | 0.380 |
-| 6 | −2904.9 | 0.303 | 1.198 | 23.9 | 0.322 |
-| 7 | −1341.7 | 0.331 | 1.021 | 23.4 | 0.342 |
-| 8 | −3746.6 | 0.317 | 0.999 | 20.6 | 0.362 |
-| 9 | −3689.3 | 0.366 | 0.949 | 23.3 | 0.375 |
-| 10 | −4228.1 | 0.363 | 0.969 | 21.7 | 0.366 |
+| 2 | 308.6 | 0.263 | 1.063 | 12.4 | 0.252 |
+| 3 | 31.9 | 0.300 | 1.286 | 16.0 | 0.338 |
+| **4** | **−898.1** | **0.362** | **0.939** | **28.7** | 0.376 |
+| 5 | −1045.8 | 0.279 | 1.347 | 24.7 | 0.380 |
+| 6 | −2905.7 | 0.303 | 1.205 | 23.7 | 0.320 |
+| 7 | −1157.4 | 0.342 | 1.016 | 26.5 | 0.343 |
+| 8 | −3885.2 | 0.318 | 0.913 | 20.5 | 0.356 |
+| 9 | −4360.8 | 0.315 | 0.963 | 18.8 | 0.365 |
+| 10 | −4821.4 | 0.322 | 1.004 | 21.4 | 0.375 |
 
 Every K is inside the 0.15–0.40 silhouette band, so the band does not discriminate. The decision
 rests on the other evidence:
 
-- **K = 4 has the best Davies-Bouldin and Calinski-Harabasz of K = 2…10** and a silhouette tied
-  with the best (0.362 vs 0.366 at K = 9, which would leave ~5 points per component).
+- **K = 4 has the best silhouette and Calinski-Harabasz of K = 2…10** and the second-best
+  Davies-Bouldin (0.939 vs 0.913 at K = 8, which would leave ~6 points per component).
 - **K = 5 (the previous choice) is worse than K = 4 on all three** internal metrics.
 - **BIC is not used**: with diagonal covariance and only 45 points it keeps falling to K = 10 and
   never reaches a minimum — the usual over-fitting behaviour of BIC at small N.
 - **K = 3 vs K = 4 is close and was checked explicitly.** With `n_init=10` (as in the final fit)
-  K = 3 reaches silhouette 0.362 and DB 0.80, so on those two metrics it ties or beats K = 4.
+  K = 3 reaches silhouette 0.363 and DB 0.80, so on those two metrics it ties or beats K = 4.
   K = 4 was kept because (a) K = 3 is exactly K = 4 with Clusters 0 and 1 merged into one 33-point
   cluster (Ta_mean ~24.7 °C plains vs ~20.5 °C mid-hills, ~770 m mean elevation apart);
-  (b) K = 4 is more stable across seeds — over 20 seeds silhouette 0.364 ± 0.004 vs 0.353 ± 0.020
-  for K = 3, and DB 0.935 ± 0.001 vs 0.877 ± 0.193; (c) on 100 refits of random 80 % subsamples the
-  adjusted Rand index against the full-data labels is mean 0.91 / 10th percentile 0.69 for K = 4,
-  vs 0.85 / 0.35 for K = 3 and 0.66 / 0.54 for K = 5.
+  (b) K = 4 is more stable across seeds — over 20 seeds silhouette 0.363 ± 0.004 vs 0.359 ± 0.014
+  for K = 3, and DB 0.938 ± 0.001 vs 0.822 ± 0.107; (c) on 100 refits of random 80 % subsamples the
+  adjusted Rand index against the full-data labels is mean 0.90 / 10th percentile 0.67 for K = 4,
+  vs 0.85 / 0.36 for K = 3 and 0.68 / 0.50 for K = 5.
 
 #### Automatic selection rule (2026-12)
 
@@ -168,13 +171,13 @@ BIC is not used, for the reason given above. The vote is written to `k_vote_utta
 
 | K | Silhouette rank | DB rank | CH rank | Rank sum |
 |---|---|---|---|---|
-| **4** | 3 | **1** | **1** | **5** |
-| 9 | 1 | 2 | 5 | 8 |
-| 10 | 2 | 3 | 6 | 11 |
-| 7 | 4 | 5 | 4 | 13 |
-| 6 | 6 | 7 | 3 | 16 |
-| 8 | 5 | 4 | 7 | 16 |
-| 5 | 8 | 9 | 2 | 19 |
+| **4** | **1** | 2 | **1** | **4** |
+| 7 | 2 | 5 | 2 | 9 |
+| 8 | 4 | 1 | 6 | 11 |
+| 10 | 3 | 4 | 5 | 12 |
+| 9 | 5 | 3 | 7 | 15 |
+| 6 | 6 | 7 | 4 | 17 |
+| 5 | 8 | 9 | 3 | 20 |
 | 3 | 7 | 8 | 8 | 23 |
 | 2 | 9 | 6 | 9 | 24 |
 
@@ -266,8 +269,8 @@ From `cluster_profiles_uttarakhand.csv` (exact values, not read off a chart):
 | `Ta_p95_proxy` (°C) | 32.4 | 27.3 | 25.8 | 20.7 |
 | `Ta_p05_proxy` (°C) | 13.4 | 10.6 | 9.3 | 4.4 |
 | `DTR_proxy` (K) | 8.0 | 7.5 | 7.8 | 7.2 |
-| `GHI_mean` (W/m², noon) | 724.8 | 702.6 | 705.5 | 683.2 |
-| `GHI_daily_kWh_proxy` (kWh/m²/day) | 5.65 | 5.47 | 5.49 | 5.30 |
+| `GHI_mean` (W/m², noon) | 704.6 | 684.0 | 687.8 | 666.0 |
+| `GHI_daily_kWh_proxy` (kWh/m²/day) | 5.51 | 5.34 | 5.36 | 5.18 |
 | `L_required_kJ_per_kg` | 118 | 132 | 138 | 178 |
 | `HSI` | 19.0 | 21.7 | 19.2 | 15.0 |
 
@@ -309,9 +312,9 @@ used `full` covariance, which produced curves that appeared to favour K = 5.)
 | Metric | Value |
 |---|---|
 | Average silhouette (saved labels) | **0.362** |
-| Davies-Bouldin / Calinski-Harabasz | 0.935 / 28.9 |
+| Davies-Bouldin / Calinski-Harabasz | 0.939 / 28.7 |
 | Reference threshold drawn on the plot | 0.400 |
-| Per-cluster avg/min silhouette | C0: avg 0.33, min 0.12; C1: avg 0.27, min −0.01; C2: avg 0.55, min 0.46; C3: avg 0.65, min 0.50 |
+| Per-cluster avg/min silhouette | C0: avg 0.33, min 0.11; C1: avg 0.27, min −0.02; C2: avg 0.55, min 0.46; C3: avg 0.65, min 0.50 |
 
 0.362 falls inside `05_cluster_uttarakhand.py`'s accept band of **0.15–0.40** — the script's own
 guidance is that a HIGHER silhouette at only 45 points would suggest an over-simplified
@@ -324,7 +327,7 @@ signature, not a better result. Only Cluster 1 (the large mid-hill cluster) has 
 
 | Component | Status |
 |---|---|
-| Bootstrap / ARI cluster-stability analysis | **Not in the pipeline.** No resampling appears in `05_cluster_uttarakhand.py`; a one-off subsample check (100 × 80 %) was run by hand for the K choice — ARI mean 0.91 at K = 4 — but it is not a committed script. |
+| Bootstrap / ARI cluster-stability analysis | **Not in the pipeline.** No resampling appears in `05_cluster_uttarakhand.py`; a one-off subsample check (100 × 80 %) was run by hand for the K choice — ARI mean 0.90 at K = 4 — but it is not a committed script. |
 | Fitted-model persistence (`joblib` scaler + GMM) | **Not implemented.** Neither `04b`'s `StandardScaler` nor `05`'s fitted `GaussianMixture` is saved; re-running Phases 5–8 requires re-fitting. |
 | `sklearn_version` recorded in outputs | **Not implemented.** |
 | Canonical cluster relabelling (e.g. by ascending latitude) | **Not implemented.** Cluster IDs come straight from `GaussianMixture.fit_predict` and are stable only because `random_state=42` is fixed. |
@@ -377,12 +380,12 @@ Davies-Bouldin or Calinski-Harabasz appears anywhere in `era5-uttarakhand/`. See
 | Check | Result |
 |---|---|
 | lat/lon excluded from the clustering matrix | **Confirmed** — dropped by `04b`, re-announced by `05` at run time |
-| K selected from a four-metric table | **Implemented, automatic since 2026-12** — rank-sum vote picks K = 4 (best on DB and CH, silhouette tied-best; table above) |
-| K-Means reported as a comparison | **Implemented** — K-Means silhouette 0.377 at K = 4 |
+| K selected from a four-metric table | **Implemented, automatic since 2026-12** — rank-sum vote picks K = 4 (best on silhouette and CH, second on DB; table above) |
+| K-Means reported as a comparison | **Implemented** — K-Means silhouette 0.376 at K = 4 |
 | Silhouette inside the stated accept band | **PASS** — 0.362 in [0.15, 0.40] |
 | Clusters spatially coherent | **PASS** — geographically contiguous despite geography being excluded |
 | Cluster profiles population-weighted | **Confirmed** — `np.average(..., weights=population)` |
-| Bootstrap stability | **Checked once by hand** (ARI mean 0.91, 10th pct 0.69); not part of the pipeline |
+| Bootstrap stability | **Checked once by hand** (ARI mean 0.90, 10th pct 0.67); not part of the pipeline |
 | External classification agreement | **Absent** |
 
 ## Problems / risks

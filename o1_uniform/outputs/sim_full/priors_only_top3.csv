@@ -1,0 +1,13 @@
+state,cluster_id,top3
+rajasthan,0,PureTemp 53; n-Tetracosane (C24); n-Pentacosane (C25)
+rajasthan,1,PureTemp 60; CrodaTherm 60; n-Heptacosane (C27)
+rajasthan,2,n-Hexacosane (C26); n-Heptacosane (C27); PureTemp 58
+tamilnadu,0,n-Octacosane (C28); n-Heptacosane (C27); n-Hexacosane (C26)
+tamilnadu,1,PureTemp 60; n-Hexacosane (C26); CrodaTherm 60
+tamilnadu,2,n-Hexacosane (C26); n-Heptacosane (C27); PureTemp 58
+uttarakhand,0,n-Docosane (C22); savE® OM49; RT45HC
+uttarakhand,1,n-Docosane (C22); RT45HC; savE® OM42
+assam,0,savE® OM50; Paraffin/HDPE PCM3; n-Docosane (C22)
+assam,1,savE® OM50; Paraffin/HDPE PCM3; Paraffin/HDPE PCM6
+assam,2,savE® OM50; Paraffin/HDPE PCM3; n-Docosane (C22)
+assam,3,savE® OM50; Paraffin/HDPE PCM3; n-Docosane (C22)

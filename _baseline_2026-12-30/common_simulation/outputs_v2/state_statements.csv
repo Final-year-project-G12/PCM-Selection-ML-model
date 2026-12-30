@@ -1,0 +1,21 @@
+state,design,ranking,regimes,statement,adds_value_over_tm_only,pcm_benefit
+assam,a,canonical,4,matters; Top-1 as good as best,no added value shown,beats equal-volume water
+assam,b,canonical,4,matters; Top-1 as good as best,no added value shown,beats equal-volume water
+assam,c1,canonical,4,matters; Top-1 as good as best,no added value shown,beats equal-volume water
+assam,c2,canonical,4,matters; Top-1 as good as best,no added value shown,beats equal-volume water
+rajasthan,a,canonical,3,mixed,no added value shown,beats equal-volume water
+rajasthan,b,canonical,3,matters; Top-1 as good as best,no added value shown,beats equal-volume water
+rajasthan,c1,canonical,3,matters; Top-1 as good as best,no added value shown,beats equal-volume water
+rajasthan,c2,canonical,3,choice does not matter,no added value shown,no demonstrated PCM benefit
+tamilnadu,a,canonical,3,matters; Top-1 loses energy,no added value shown,beats equal-volume water
+tamilnadu,a,no_margin_posthoc,3,matters; Top-1 as good as best,no added value shown,beats equal-volume water
+tamilnadu,b,canonical,3,matters; Top-1 as good as best,yes,beats equal-volume water
+tamilnadu,b,no_margin_posthoc,3,matters; Top-1 loses energy,no added value shown,beats equal-volume water
+tamilnadu,c1,canonical,3,matters; Top-1 as good as best,yes,beats equal-volume water
+tamilnadu,c1,no_margin_posthoc,3,matters; Top-1 loses energy,no added value shown,beats equal-volume water
+tamilnadu,c2,canonical,3,choice does not matter,no added value shown,no demonstrated PCM benefit
+tamilnadu,c2,no_margin_posthoc,3,choice does not matter,no added value shown,no demonstrated PCM benefit
+uttarakhand,a,canonical,4,matters; Top-1 as good as best,no added value shown,no demonstrated PCM benefit
+uttarakhand,b,canonical,4,matters; Top-1 as good as best,no added value shown,beats equal-volume water
+uttarakhand,c1,canonical,4,matters; Top-1 as good as best,no added value shown,mixed
+uttarakhand,c2,canonical,4,matters; Top-1 loses energy,no added value shown,beats equal-volume water

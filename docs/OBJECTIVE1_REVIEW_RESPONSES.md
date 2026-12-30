@@ -49,7 +49,7 @@ The district counts are in brackets.
 |---|---|---|---|---|---|---|---|
 | Rajasthan | 3 | 0.29 | 1.26 | 156.6 | 0.83 | 0.62 | 83 |
 | Tamil Nadu | 3 | 0.25 | 1.56 | 36.6 | 0.61 | 0.48 | 41 |
-| Uttarakhand | 4 | 0.36 | 0.94 | 28.9 | 0.69 | 0.46 | 3 |
+| Uttarakhand | 4 | 0.36 | 0.94 | 28.7 | 0.68 | 0.46 | 3 |
 | Assam | 4 | 0.30 | 1.31 | 31.5 | 0.65 | 0.49 | 13 |
 
 The stability is only moderate. These are not sharply separated climate types.

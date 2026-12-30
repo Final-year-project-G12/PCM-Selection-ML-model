@@ -1,4 +1,7 @@
 # Uttarakhand ERA5 → PCM Selection Pipeline
+
+<!-- o1-uniform-2026-12-30 -->
+> **Superseded for PCM selection (2026-12-30):** see [Uttarakhand current results](../docs/uttarakhand/OBJECTIVE1_CURRENT.md). Design basis, PCM pool, ranking, recommendation and simulation numbers below are from the earlier per-state pipeline. Uttarakhand's features and regimes were also rebuilt.
 <!-- o1-review-2026-12-24 -->
 > **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
 >
@@ -68,9 +71,9 @@ Uttarakhand was built from K = 4 outputs (O1 commit `6be0dcd`, then only on `ori
 That commit has now been merged into main: `K_FINAL = 4`, and the O1 pipeline and plots were re-run so
 the outputs on disk have four clusters (10 / 23 / 9 / 3 points), the same four regimes O2 consumed
 (`OBJECTIVE2/Objective---2/objective2-uttarakhand/data/objective1/cluster_profiles_uttarakhand.csv`).
-Reason for K = 4 (`06_PHASE_4_AUDIT.md`, "Choice of K"): best Davies-Bouldin (0.935) and
-Calinski-Harabasz (28.9) of K = 2..10, tied-best silhouette (0.362), and the most stable partition
-(subsample ARI 0.91 against 0.66 at K = 5). K = 3 was checked explicitly and is K = 4 with Clusters 0 and 1
+Reason for K = 4 (`06_PHASE_4_AUDIT.md`, "Choice of K"): best silhouette (0.362) and
+Calinski-Harabasz (28.7) of K = 2..10, second-best Davies-Bouldin (0.939), and the most stable partition
+(subsample ARI 0.90 against 0.68 at K = 5). K = 3 was checked explicitly and is K = 4 with Clusters 0 and 1
 merged. The O1 results below are the K = 4 results.
 
 ### What changed
@@ -80,7 +83,7 @@ merged. The O1 results below are the K = 4 results.
 - **Population.** "Population-weighted point selection and cluster profiles", never "population-weighted clustering": `sample_weight` appears nowhere in `05_cluster_uttarakhand.py`; profiles use `np.average(..., weights=population)` (`06_PHASE_4_AUDIT.md`).
 - **MCDM agreement.** Kendall W (0.782-0.842 in the K = 4 run; 0.708-0.842 in the earlier K = 5 run) is internal robustness across methods, not evidence that a PCM performs best.
 - **Clustering caveats kept.** BIC picks a density model, not necessarily a meaningful number of climate regimes (Baudry et al. 2010); GMM suits overlapping signatures (Baldo and Locatelli 2022); the clustering method changes the recovered regimes (Babanov, Semenov and Mokhov 2023; author list as in `.claude/Sources/references.bib`).
-- **External validation.** None for Uttarakhand: no Koppen-Geiger or NBC/ECBC comparison exists. The K = 4 choice was checked once by hand with a subsample ARI (mean 0.91), but no bootstrap stability script or output is committed (no such files under `era5-uttarakhand/data/processed/`).
+- **External validation.** None for Uttarakhand: no Koppen-Geiger or NBC/ECBC comparison exists. The K = 4 choice was checked once by hand with a subsample ARI (mean 0.90), but no bootstrap stability script or output is committed (no such files under `era5-uttarakhand/data/processed/`).
 
 ### Already correct (verified, no edit)
 
@@ -243,7 +246,7 @@ FIGURE / VERIFICATION LAYER (not part of the numbered phase chain)
 | 2 QA — Raw checks | `03`, `03b`, `03b_agreement_analysis` | **RUN** | Noon peaks GHI (timezone check passes); post-fix ERA5-vs-POWER GHI cross-source agreement: **MBE = +19.6 W/m², r = 0.759**, decision branch **QUANTILE_MAP** (before the deaccumulation fix this was MBE = −602 W/m², r = −0.03, branch MANUAL_REVIEW) |
 | 2 — Preprocessing & QC | `04`, `04c` ×2 | **RUN** | 493,155 -> **489,105 rows** (99.2 % retention); 37 -> 90 columns; 0 residual NaN; `qc_report.txt` 5/5 checks PASS |
 | 3 — Climate Signature | `04b`, `04d` | **RUN** | `Tm_target` fixed at **57 °C** for every point (50 + 7, indirect-system rule); PCA temperature/elevation block now uses real `elevation_m` (balanced ~0.37 loading on PC1, which explains 90.7% of variance) instead of the old pressure-derived `elev_proxy` (which had an outsized, unexplained −0.33/0.59 loading) |
-| 4 — Regime Clustering | `05`, `05b` | **RUN** | **K = 4**, chosen automatically since 2026-12 (was 5 until 2026-10), GMM **diagonal** covariance; sizes **10 / 23 / 9 / 3** (Clusters 0–3); silhouette **0.362**, DB 0.935, CH 28.9 — best DB/CH of K = 2…10 and most stable; regimes ordered by temperature/elevation (~24.7 °C / 320 m → ~13.8 °C / 2,220 m) |
+| 4 — Regime Clustering | `05`, `05b` | **RUN** | **K = 4**, chosen automatically since 2026-12 (was 5 until 2026-10), GMM **diagonal** covariance; sizes **10 / 23 / 9 / 3** (Clusters 0–3); silhouette **0.362**, DB 0.939, CH 28.7 — best silhouette/CH of K = 2…10 and most stable; regimes ordered by temperature/elevation (~24.7 °C / 320 m → ~13.8 °C / 2,220 m) |
 | 5 — Feasibility Filtering | `06`, `07` (`07b`) | **RUN** | 55-candidate database; melting window [52, 65] °C; **29/29/29/30 candidates survive in Clusters 0–3** — `07b`'s regime cap lowers `Tm_target` for Clusters 2 (56.51 °C) and 3 (55.16 °C), but only Cluster 3's survivor set changes |
 | 6 — MCDM Ranking | `08` | **RUN** | Four-method stack — TOPSIS + GRA + PROMETHEE II + VIKOR + Borda consensus; Top-1 is **PureTemp 58** in Clusters 0/1/2 (Clusters 0 and 1 rank identically; Cluster 2 has a VIKOR compromise set) and **PureTemp 53** in Cluster 3 (high Himalaya); Kendall's W ranges 0.782–0.842 per cluster |
 | 6b — Monte Carlo Stability | `09b_monte_carlo_stability.py` | **RUN** | 2,000 draws/cluster; `n-Octacosane (C28)` has the highest Top-3-inclusion probability in every cluster (36.4%–39.3%); best Top-1 retention 16.3%–18.6% — lower than other states because Uttarakhand's feasible pool (29–30 candidates/cluster) is much larger and more homogeneous |
@@ -379,7 +382,7 @@ what the Uttarakhand pipeline demonstrably does.
 | 1 — Data Collection | Population-weighted sampling | 45 points, 87.5 % coverage target, 10,475,711 people, ERA5-lattice-aligned, sun-event-aligned | **Delivered** |
 | 2 — Combine + Tier-2 | Two independent sources cross-checked | ERA5 + NASA POWER at identical points/instants; full agreement statistics computed | **Delivered, but the disagreement is never acted upon** |
 | 3 — Climate Signature | Two-tier signature (sun-event + true daily integral) | 18 indices; Tier-2 canonical where available; PCA on the thermodynamic block only | **Delivered — and it insulated the clustering matrix from the pipeline's largest data defect** |
-| 4 — Regime Clustering | Discovered regimes, not hand-picked zones | GMM **diagonal** covariance, K = 4 by automatic rank-sum vote over silhouette/DB/CH (manual override available); lat/lon excluded | **Delivered** — clusters are spatially coherent and elevation-ordered without clustering on geography (silhouette 0.362). Stability checked once by hand (subsample ARI 0.91), not in the pipeline; no external classification |
+| 4 — Regime Clustering | Discovered regimes, not hand-picked zones | GMM **diagonal** covariance, K = 4 by automatic rank-sum vote over silhouette/DB/CH (manual override available); lat/lon excluded | **Delivered** — clusters are spatially coherent and elevation-ordered without clustering on geography (silhouette 0.362). Stability checked once by hand (subsample ARI 0.90), not in the pipeline; no external classification |
 | 5 — Feasibility Filtering | Corrected 42–70 °C SWH-specific PCM band | Band enforced; melting window [52, 65] °C at `Tm_target = 57` (regime-capped to 56.51/55.16 for Clusters 2/3) | **Delivered, with one filter still a documented no-op.** Corrosion veto is now implemented (2026-09) — the database DOES carry `corrosion_class` data (assigned in `06`), it's just that all 55 current candidates are organic (`low_organic`), so the veto has nothing to reject yet; it activates automatically once an inorganic candidate is added. The 5th-percentile-day charging-feasibility filter is still unimplemented (needs a daily GHI percentile per cluster). Regime-capping differentiates Cluster 3's survivor set (29/29/29/30) |
 | 6 — MCDM Ranking | Top-3 with explicit method-agreement reporting | TOPSIS + GRA + PROMETHEE II + VIKOR, entropy/AHP weights, Gaussian Tm fitness, Borda, Kendall's W | **Delivered** — four independent methods, Kendall's W 0.782–0.842 per cluster, VIKOR now correctly reports compromise sets (Clusters 2 and 3) instead of false single winners |
 | 7 — Physics Validation | Ranking compared with a physics model (not "physics-validated") | Backward-Euler grey-box lumped-enthalpy tank model (`10_physics_validation.py`), Spearman rho of consensus rank vs. simulated solar fraction per cluster | **Delivered; agreement weak and not statistically significant, so predictive validity was not established** — 0% of simulations land in the 54–84% literature benchmark band (actual ~12–20%); per-cluster rho ranges −0.338 to +0.105, n = 20, all p >= 0.14. This is a genuine finding once two solver bugs were fixed (and later a Phase 3/Phase 7 sizing inconsistency reconciled — see `09_PHASE_7_AUDIT.md`), not evidence the model is broken |
@@ -1649,7 +1652,7 @@ clear-sky-plus-cloud climatology.
 
 > **RESOLVED (2026-09).** This anomaly is fixed — see "What can and cannot be concluded" below for
 > the confirmed mechanism and the corrected numbers throughout this section. Noon `era5_GHI` now
-> averages **≈ 683 W/m²** (was ≈ 61); the whole-file mean is **243.1 W/m²**, max **1079.1 W/m²**
+> averages **≈ 685 W/m²** (was ≈ 61); the whole-file mean is **240.5 W/m²**, max **1101.0 W/m²**
 > (was mean 21.03, max 702.74). The historical numbers in this section are kept as the audit trail
 > that correctly diagnosed the bug — only the diagnosis is what changed status, not the numbers
 > themselves at the time they were recorded.
@@ -2071,16 +2074,15 @@ problem; it has no flags since the fix.
 | all five solar fields | forced `0.0` where `SZA ≥ 90°` | `04` | logged to `qc_report.txt`, not committed |
 
 Not one of the five directly-solar columns triggered a physical-bounds flag. Before the 2026-09 fix
-that was because the values were too small; since the fix the cleaned `era5_GHI` reaches 1,079 W/m²
+that was because the values were too small; since the fix the cleaned `era5_GHI` reaches 1,101 W/m²
 and still sits inside its [0, 1400] bound.
 
 ## A.8 Cross-Source Validation Decision — RESOLVED (2026-09): a decision now exists, but it is still never applied to the pipeline's data
 
 **This section used to say no dedicated agreement-analysis script or decision file existed at
 all. That is no longer true** — `03b_agreement_analysis.py` was added and has been run; see
-`00_MASTER_OVERVIEW.md` and the "What can and cannot be concluded" note in A.3. What remains true
-is narrower: the decision is computed and recorded, but nothing downstream ever reads it back into
-the cleaned data.
+`00_MASTER_OVERVIEW.md` and the "What can and cannot be concluded" note in A.3. Since 2026-12-29 the
+mapping is also applied to the cleaned data, by step 2b of `04_preprocess_uttarakhand.py`.
 
 | Component | Status in `era5-uttarakhand/` |
 |---|---|
@@ -2089,7 +2091,7 @@ the cleaned data.
 | Dedicated agreement-analysis script | **Yes** — `03b_agreement_analysis.py`, run |
 | Bias decision file | **Yes** — `outputs/bias_decision_uttarakhand.txt` (committed): `GHI noon: n=164,385  MBE=19.55 W/m²  r=0.7586`, `DECISION: QUANTILE_MAP`, plus a per-season before/after quantile-mapping table (Winter/Summer/Monsoon/Retreat) |
 | Threshold-based decision logic | **Yes** — `03b_agreement_analysis.py`'s `CORR_GOOD=0.90`, `CORR_SEVERE=0.70`, `MBE_SMALL_FRAC=0.05` drive the BACKBONE/QUANTILE_MAP/MANUAL_REVIEW branch choice |
-| Bias-correction / quantile-mapping step actually applied inside `04` | **No.** `04_preprocess_uttarakhand.py`'s 13-step sequence contains no call into `03b`'s mapping and does not read `bias_decision_uttarakhand.txt` — confirmed by grep, no match. |
+| Bias-correction / quantile-mapping step actually applied inside `04` | **Yes (since 2026-12-29).** Step 2b maps daytime `era5_GHI` onto NASA POWER per season and recomputes `era5_CSI`, the same code as Tamil Nadu. It refits the mapping itself rather than reading `bias_decision_uttarakhand.txt`. |
 
 **What the pipeline says it will do**, in three separate places:
 
@@ -2103,12 +2105,12 @@ ERA5-vs-POWER MBE is expected and gets addressed in 04**."
 **stop and fix that before running `04`** — these are exactly the 'most silent failures at this
 stage' the plan doc warns about."
 
-**Remaining genuine gap (not a doc error): `03b_agreement_analysis.py` computes and fits the
-per-season quantile mapping and prints what it *would* do, and writes the decision file, but
-`04_preprocess_uttarakhand.py` never imports or applies it — the cleaned physical file that feeds
-`04b`/`05`/`06` onward is still built from the raw (post-deaccumulation-fix, pre-quantile-map)
-ERA5 values.** This is a real scope gap in the pipeline, flagged here rather than silently fixed,
-since fixing it would require editing `04_preprocess_uttarakhand.py` itself.
+**Gap closed (2026-12-29).** Until this date `03b` fitted the per-season mapping but `04` never applied
+it, so `04b` onward was built from unmapped ERA5 GHI. Step 2b now applies it. Daytime MBE (ERA5 minus
+POWER, W/m²) went from 17.27 to 0.05 (Winter), 34.14 to 0.15 (Summer), −30.03 to −0.03 (Monsoon) and
+−13.22 to −0.11 (Retreat); see `data/preprocessed/ghi_quantile_mapping_report.csv`. The pipeline was
+re-run from `04`: cluster membership, PCM rankings and physics-validation results did not change, while
+the irradiance-based signature indices and clustering metrics did.
 
 ### Variable pairs compared
 
@@ -2269,11 +2271,11 @@ event*, roughly ±15 days. **Policy: flag → `NaN`, never delete.**
 | Column | Flagged | % of 493,155 |
 |---|---|---|
 | `era5_cloud_cover` | **49,519** | 10.04 % |
-| `era5_GHI` | **33,781** | 6.85 % |
+| `era5_GHI` | **32,368** | 6.56 % |
 | `era5_W_spd` | 11,350 | 2.30 % |
 | `era5_T_amb` | 9,762 | 1.98 % |
 | `era5_RHum` | 8,814 | 1.79 % |
-| **Total** | **113,226** | |
+| **Total** | **111,813** | |
 
 **Both high rates have the same cause: univariate MAD filtering misapplied to variables whose
 variance is the signal.** `era5_cloud_cover` is a bounded [0, 1] strongly bimodal variable (clear or
@@ -2305,8 +2307,8 @@ clustering, just named `impute_zone` to avoid confusion with it." With 45 points
 averages 5–6 points; `README_PREPROCESSING.md` warns this "will produce noticeably coarser zones
 with 45 points to group."
 
-**Tier counts (from the local, git-ignored `qc_report.txt`):** 296,344 cells were imputed in total
-(2.861 % of the imputable matrix); 174,903 were still missing after tiers (a)+(b), 0 after the
+**Tier counts (from the local, git-ignored `qc_report.txt`):** 294,931 cells were imputed in total
+(2.848 % of the imputable matrix); 175,093 were still missing after tiers (a)+(b), 0 after the
 median tier (c), so **MICE (d) was not needed in the current run**. `04c`'s parser extracts only the
 `physical_bounds` and `hampel_MAD` categories into the committed CSV.
 
@@ -2430,7 +2432,7 @@ From `data/plots/verify_preprocessing/01_climate_distributions.png` (regenerated
 | `era5_RHum` (%) | 68.99 | 19.00 | 8.96 | 100.00 |
 | `era5_W_spd` (m/s) | 1.43 | 0.75 | 0.00 | 9.08 |
 | `era5_P_atm` (hPa) | 901.90 | 47.66 | **850.00** | 1001.65 |
-| `era5_GHI` (W/m²) | **243.14** | 343.06 | 0.00 | **1079.11** |
+| `era5_GHI` (W/m²) | **240.47** | 330.36 | 0.00 | **1101.00** |
 | `era5_precipitation` (mm) | 0.19 | 0.80 | 0.00 | 63.91 |
 
 Three observations for a write-up:
@@ -2452,7 +2454,7 @@ Three observations for a write-up:
    geopotential instead, so `PCA_BLOCK` no longer touches `era5_P_atm` at all. The 850 hPa
    truncation is therefore a real, still-unfixed data-quality issue for `era5_P_atm` itself (and
    anything still reading that column directly), but it no longer contaminates elevation/clustering.
-3. **`era5_GHI` was anomalously low before the 2026-09 deaccumulation fix** (mean 21.03, max 702.74 W/m²) — see Part A.3. Post-fix the mean is 243.14 W/m² and the maximum 1,079.11 W/m².
+3. **`era5_GHI` was anomalously low before the 2026-09 deaccumulation fix** (mean 21.03, max 702.74 W/m²) — see Part A.3. Post-fix, with the quantile mapping of step 2b, the mean is 240.47 W/m² and the maximum 1,101.00 W/m².
 
 ## B.9 Post-cleaning QA (`04c_postprocess_plots.py`)
 
@@ -2509,10 +2511,10 @@ Ranked by severity.
 4. **~~`era5_LW_down`'s 50 W/m² bound destroyed 73.7%~~ RESOLVED.** Was a second independent
    fingerprint of the deaccumulation bug (item 1) — no longer appears in `C_qc_flag_counts.csv` at
    all post-fix.
-5. **The Hampel filter flagged 10.0 % of `era5_cloud_cover` and 6.9 % of `era5_GHI`** — a known
+5. **The Hampel filter flagged 10.0 % of `era5_cloud_cover` and 6.6 % of `era5_GHI`** — a known
    weakness of univariate MAD filtering on bounded bimodal and high-variance-by-nature variables.
-   113,226 values across five columns were replaced by imputation.
-6. **Imputed and flagged cells are unmarked in the output.** With 113,226 Hampel-NaN'd values plus
+   111,813 values across five columns were replaced by imputation.
+6. **Imputed and flagged cells are unmarked in the output.** With 111,813 Hampel-NaN'd values plus
    182,899 bounds-NaN'd values (`era5_P_atm` only, post-fix) all imputed and unlabelled, a consumer of
    `uttarakhand_cleaned_physical.csv` cannot distinguish measured from reconstructed values. Adding
    `{col}_imputed` booleans would cost little and would let `09`'s caveat text be specific. (The
@@ -3086,32 +3088,32 @@ now renders the same four curves in the same feature space (see "Choice of K").
 
 | K | BIC | Silhouette | Davies-Bouldin ↓ | Calinski-Harabasz ↑ | K-Means silhouette |
 |---|---|---|---|---|---|
-| 2 | 308.5 | 0.262 | 1.064 | 12.3 | 0.254 |
-| 3 | 31.6 | 0.301 | 1.284 | 16.0 | 0.340 |
-| **4** | **−899.8** | **0.362** | **0.935** | **28.9** | 0.377 |
-| 5 | −1047.7 | 0.279 | 1.351 | 24.8 | 0.380 |
-| 6 | −2904.9 | 0.303 | 1.198 | 23.9 | 0.322 |
-| 7 | −1341.7 | 0.331 | 1.021 | 23.4 | 0.342 |
-| 8 | −3746.6 | 0.317 | 0.999 | 20.6 | 0.362 |
-| 9 | −3689.3 | 0.366 | 0.949 | 23.3 | 0.375 |
-| 10 | −4228.1 | 0.363 | 0.969 | 21.7 | 0.366 |
+| 2 | 308.6 | 0.263 | 1.063 | 12.4 | 0.252 |
+| 3 | 31.9 | 0.300 | 1.286 | 16.0 | 0.338 |
+| **4** | **−898.1** | **0.362** | **0.939** | **28.7** | 0.376 |
+| 5 | −1045.8 | 0.279 | 1.347 | 24.7 | 0.380 |
+| 6 | −2905.7 | 0.303 | 1.205 | 23.7 | 0.320 |
+| 7 | −1157.4 | 0.342 | 1.016 | 26.5 | 0.343 |
+| 8 | −3885.2 | 0.318 | 0.913 | 20.5 | 0.356 |
+| 9 | −4360.8 | 0.315 | 0.963 | 18.8 | 0.365 |
+| 10 | −4821.4 | 0.322 | 1.004 | 21.4 | 0.375 |
 
 Every K is inside the 0.15–0.40 silhouette band, so the band does not discriminate. The decision
 rests on the other evidence:
 
-- **K = 4 has the best Davies-Bouldin and Calinski-Harabasz of K = 2…10** and a silhouette tied
-  with the best (0.362 vs 0.366 at K = 9, which would leave ~5 points per component).
+- **K = 4 has the best silhouette and Calinski-Harabasz of K = 2…10** and the second-best
+  Davies-Bouldin (0.939 vs 0.913 at K = 8, which would leave ~6 points per component).
 - **K = 5 (the previous choice) is worse than K = 4 on all three** internal metrics.
 - **BIC is not used**: with diagonal covariance and only 45 points it keeps falling to K = 10 and
   never reaches a minimum — the usual over-fitting behaviour of BIC at small N.
 - **K = 3 vs K = 4 is close and was checked explicitly.** With `n_init=10` (as in the final fit)
-  K = 3 reaches silhouette 0.362 and DB 0.80, so on those two metrics it ties or beats K = 4.
+  K = 3 reaches silhouette 0.363 and DB 0.80, so on those two metrics it ties or beats K = 4.
   K = 4 was kept because (a) K = 3 is exactly K = 4 with Clusters 0 and 1 merged into one 33-point
   cluster (Ta_mean ~24.7 °C plains vs ~20.5 °C mid-hills, ~770 m mean elevation apart);
-  (b) K = 4 is more stable across seeds — over 20 seeds silhouette 0.364 ± 0.004 vs 0.353 ± 0.020
-  for K = 3, and DB 0.935 ± 0.001 vs 0.877 ± 0.193; (c) on 100 refits of random 80 % subsamples the
-  adjusted Rand index against the full-data labels is mean 0.91 / 10th percentile 0.69 for K = 4,
-  vs 0.85 / 0.35 for K = 3 and 0.66 / 0.54 for K = 5.
+  (b) K = 4 is more stable across seeds — over 20 seeds silhouette 0.363 ± 0.004 vs 0.359 ± 0.014
+  for K = 3, and DB 0.938 ± 0.001 vs 0.822 ± 0.107; (c) on 100 refits of random 80 % subsamples the
+  adjusted Rand index against the full-data labels is mean 0.90 / 10th percentile 0.67 for K = 4,
+  vs 0.85 / 0.36 for K = 3 and 0.68 / 0.50 for K = 5.
 
 #### Automatic selection rule (2026-12)
 
@@ -3127,13 +3129,13 @@ BIC is not used, for the reason given above. The vote is written to `k_vote_utta
 
 | K | Silhouette rank | DB rank | CH rank | Rank sum |
 |---|---|---|---|---|
-| **4** | 3 | **1** | **1** | **5** |
-| 9 | 1 | 2 | 5 | 8 |
-| 10 | 2 | 3 | 6 | 11 |
-| 7 | 4 | 5 | 4 | 13 |
-| 6 | 6 | 7 | 3 | 16 |
-| 8 | 5 | 4 | 7 | 16 |
-| 5 | 8 | 9 | 2 | 19 |
+| **4** | **1** | 2 | **1** | **4** |
+| 7 | 2 | 5 | 2 | 9 |
+| 8 | 4 | 1 | 6 | 11 |
+| 10 | 3 | 4 | 5 | 12 |
+| 9 | 5 | 3 | 7 | 15 |
+| 6 | 6 | 7 | 4 | 17 |
+| 5 | 8 | 9 | 3 | 20 |
 | 3 | 7 | 8 | 8 | 23 |
 | 2 | 9 | 6 | 9 | 24 |
 
@@ -3225,8 +3227,8 @@ From `cluster_profiles_uttarakhand.csv` (exact values, not read off a chart):
 | `Ta_p95_proxy` (°C) | 32.4 | 27.3 | 25.8 | 20.7 |
 | `Ta_p05_proxy` (°C) | 13.4 | 10.6 | 9.3 | 4.4 |
 | `DTR_proxy` (K) | 8.0 | 7.5 | 7.8 | 7.2 |
-| `GHI_mean` (W/m², noon) | 724.8 | 702.6 | 705.5 | 683.2 |
-| `GHI_daily_kWh_proxy` (kWh/m²/day) | 5.65 | 5.47 | 5.49 | 5.30 |
+| `GHI_mean` (W/m², noon) | 704.6 | 684.0 | 687.8 | 666.0 |
+| `GHI_daily_kWh_proxy` (kWh/m²/day) | 5.51 | 5.34 | 5.36 | 5.18 |
 | `L_required_kJ_per_kg` | 118 | 132 | 138 | 178 |
 | `HSI` | 19.0 | 21.7 | 19.2 | 15.0 |
 
@@ -3268,9 +3270,9 @@ used `full` covariance, which produced curves that appeared to favour K = 5.)
 | Metric | Value |
 |---|---|
 | Average silhouette (saved labels) | **0.362** |
-| Davies-Bouldin / Calinski-Harabasz | 0.935 / 28.9 |
+| Davies-Bouldin / Calinski-Harabasz | 0.939 / 28.7 |
 | Reference threshold drawn on the plot | 0.400 |
-| Per-cluster avg/min silhouette | C0: avg 0.33, min 0.12; C1: avg 0.27, min −0.01; C2: avg 0.55, min 0.46; C3: avg 0.65, min 0.50 |
+| Per-cluster avg/min silhouette | C0: avg 0.33, min 0.11; C1: avg 0.27, min −0.02; C2: avg 0.55, min 0.46; C3: avg 0.65, min 0.50 |
 
 0.362 falls inside `05_cluster_uttarakhand.py`'s accept band of **0.15–0.40** — the script's own
 guidance is that a HIGHER silhouette at only 45 points would suggest an over-simplified
@@ -3283,7 +3285,7 @@ signature, not a better result. Only Cluster 1 (the large mid-hill cluster) has 
 
 | Component | Status |
 |---|---|
-| Bootstrap / ARI cluster-stability analysis | **Not in the pipeline.** No resampling appears in `05_cluster_uttarakhand.py`; a one-off subsample check (100 × 80 %) was run by hand for the K choice — ARI mean 0.91 at K = 4 — but it is not a committed script. |
+| Bootstrap / ARI cluster-stability analysis | **Not in the pipeline.** No resampling appears in `05_cluster_uttarakhand.py`; a one-off subsample check (100 × 80 %) was run by hand for the K choice — ARI mean 0.90 at K = 4 — but it is not a committed script. |
 | Fitted-model persistence (`joblib` scaler + GMM) | **Not implemented.** Neither `04b`'s `StandardScaler` nor `05`'s fitted `GaussianMixture` is saved; re-running Phases 5–8 requires re-fitting. |
 | `sklearn_version` recorded in outputs | **Not implemented.** |
 | Canonical cluster relabelling (e.g. by ascending latitude) | **Not implemented.** Cluster IDs come straight from `GaussianMixture.fit_predict` and are stable only because `random_state=42` is fixed. |
@@ -3336,12 +3338,12 @@ Davies-Bouldin or Calinski-Harabasz appears anywhere in `era5-uttarakhand/`. See
 | Check | Result |
 |---|---|
 | lat/lon excluded from the clustering matrix | **Confirmed** — dropped by `04b`, re-announced by `05` at run time |
-| K selected from a four-metric table | **Implemented, automatic since 2026-12** — rank-sum vote picks K = 4 (best on DB and CH, silhouette tied-best; table above) |
-| K-Means reported as a comparison | **Implemented** — K-Means silhouette 0.377 at K = 4 |
+| K selected from a four-metric table | **Implemented, automatic since 2026-12** — rank-sum vote picks K = 4 (best on silhouette and CH, second on DB; table above) |
+| K-Means reported as a comparison | **Implemented** — K-Means silhouette 0.376 at K = 4 |
 | Silhouette inside the stated accept band | **PASS** — 0.362 in [0.15, 0.40] |
 | Clusters spatially coherent | **PASS** — geographically contiguous despite geography being excluded |
 | Cluster profiles population-weighted | **Confirmed** — `np.average(..., weights=population)` |
-| Bootstrap stability | **Checked once by hand** (ARI mean 0.91, 10th pct 0.69); not part of the pipeline |
+| Bootstrap stability | **Checked once by hand** (ARI mean 0.90, 10th pct 0.67); not part of the pipeline |
 | External classification agreement | **Absent** |
 
 ## Problems / risks
@@ -4879,8 +4881,8 @@ source of the cleaned-file distribution table in `04_PHASE_2_AUDIT.md` Part B.8.
 ### `verify_02_clustering.py` — 6 plots, trustworthy
 
 Uses the **saved** cluster labels rather than re-fitting — a good design choice, stated in its
-docstring. **Current K = 4 run: average silhouette 0.362, Davies-Bouldin 0.935,
-Calinski-Harabasz 28.9, cluster sizes 10/23/9/3** — see `06_PHASE_4_AUDIT.md`. (Earlier
+docstring. **Current K = 4 run: average silhouette 0.362, Davies-Bouldin 0.939,
+Calinski-Harabasz 28.7, cluster sizes 10/23/9/3** — see `06_PHASE_4_AUDIT.md`. (Earlier
 captures reported 0.279 for sizes 12/9/3/7/14 and 0.234 for 7/3/9/10/16, both at K = 5.)
 
 **Feature-space caveat — RESOLVED (2026-10).** The script used to build its matrix from *every*
@@ -5038,7 +5040,7 @@ readiness verdict for the `era5-uttarakhand/` pipeline.
 | 2 QA — Raw checks | `03`, `03b`, `03b_agreement_analysis` | **COMPLETE, RESOLVED 2026-09** | Noon peaks GHI (timezone OK); post-deaccumulation-fix **GHI MBE +19.55 W/m², r = 0.759**, `03b_agreement_analysis.py` decision branch **QUANTILE_MAP** (was MBE −211.4/−602 W/m², r = 0.432/-0.03 pre-fix, branch MANUAL_REVIEW) |
 | 2 — Preprocessing & QC | `04`, `04c` ×2 | **COMPLETE** | 493,155 → **489,105 rows** (99.2 %); 37 → 90 columns; **zero residual NaN** |
 | 3 — Climate Signature | `04b`, `04d` | **COMPLETE** | Two-tier merge; `Tm_target` fixed at **57 °C** for every point; real per-point `elevation_m` (196-2510m) replaces the old pressure-derived `elev_proxy` |
-| 4 — Regime Clustering | `05`, `05b` | **COMPLETE, K revised 2026-10** | **K = 4** (was 5), GMM **diagonal** covariance; sizes **10 / 23 / 9 / 3**; silhouette **0.362**, DB 0.935, CH 28.9 — best DB/CH of K = 2…10, tied-best silhouette, most seed/subsample-stable (K = 5 was worse on all three metrics) |
+| 4 — Regime Clustering | `05`, `05b` | **COMPLETE, K revised 2026-10** | **K = 4** (was 5), GMM **diagonal** covariance; sizes **10 / 23 / 9 / 3**; silhouette **0.362**, DB 0.939, CH 28.7 — best silhouette/CH of K = 2…10, second-best DB, most seed/subsample-stable (K = 5 was worse on all three metrics) |
 | 5 — Feasibility Filtering | `06`, `07`, `07b` | **COMPLETE** | 55-candidate database; window [52, 65] °C at Tm_target=57; **29/29/29/30 survivors**; `07b`'s regime cap gives Clusters 2/3 56.51/55.16 °C, but only Cluster 3's survivor set changes. A floating-point edge in the window comparison (made Cluster 0 drop two `Tm` = 52.0 °C candidates) fixed 2026-10 |
 | 6 — MCDM Ranking | `08` | **COMPLETE** | TOPSIS + GRA + PROMETHEE II + VIKOR + Borda (was TOPSIS+GRA only); **PureTemp 58 #1 in Clusters 0/1/2, PureTemp 53 in Cluster 3** (high Himalaya); Clusters 0 and 1 rank identically; Kendall's W 0.782-0.842 per cluster (was pooled TOPSIS-vs-GRA ρ = −0.930, a two-method-era figure) |
 | 7 — Physics Validation | `10_physics_validation.py` | **COMPLETE, RESOLVED 2026-09** | Backward-Euler grey-box tank model, two solver bugs fixed (verified against `scipy.integrate.solve_ivp`); **0% in [54%, 84%] SF band** (actual ~12-20%) — the previous 92%/+0.124 figures were inflated by those bugs and are not valid; current per-cluster ρ ranges −0.338 to +0.105 (n = 20, all p >= 0.14; file `physics_validation_spearman.csv`), none significant; predictive validity not established. The high-elevation Cluster 3 never meets the delivery target (0 h/yr). A later Phase 3/Phase 7 tank/PCM/collector sizing reconciliation (also 2026-09) left this result essentially unchanged, confirming it as a genuine climate-vs-design finding rather than a sizing bug — see `09_PHASE_7_AUDIT.md` |
@@ -5132,7 +5134,7 @@ readiness verdict for the `era5-uttarakhand/` pipeline.
 
 8. **No committed bootstrap stability and no external climate classification.** Phase 7 and Monte
    Carlo now exist (both give weak-agreement results), and the K = 4 choice was checked once by hand
-   with a subsample ARI (mean 0.91), but the partition still has no external validation.
+   with a subsample ARI (mean 0.90), but the partition still has no external validation.
 
 9. **59.1 % of the PCM database's flagged property cells are MICE-RF-PMM estimates**, and three of
    the five MCDM criteria (`TC_W_mK` 34–39/55 imputed, `cycles_confidence` 48/55,
@@ -5187,11 +5189,11 @@ readiness verdict for the `era5-uttarakhand/` pipeline.
 
 ### Open, medium priority
 
-8. **The Hampel filter flagged 10.0 % of `era5_cloud_cover` and 6.9 % of `era5_GHI`** — a known
+8. **The Hampel filter flagged 10.0 % of `era5_cloud_cover` and 6.6 % of `era5_GHI`** — a known
    weakness of univariate MAD filtering on bounded bimodal and high-variance-by-nature variables.
-   113,226 values across five columns were replaced by imputation. Clouds are weather, not errors.
+   111,813 values across five columns were replaced by imputation. Clouds are weather, not errors.
 
-9. **Imputed and flagged climate cells are unmarked in the output.** 113,226 Hampel-NaN'd plus
+9. **Imputed and flagged climate cells are unmarked in the output.** 111,813 Hampel-NaN'd plus
    182,899 bounds-NaN'd values were imputed with no `{col}_imputed` flag. The *PCM* database carries
    such flags; the climate data does not.
 
@@ -5349,7 +5351,7 @@ readiness verdict for the `era5-uttarakhand/` pipeline.
   four-method run (PureTemp 58/53 are). The current pick is decided across four methods with
   Kendall's W 0.782-0.842, materially more agreement than the old two-method Borda tie.
 - That the K = 4 partition is externally valid (no Köppen-Geiger) — still true. Its internal
-  stability was checked once by hand (subsample ARI mean 0.91), but no stability check is part of
+  stability was checked once by hand (subsample ARI mean 0.90), but no stability check is part of
   the pipeline.
 - That AHP informed the weights (it did not — entropy weights were blended with a fixed placeholder prior) — still true.
 - ~~That soft cluster membership captured boundary behaviour (all 45 points came back at 1.000).~~
