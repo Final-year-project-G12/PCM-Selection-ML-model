@@ -32,11 +32,11 @@
   - C1 Lower Brahmaputra valley (30)
   - C2 Central north-bank band (16)
   - C3 Upper Assam (13)
-- **Shortlist (Top-3 in every cluster):** savE OM46 (Tm 47 °C), savE OM49 (49 °C) and n-Tricosane (47.5 °C). OM46 is #1 in C0, C2 and C3; OM49 is #1 in C1.
-- **Physics agreement:** MCDM vs simulation Spearman ρ = 0.80 / 0.92 / 0.86 / 0.89 (p ≤ 1.3e-3). Superseded (2026-12-23): this ρ comes from the legacy check `10_physics_validation.py`; do not quote it. `common_simulation/outputs_v2/RESULTS.md`, design (a), gives ρ = +0.71 / +0.70 / +0.78 / +0.75; the MCDM Top-1 loses 33.3 / 27.9 / 25.7 kWh/yr in C0 / C2 / C3 (0.0 in C1), and no added value over Tm-only is shown. The simulator is not validated against an experiment.
-- **Seasonal sensitivity:** the #1 PCM changes in 15 of 16 cluster × season cases, which motivates the adaptive control of O3.
+- **Shortlist:** savE OM49 (Tm 49 °C) and savE OM46 (47 °C) are in every cluster's Top-3. The third is RT50 (C0, C3), paraffin/EG (C1) or n-Tricosane (C2). OM49 is #1 in C0, C1 and C3; OM46 is #1 in C2.
+- **Physics agreement:** legacy MCDM vs simulation Spearman ρ = 0.86 / 0.86 / 0.77 / 0.87 (p ≤ 9.8e-3); do not quote it. `common_simulation/outputs_v2/RESULTS.md`, design (a), gives ρ = +0.54 / +0.57 / +0.60 / +0.57 for C0–C3. The MCDM Top-1 loses 27.9 kWh/yr in C2 and 0.0 in C0, C1 and C3. No added value over Tm-only is shown. The simulator is not validated against an experiment.
+- **Seasonal sensitivity:** the #1 PCM changes in 13 of 16 cluster × season cases, which motivates the adaptive control of O3.
 - **Key caveats** (details in [12](12_FINAL_RESULTS_AND_LIMITATIONS.md)):
-  - MCDM methods agree weakly (Kendall's W 0.21–0.32).
+  - MCDM methods agree moderately (Kendall's W 0.66–0.69).
   - Entropy weighting is load-bearing (melting-point fitness gets 51–55 % of the weight).
   - In the lumped model, the 50 kg PCM tank does not beat a plain tank.
   - Noon ERA5-vs-POWER GHI correlation is 0.67 (sunrise / sunset 0.93 / 0.95 after the hour-alignment fix).

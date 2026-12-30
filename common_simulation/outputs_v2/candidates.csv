@@ -2,7 +2,7 @@ state,cluster_id,pcm,rho,cs,cl,k,Tm,L,supercool_K,defaults_used,imputed,rank_top
 rajasthan,0,Myristic acid/NBR-1.0,860.0,2890.0,2770.0,0.171,54.1,128.0,4.899999999999999,False,density_solid;Cp_solid;Cp_liquid;TC_solid,4,4,4,4,4,canonical
 rajasthan,0,Myristic acid/NBR-0.5,865.0,2930.0,2770.0,0.176,54.6,142.0,4.100000000000001,False,density_solid;Cp_solid;Cp_liquid;TC_solid,3,3,3,3,3,canonical
 rajasthan,0,savE® OM55,935.0,2680.0,2760.0,0.16,55.0,188.0,1.0,False,,1,1,1,1,1,canonical
-rajasthan,0,Palmitic-stearic acid/Expanded graphite,856.0,3240.0,2830.0,0.181,55.2,176.0,0.30000000000000426,False,density_solid;Cp_solid;Cp_liquid;TC_solid,2,2,2,2,2,canonical
+rajasthan,0,Palmitic-stearic acid/Expanded graphite,856.0,3240.0,2830.0,0.181,55.2,176.0,0.3000000000000042,False,density_solid;Cp_solid;Cp_liquid;TC_solid,2,2,2,2,2,canonical
 rajasthan,1,n-Pentacosane (C25),801.0,2050.0,2390.0,0.305,54.0,238.0,,False,Cp_solid;Cp_liquid;TC_solid,8,8,8,8,8,canonical
 rajasthan,1,RT57HC,900.0,2000.0,2000.0,0.304,56.5,240.0,0.0,False,TC_solid,6,2,6,7,5,canonical
 rajasthan,1,n-Hexacosane (C26),770.0,2200.0,2380.0,0.299,56.5,256.0,,False,Cp_solid;Cp_liquid;TC_solid,7,7,4,6,7,canonical
@@ -15,7 +15,7 @@ rajasthan,2,RT55,880.0,2000.0,2000.0,0.197,54.0,170.0,0.0,False,TC_solid,3,8,9,1
 rajasthan,2,n-Pentacosane (C25),801.0,2050.0,2390.0,0.305,54.0,238.0,,False,Cp_solid;Cp_liquid;TC_solid,11,6,11,10,11,canonical
 rajasthan,2,Myristic acid/NBR-0.5,865.0,2930.0,2770.0,0.176,54.6,142.0,4.100000000000001,False,density_solid;Cp_solid;Cp_liquid;TC_solid,10,11,3,3,8,canonical
 rajasthan,2,savE® OM55,935.0,2680.0,2760.0,0.16,55.0,188.0,1.0,False,,6,7,2,2,3,canonical
-rajasthan,2,Palmitic-stearic acid/Expanded graphite,856.0,3240.0,2830.0,0.181,55.2,176.0,0.30000000000000426,False,density_solid;Cp_solid;Cp_liquid;TC_solid,1,9,1,1,1,canonical
+rajasthan,2,Palmitic-stearic acid/Expanded graphite,856.0,3240.0,2830.0,0.181,55.2,176.0,0.3000000000000042,False,density_solid;Cp_solid;Cp_liquid;TC_solid,1,9,1,1,1,canonical
 rajasthan,2,RT57HC,900.0,2000.0,2000.0,0.304,56.5,240.0,0.0,False,TC_solid,8,1,7,8,6,canonical
 rajasthan,2,n-Hexacosane (C26),770.0,2200.0,2380.0,0.299,56.5,256.0,,False,Cp_solid;Cp_liquid;TC_solid,9,4,6,7,7,canonical
 rajasthan,2,PlusICE A58,910.0,2220.0,2220.0,0.22,58.0,215.0,,False,,4,3,8,6,5,canonical
@@ -32,7 +32,7 @@ tamilnadu,0,PureTemp 60,960.0,2040.0,2380.0,0.25,61.0,220.0,,False,,3,2,2,2,2,no
 tamilnadu,0,n-Octacosane (C28),910.0,2050.0,2380.0,0.307,61.6,253.0,,False,Cp_solid;Cp_liquid;TC_solid,2,1,1,1,1,no_margin_posthoc
 tamilnadu,1,n-Pentacosane (C25),801.0,2050.0,2390.0,0.305,54.0,238.0,,False,Cp_solid;Cp_liquid;TC_solid,10,8,8,10,9,no_margin_posthoc
 tamilnadu,1,savE® OM55,935.0,2680.0,2760.0,0.16,55.0,188.0,1.0,False,,9,9,10,9,10,no_margin_posthoc
-tamilnadu,1,Palmitic-stearic acid/Expanded graphite,856.0,3240.0,2830.0,0.181,55.2,176.0,0.30000000000000426,False,density_solid;Cp_solid;Cp_liquid;TC_solid,8,10,9,8,8,no_margin_posthoc
+tamilnadu,1,Palmitic-stearic acid/Expanded graphite,856.0,3240.0,2830.0,0.181,55.2,176.0,0.3000000000000042,False,density_solid;Cp_solid;Cp_liquid;TC_solid,8,10,9,8,8,no_margin_posthoc
 tamilnadu,1,n-Hexacosane (C26),770.0,2200.0,2380.0,0.299,56.5,256.0,,False,Cp_solid;Cp_liquid;TC_solid,7,6,4,7,7,no_margin_posthoc
 tamilnadu,1,RT57HC,900.0,2000.0,2000.0,0.304,56.5,240.0,0.0,False,TC_solid,6,1,5,6,4,no_margin_posthoc
 tamilnadu,1,PlusICE A58,910.0,2220.0,2220.0,0.22,58.0,215.0,,False,,4,5,7,5,6,no_margin_posthoc
@@ -58,7 +58,7 @@ tamilnadu,0,PureTemp 60,960.0,2040.0,2380.0,0.25,61.0,220.0,,False,,8,8,8,8,8,ca
 tamilnadu,0,n-Octacosane (C28),910.0,2050.0,2380.0,0.307,61.6,253.0,,False,Cp_solid;Cp_liquid;TC_solid,7,5,3,7,6,canonical
 tamilnadu,1,n-Pentacosane (C25),801.0,2050.0,2390.0,0.305,54.0,238.0,,False,Cp_solid;Cp_liquid;TC_solid,9,2,1,6,3,canonical
 tamilnadu,1,savE® OM55,935.0,2680.0,2760.0,0.16,55.0,188.0,1.0,False,,4,4,2,9,4,canonical
-tamilnadu,1,Palmitic-stearic acid/Expanded graphite,856.0,3240.0,2830.0,0.181,55.2,176.0,0.30000000000000426,False,density_solid;Cp_solid;Cp_liquid;TC_solid,1,7,5,8,5,canonical
+tamilnadu,1,Palmitic-stearic acid/Expanded graphite,856.0,3240.0,2830.0,0.181,55.2,176.0,0.3000000000000042,False,density_solid;Cp_solid;Cp_liquid;TC_solid,1,7,5,8,5,canonical
 tamilnadu,1,n-Hexacosane (C26),770.0,2200.0,2380.0,0.299,56.5,256.0,,False,Cp_solid;Cp_liquid;TC_solid,3,3,3,2,2,canonical
 tamilnadu,1,RT57HC,900.0,2000.0,2000.0,0.304,56.5,240.0,0.0,False,TC_solid,2,1,4,1,1,canonical
 tamilnadu,1,PlusICE A58,910.0,2220.0,2220.0,0.22,58.0,215.0,,False,,5,6,10,4,7,canonical
@@ -80,7 +80,7 @@ uttarakhand,0,PlusICE A58,910.0,2220.0,2220.0,0.22,58.0,215.0,,False,,2,8,5,6,3,
 uttarakhand,0,n-Hexacosane (C26),770.0,2200.0,2380.0,0.299,56.5,256.0,,False,Cp_solid;Cp_liquid;TC_solid,6,1,3,12,4,canonical
 uttarakhand,0,RT57HC,900.0,2000.0,2000.0,0.304,56.5,240.0,0.0,False,TC_solid,7,2,1,13,5,canonical
 uttarakhand,0,savE® OM55,935.0,2680.0,2760.0,0.16,55.0,188.0,1.0,False,,3,5,9,10,6,canonical
-uttarakhand,0,Palmitic-stearic acid/Expanded graphite,856.0,3240.0,2830.0,0.181,55.2,176.0,0.30000000000000426,False,density_solid;Cp_solid;Cp_liquid;TC_solid,4,6,13,5,7,canonical
+uttarakhand,0,Palmitic-stearic acid/Expanded graphite,856.0,3240.0,2830.0,0.181,55.2,176.0,0.3000000000000042,False,density_solid;Cp_solid;Cp_liquid;TC_solid,4,6,13,5,7,canonical
 uttarakhand,0,RT60,880.0,2000.0,2000.0,0.192,58.0,160.0,0.0,False,TC_solid,5,4,14,8,8,canonical
 uttarakhand,0,PureTemp 60,960.0,2040.0,2380.0,0.25,61.0,220.0,,False,,10,18,11,2,9,canonical
 uttarakhand,0,PureTemp 53,920.0,2360.0,2600.0,0.25,53.0,225.0,,False,,11,19,10,3,10,canonical
@@ -92,7 +92,7 @@ uttarakhand,0,n-Pentacosane (C25),801.0,2050.0,2390.0,0.305,54.0,238.0,,False,Cp
 uttarakhand,0,Myristic acid/NBR-0.5,865.0,2930.0,2770.0,0.176,54.6,142.0,4.100000000000001,False,density_solid;Cp_solid;Cp_liquid;TC_solid,15,12,19,15,16,canonical
 uttarakhand,0,RT64HC,880.0,2000.0,2000.0,0.303,64.0,250.0,1.5,False,TC_solid,23,9,15,24,17,canonical
 uttarakhand,0,n-Tetracosane (C24),799.0,2000.0,2390.0,0.306,52.0,255.0,2.700000000000003,False,Cp_solid;Cp_liquid;TC_solid,21,13,16,25,18,canonical
-uttarakhand,0,Palmitic acid/Expanded graphite (80/20),860.0,2940.0,2780.0,0.191,60.9,148.0,0.10000000000000142,False,density_solid;Cp_solid;Cp_liquid;TC_solid,17,20,24,17,19,canonical
+uttarakhand,0,Palmitic acid/Expanded graphite (80/20),860.0,2940.0,2780.0,0.191,60.9,148.0,0.1000000000000014,False,density_solid;Cp_solid;Cp_liquid;TC_solid,17,20,24,17,19,canonical
 uttarakhand,0,Myristic acid/NBR-1.0,860.0,2890.0,2770.0,0.171,54.1,128.0,4.899999999999999,False,density_solid;Cp_solid;Cp_liquid;TC_solid,18,15,23,22,19,canonical
 uttarakhand,0,Paraffin/Expanded graphite (92% paraffin),871.0,3200.0,2770.0,0.185,52.2,170.0,,False,density_solid;Cp_solid;Cp_liquid;TC_solid,19,21,26,14,21,canonical
 uttarakhand,0,PlusICE A62,910.0,2200.0,2200.0,0.22,62.0,205.0,,False,,22,25,18,16,22,canonical
@@ -109,7 +109,7 @@ uttarakhand,1,PlusICE A58,910.0,2220.0,2220.0,0.22,58.0,215.0,,False,,2,8,5,6,3,
 uttarakhand,1,n-Hexacosane (C26),770.0,2200.0,2380.0,0.299,56.5,256.0,,False,Cp_solid;Cp_liquid;TC_solid,6,1,3,12,4,canonical
 uttarakhand,1,RT57HC,900.0,2000.0,2000.0,0.304,56.5,240.0,0.0,False,TC_solid,7,2,1,13,5,canonical
 uttarakhand,1,savE® OM55,935.0,2680.0,2760.0,0.16,55.0,188.0,1.0,False,,3,5,9,10,6,canonical
-uttarakhand,1,Palmitic-stearic acid/Expanded graphite,856.0,3240.0,2830.0,0.181,55.2,176.0,0.30000000000000426,False,density_solid;Cp_solid;Cp_liquid;TC_solid,4,6,13,5,7,canonical
+uttarakhand,1,Palmitic-stearic acid/Expanded graphite,856.0,3240.0,2830.0,0.181,55.2,176.0,0.3000000000000042,False,density_solid;Cp_solid;Cp_liquid;TC_solid,4,6,13,5,7,canonical
 uttarakhand,1,RT60,880.0,2000.0,2000.0,0.192,58.0,160.0,0.0,False,TC_solid,5,4,14,8,8,canonical
 uttarakhand,1,PureTemp 60,960.0,2040.0,2380.0,0.25,61.0,220.0,,False,,10,18,11,2,9,canonical
 uttarakhand,1,PureTemp 53,920.0,2360.0,2600.0,0.25,53.0,225.0,,False,,11,19,10,3,10,canonical
@@ -121,7 +121,7 @@ uttarakhand,1,n-Pentacosane (C25),801.0,2050.0,2390.0,0.305,54.0,238.0,,False,Cp
 uttarakhand,1,Myristic acid/NBR-0.5,865.0,2930.0,2770.0,0.176,54.6,142.0,4.100000000000001,False,density_solid;Cp_solid;Cp_liquid;TC_solid,15,12,19,15,16,canonical
 uttarakhand,1,RT64HC,880.0,2000.0,2000.0,0.303,64.0,250.0,1.5,False,TC_solid,23,9,15,24,17,canonical
 uttarakhand,1,n-Tetracosane (C24),799.0,2000.0,2390.0,0.306,52.0,255.0,2.700000000000003,False,Cp_solid;Cp_liquid;TC_solid,21,13,16,25,18,canonical
-uttarakhand,1,Palmitic acid/Expanded graphite (80/20),860.0,2940.0,2780.0,0.191,60.9,148.0,0.10000000000000142,False,density_solid;Cp_solid;Cp_liquid;TC_solid,17,20,24,17,19,canonical
+uttarakhand,1,Palmitic acid/Expanded graphite (80/20),860.0,2940.0,2780.0,0.191,60.9,148.0,0.1000000000000014,False,density_solid;Cp_solid;Cp_liquid;TC_solid,17,20,24,17,19,canonical
 uttarakhand,1,Myristic acid/NBR-1.0,860.0,2890.0,2770.0,0.171,54.1,128.0,4.899999999999999,False,density_solid;Cp_solid;Cp_liquid;TC_solid,18,15,23,22,19,canonical
 uttarakhand,1,Paraffin/Expanded graphite (92% paraffin),871.0,3200.0,2770.0,0.185,52.2,170.0,,False,density_solid;Cp_solid;Cp_liquid;TC_solid,19,21,26,14,21,canonical
 uttarakhand,1,PlusICE A62,910.0,2200.0,2200.0,0.22,62.0,205.0,,False,,22,25,18,16,22,canonical
@@ -134,7 +134,7 @@ uttarakhand,1,PureTemp 63,920.0,1990.0,2160.0,0.25,63.0,206.0,,False,,29,29,27,2
 uttarakhand,1,PlusICE A52,810.0,2150.0,2150.0,0.18,52.0,220.0,,False,,28,28,29,28,29,canonical
 uttarakhand,2,PureTemp 58,890.0,2470.0,2710.0,0.25,58.0,225.0,,False,,1,8,4,2,1,canonical
 uttarakhand,2,savE® OM55,935.0,2680.0,2760.0,0.16,55.0,188.0,1.0,False,,2,3,11,8,2,canonical
-uttarakhand,2,Palmitic-stearic acid/Expanded graphite,856.0,3240.0,2830.0,0.181,55.2,176.0,0.30000000000000426,False,density_solid;Cp_solid;Cp_liquid;TC_solid,3,5,13,4,3,canonical
+uttarakhand,2,Palmitic-stearic acid/Expanded graphite,856.0,3240.0,2830.0,0.181,55.2,176.0,0.3000000000000042,False,density_solid;Cp_solid;Cp_liquid;TC_solid,3,5,13,4,3,canonical
 uttarakhand,2,n-Hexacosane (C26),770.0,2200.0,2380.0,0.299,56.5,256.0,,False,Cp_solid;Cp_liquid;TC_solid,9,1,2,13,3,canonical
 uttarakhand,2,PlusICE A58,910.0,2220.0,2220.0,0.22,58.0,215.0,,False,,4,11,5,5,3,canonical
 uttarakhand,2,n-Octacosane (C28),910.0,2050.0,2380.0,0.307,61.6,253.0,,False,Cp_solid;Cp_liquid;TC_solid,11,4,3,7,3,canonical
@@ -152,7 +152,7 @@ uttarakhand,2,Paraffin/Expanded graphite (92% paraffin),871.0,3200.0,2770.0,0.18
 uttarakhand,2,RT64HC,880.0,2000.0,2000.0,0.303,64.0,250.0,1.5,False,TC_solid,23,7,16,25,17,canonical
 uttarakhand,2,n-Tetracosane (C24),799.0,2000.0,2390.0,0.306,52.0,255.0,2.700000000000003,False,Cp_solid;Cp_liquid;TC_solid,20,14,14,24,19,canonical
 uttarakhand,2,Myristic acid/NBR-1.0,860.0,2890.0,2770.0,0.171,54.1,128.0,4.899999999999999,False,density_solid;Cp_solid;Cp_liquid;TC_solid,18,13,21,21,20,canonical
-uttarakhand,2,Palmitic acid/Expanded graphite (80/20),860.0,2940.0,2780.0,0.191,60.9,148.0,0.10000000000000142,False,density_solid;Cp_solid;Cp_liquid;TC_solid,19,22,27,17,21,canonical
+uttarakhand,2,Palmitic acid/Expanded graphite (80/20),860.0,2940.0,2780.0,0.191,60.9,148.0,0.1000000000000014,False,density_solid;Cp_solid;Cp_liquid;TC_solid,19,22,27,17,21,canonical
 uttarakhand,2,PlusICE A62,910.0,2200.0,2200.0,0.22,62.0,205.0,,False,,25,26,19,20,22,canonical
 uttarakhand,2,RT65,880.0,2000.0,2000.0,0.183,61.5,150.0,0.0,False,TC_solid,21,23,29,19,23,canonical
 uttarakhand,2,RT54HC,850.0,2000.0,2000.0,0.199,53.5,200.0,0.0,False,TC_solid,22,25,23,22,23,canonical
@@ -166,7 +166,7 @@ uttarakhand,3,n-Hexacosane (C26),770.0,2200.0,2380.0,0.299,56.5,256.0,,False,Cp_
 uttarakhand,3,RT57HC,900.0,2000.0,2000.0,0.304,56.5,240.0,0.0,False,TC_solid,8,3,1,9,3,canonical
 uttarakhand,3,Myristic acid (C14),990.0,1700.0,2040.0,0.216,53.0,199.0,,False,TC_solid,2,12,5,2,3,canonical
 uttarakhand,3,savE® OM55,935.0,2680.0,2760.0,0.16,55.0,188.0,1.0,False,,4,2,10,7,5,canonical
-uttarakhand,3,Palmitic-stearic acid/Expanded graphite,856.0,3240.0,2830.0,0.181,55.2,176.0,0.30000000000000426,False,density_solid;Cp_solid;Cp_liquid;TC_solid,5,5,12,4,6,canonical
+uttarakhand,3,Palmitic-stearic acid/Expanded graphite,856.0,3240.0,2830.0,0.181,55.2,176.0,0.3000000000000042,False,density_solid;Cp_solid;Cp_liquid;TC_solid,5,5,12,4,6,canonical
 uttarakhand,3,PureTemp 58,890.0,2470.0,2710.0,0.25,58.0,225.0,,False,,3,15,9,3,7,canonical
 uttarakhand,3,RT55,880.0,2000.0,2000.0,0.197,54.0,170.0,0.0,False,TC_solid,7,7,13,5,8,canonical
 uttarakhand,3,n-Pentacosane (C25),801.0,2050.0,2390.0,0.305,54.0,238.0,,False,Cp_solid;Cp_liquid;TC_solid,10,6,4,12,8,canonical
@@ -186,57 +186,57 @@ uttarakhand,3,savE® OM48,960.0,2020.0,2350.0,0.2,51.0,165.0,3.0,False,,22,20,26
 uttarakhand,3,PureTemp 60,960.0,2040.0,2380.0,0.25,61.0,220.0,,False,,24,23,15,22,22,canonical
 uttarakhand,3,PlusICE A52,810.0,2150.0,2150.0,0.18,52.0,220.0,,False,,23,24,20,23,24,canonical
 uttarakhand,3,RT62HC,850.0,2000.0,2000.0,0.304,62.5,230.0,0.5,False,TC_solid,27,25,24,28,25,canonical
-uttarakhand,3,Palmitic acid/Expanded graphite (80/20),860.0,2940.0,2780.0,0.191,60.9,148.0,0.10000000000000142,False,density_solid;Cp_solid;Cp_liquid;TC_solid,25,26,29,25,26,canonical
+uttarakhand,3,Palmitic acid/Expanded graphite (80/20),860.0,2940.0,2780.0,0.191,60.9,148.0,0.1000000000000014,False,density_solid;Cp_solid;Cp_liquid;TC_solid,25,26,29,25,26,canonical
 uttarakhand,3,PlusICE A62,910.0,2200.0,2200.0,0.22,62.0,205.0,,False,,28,28,25,26,27,canonical
 uttarakhand,3,RT65,880.0,2000.0,2000.0,0.183,61.5,150.0,0.0,False,TC_solid,26,27,30,27,28,canonical
 uttarakhand,3,Palmitic acid (C16),989.0,2000.0,2150.0,0.214,62.6,198.0,,False,Cp_solid;Cp_liquid;TC_solid,29,29,27,29,29,canonical
 uttarakhand,3,PureTemp 63,920.0,1990.0,2160.0,0.25,63.0,206.0,,False,,30,30,28,30,30,canonical
-assam,0,RT44HC,800.0,2000.0,2000.0,0.306,42.5,250.0,0.0,False,TC_solid,11,5,9,13,11,canonical
-assam,0,savE® OM42,903.0,2710.0,2780.0,0.19,44.0,199.0,1.0,False,,10,8,1,9,9,canonical
-assam,0,RT47,880.0,2000.0,2000.0,0.206,44.5,160.0,0.0,False,TC_solid,8,13,12,12,13,canonical
-assam,0,n-Docosane (C22),880.0,2000.0,2060.0,0.307,44.5,249.0,,False,Cp_solid;Cp_liquid;TC_solid,9,3,4,8,5,canonical
-assam,0,Lauric acid (C12),960.0,2000.0,1600.0,0.181,44.8,184.0,,False,density_solid;Cp_solid;TC_solid,7,7,10,10,10,canonical
-assam,0,RT45HC,880.0,2000.0,2000.0,0.306,45.0,240.0,0.0,False,TC_solid,6,4,8,7,6,canonical
-assam,0,savE® OM46,917.0,2500.0,2700.0,0.2,47.0,177.0,2.0,False,,2,11,3,1,1,canonical
-assam,0,n-Tricosane (C23),797.0,2060.0,2390.0,0.307,47.5,232.0,,False,density_solid;Cp_solid;Cp_liquid;TC_solid,4,6,7,4,3,canonical
-assam,0,RT50,880.0,2000.0,2000.0,0.208,48.0,160.0,0.0,False,TC_solid,1,10,6,5,4,canonical
-assam,0,Paraffin/Expanded graphite (85.56% paraffin),937.0,2000.0,2009.9999999999998,0.193,48.8,161.0,,False,density_solid;Cp_solid;Cp_liquid;TC_solid,3,12,5,6,7,canonical
-assam,0,savE® OM49,816.0,2100.0,2400.0,0.33,49.0,224.0,3.5,False,,5,9,2,2,2,canonical
-assam,0,Myristic-Palmitic eutectic (58/42),850.0,2100.0,2300.0,0.2,42.6,169.7,,True,,13,2,13,11,12,canonical
-assam,0,C22H46 (docosane-class paraffin),850.0,2100.0,2300.0,0.2,44.5,249.0,,True,,12,1,11,3,8,canonical
-assam,1,RT44HC,800.0,2000.0,2000.0,0.306,42.5,250.0,0.0,False,TC_solid,11,5,9,13,11,canonical
-assam,1,savE® OM42,903.0,2710.0,2780.0,0.19,44.0,199.0,1.0,False,,10,9,1,9,8,canonical
-assam,1,RT47,880.0,2000.0,2000.0,0.206,44.5,160.0,0.0,False,TC_solid,8,13,12,12,13,canonical
-assam,1,n-Docosane (C22),880.0,2000.0,2060.0,0.307,44.5,249.0,,False,Cp_solid;Cp_liquid;TC_solid,9,3,5,8,6,canonical
-assam,1,Lauric acid (C12),960.0,2000.0,1600.0,0.181,44.8,184.0,,False,density_solid;Cp_solid;TC_solid,7,7,10,10,10,canonical
-assam,1,RT45HC,880.0,2000.0,2000.0,0.306,45.0,240.0,0.0,False,TC_solid,6,4,8,7,6,canonical
-assam,1,savE® OM46,917.0,2500.0,2700.0,0.2,47.0,177.0,2.0,False,,3,11,3,1,2,canonical
-assam,1,n-Tricosane (C23),797.0,2060.0,2390.0,0.307,47.5,232.0,,False,density_solid;Cp_solid;Cp_liquid;TC_solid,4,6,7,3,3,canonical
-assam,1,RT50,880.0,2000.0,2000.0,0.208,48.0,160.0,0.0,False,TC_solid,1,10,6,4,4,canonical
-assam,1,Paraffin/Expanded graphite (85.56% paraffin),937.0,2000.0,2009.9999999999998,0.193,48.8,161.0,,False,density_solid;Cp_solid;Cp_liquid;TC_solid,2,12,4,5,5,canonical
-assam,1,savE® OM49,816.0,2100.0,2400.0,0.33,49.0,224.0,3.5,False,,5,8,2,2,1,canonical
-assam,1,Myristic-Palmitic eutectic (58/42),850.0,2100.0,2300.0,0.2,42.6,169.7,,True,,13,2,13,11,12,canonical
-assam,1,C22H46 (docosane-class paraffin),850.0,2100.0,2300.0,0.2,44.5,249.0,,True,,12,1,11,6,9,canonical
-assam,2,RT44HC,800.0,2000.0,2000.0,0.306,42.5,250.0,0.0,False,TC_solid,8,5,7,10,9,canonical
-assam,2,savE® OM42,903.0,2710.0,2780.0,0.19,44.0,199.0,1.0,False,,7,8,1,7,7,canonical
-assam,2,n-Docosane (C22),880.0,2000.0,2060.0,0.307,44.5,249.0,,False,Cp_solid;Cp_liquid;TC_solid,6,3,4,6,4,canonical
-assam,2,Lauric acid (C12),960.0,2000.0,1600.0,0.181,44.8,184.0,,False,density_solid;Cp_solid;TC_solid,5,6,8,8,8,canonical
-assam,2,RT45HC,880.0,2000.0,2000.0,0.306,45.0,240.0,0.0,False,TC_solid,4,4,6,5,4,canonical
-assam,2,savE® OM46,917.0,2500.0,2700.0,0.2,47.0,177.0,2.0,False,,1,10,3,1,1,canonical
-assam,2,n-Tricosane (C23),797.0,2060.0,2390.0,0.307,47.5,232.0,,False,density_solid;Cp_solid;Cp_liquid;TC_solid,2,7,5,4,3,canonical
-assam,2,savE® OM49,816.0,2100.0,2400.0,0.33,49.0,224.0,3.5,False,,3,9,2,3,2,canonical
-assam,2,Myristic-Palmitic eutectic (58/42),850.0,2100.0,2300.0,0.2,42.6,169.7,,True,,10,2,10,9,10,canonical
-assam,2,C22H46 (docosane-class paraffin),850.0,2100.0,2300.0,0.2,44.5,249.0,,True,,9,1,9,2,6,canonical
-assam,3,RT44HC,800.0,2000.0,2000.0,0.306,42.5,250.0,0.0,False,TC_solid,11,5,9,13,11,canonical
-assam,3,savE® OM42,903.0,2710.0,2780.0,0.19,44.0,199.0,1.0,False,,10,8,1,9,9,canonical
-assam,3,RT47,880.0,2000.0,2000.0,0.206,44.5,160.0,0.0,False,TC_solid,8,13,12,11,13,canonical
-assam,3,n-Docosane (C22),880.0,2000.0,2060.0,0.307,44.5,249.0,,False,Cp_solid;Cp_liquid;TC_solid,9,3,4,8,5,canonical
-assam,3,Lauric acid (C12),960.0,2000.0,1600.0,0.181,44.8,184.0,,False,density_solid;Cp_solid;TC_solid,7,7,10,10,10,canonical
-assam,3,RT45HC,880.0,2000.0,2000.0,0.306,45.0,240.0,0.0,False,TC_solid,6,4,8,7,6,canonical
-assam,3,savE® OM46,917.0,2500.0,2700.0,0.2,47.0,177.0,2.0,False,,2,11,3,1,1,canonical
-assam,3,n-Tricosane (C23),797.0,2060.0,2390.0,0.307,47.5,232.0,,False,density_solid;Cp_solid;Cp_liquid;TC_solid,4,6,7,4,3,canonical
-assam,3,RT50,880.0,2000.0,2000.0,0.208,48.0,160.0,0.0,False,TC_solid,1,10,6,5,4,canonical
-assam,3,Paraffin/Expanded graphite (85.56% paraffin),937.0,2000.0,2009.9999999999998,0.193,48.8,161.0,,False,density_solid;Cp_solid;Cp_liquid;TC_solid,3,12,5,6,7,canonical
-assam,3,savE® OM49,816.0,2100.0,2400.0,0.33,49.0,224.0,3.5,False,,5,9,2,2,2,canonical
-assam,3,Myristic-Palmitic eutectic (58/42),850.0,2100.0,2300.0,0.2,42.6,169.7,,True,,13,2,13,12,12,canonical
-assam,3,C22H46 (docosane-class paraffin),850.0,2100.0,2300.0,0.2,44.5,249.0,,True,,12,1,11,3,8,canonical
+assam,0,RT44HC,800.0,2000.0,2000.0,0.306,42.5,250.0,0.0,False,TC_solid,11,10,9,13,11,canonical
+assam,0,savE® OM42,903.0,2710.0,2780.0,0.19,44.0,199.0,1.0,False,,10,8,1,9,7,canonical
+assam,0,RT47,880.0,2000.0,2000.0,0.206,44.5,160.0,0.0,False,TC_solid,8,13,12,12,12,canonical
+assam,0,n-Docosane (C22),880.0,2000.0,2060.0,0.307,44.5,249.0,,False,Cp_solid;Cp_liquid;TC_solid,9,7,4,8,7,canonical
+assam,0,Lauric acid (C12),960.0,2000.0,1600.0,0.181,44.8,184.0,,False,density_solid;Cp_solid;TC_solid,7,12,10,10,10,canonical
+assam,0,RT45HC,880.0,2000.0,2000.0,0.306,45.0,240.0,0.0,False,TC_solid,6,9,8,7,9,canonical
+assam,0,savE® OM46,917.0,2500.0,2700.0,0.2,47.0,177.0,2.0,False,,2,6,3,1,2,canonical
+assam,0,n-Tricosane (C23),797.0,2060.0,2390.0,0.307,47.5,232.0,,False,density_solid;Cp_solid;Cp_liquid;TC_solid,4,5,7,4,5,canonical
+assam,0,RT50,880.0,2000.0,2000.0,0.208,48.0,160.0,0.0,False,TC_solid,1,3,6,5,3,canonical
+assam,0,Paraffin/Expanded graphite (85.56% paraffin),937.0,2000.0,2009.9999999999998,0.193,48.8,161.0,,False,density_solid;Cp_solid;Cp_liquid;TC_solid,3,4,5,6,4,canonical
+assam,0,savE® OM49,816.0,2100.0,2400.0,0.33,49.0,224.0,3.5,False,,5,2,2,2,1,canonical
+assam,0,Myristic-Palmitic eutectic (58/42),850.0,2100.0,2300.0,0.2,42.6,169.7,,True,,13,11,13,11,13,canonical
+assam,0,C22H46 (docosane-class paraffin),850.0,2100.0,2300.0,0.2,44.5,249.0,,True,,12,1,11,3,6,canonical
+assam,1,RT44HC,800.0,2000.0,2000.0,0.306,42.5,250.0,0.0,False,TC_solid,11,11,9,13,11,canonical
+assam,1,savE® OM42,903.0,2710.0,2780.0,0.19,44.0,199.0,1.0,False,,10,8,1,9,6,canonical
+assam,1,RT47,880.0,2000.0,2000.0,0.206,44.5,160.0,0.0,False,TC_solid,8,13,12,12,12,canonical
+assam,1,n-Docosane (C22),880.0,2000.0,2060.0,0.307,44.5,249.0,,False,Cp_solid;Cp_liquid;TC_solid,9,7,5,8,7,canonical
+assam,1,Lauric acid (C12),960.0,2000.0,1600.0,0.181,44.8,184.0,,False,density_solid;Cp_solid;TC_solid,7,12,10,10,10,canonical
+assam,1,RT45HC,880.0,2000.0,2000.0,0.306,45.0,240.0,0.0,False,TC_solid,6,9,8,7,8,canonical
+assam,1,savE® OM46,917.0,2500.0,2700.0,0.2,47.0,177.0,2.0,False,,3,6,3,1,2,canonical
+assam,1,n-Tricosane (C23),797.0,2060.0,2390.0,0.307,47.5,232.0,,False,density_solid;Cp_solid;Cp_liquid;TC_solid,4,5,7,3,5,canonical
+assam,1,RT50,880.0,2000.0,2000.0,0.208,48.0,160.0,0.0,False,TC_solid,1,4,6,4,4,canonical
+assam,1,Paraffin/Expanded graphite (85.56% paraffin),937.0,2000.0,2009.9999999999998,0.193,48.8,161.0,,False,density_solid;Cp_solid;Cp_liquid;TC_solid,2,3,4,5,3,canonical
+assam,1,savE® OM49,816.0,2100.0,2400.0,0.33,49.0,224.0,3.5,False,,5,2,2,2,1,canonical
+assam,1,Myristic-Palmitic eutectic (58/42),850.0,2100.0,2300.0,0.2,42.6,169.7,,True,,13,10,13,11,13,canonical
+assam,1,C22H46 (docosane-class paraffin),850.0,2100.0,2300.0,0.2,44.5,249.0,,True,,12,1,11,6,8,canonical
+assam,2,RT44HC,800.0,2000.0,2000.0,0.306,42.5,250.0,0.0,False,TC_solid,8,8,7,10,9,canonical
+assam,2,savE® OM42,903.0,2710.0,2780.0,0.19,44.0,199.0,1.0,False,,7,5,1,7,4,canonical
+assam,2,n-Docosane (C22),880.0,2000.0,2060.0,0.307,44.5,249.0,,False,Cp_solid;Cp_liquid;TC_solid,6,6,4,6,6,canonical
+assam,2,Lauric acid (C12),960.0,2000.0,1600.0,0.181,44.8,184.0,,False,density_solid;Cp_solid;TC_solid,5,9,8,8,8,canonical
+assam,2,RT45HC,880.0,2000.0,2000.0,0.306,45.0,240.0,0.0,False,TC_solid,4,7,6,5,6,canonical
+assam,2,savE® OM46,917.0,2500.0,2700.0,0.2,47.0,177.0,2.0,False,,1,3,3,1,1,canonical
+assam,2,n-Tricosane (C23),797.0,2060.0,2390.0,0.307,47.5,232.0,,False,density_solid;Cp_solid;Cp_liquid;TC_solid,2,4,5,4,3,canonical
+assam,2,savE® OM49,816.0,2100.0,2400.0,0.33,49.0,224.0,3.5,False,,3,2,2,3,2,canonical
+assam,2,Myristic-Palmitic eutectic (58/42),850.0,2100.0,2300.0,0.2,42.6,169.7,,True,,10,10,10,9,10,canonical
+assam,2,C22H46 (docosane-class paraffin),850.0,2100.0,2300.0,0.2,44.5,249.0,,True,,9,1,9,2,5,canonical
+assam,3,RT44HC,800.0,2000.0,2000.0,0.306,42.5,250.0,0.0,False,TC_solid,11,10,9,13,11,canonical
+assam,3,savE® OM42,903.0,2710.0,2780.0,0.19,44.0,199.0,1.0,False,,10,8,1,9,7,canonical
+assam,3,RT47,880.0,2000.0,2000.0,0.206,44.5,160.0,0.0,False,TC_solid,8,13,12,11,12,canonical
+assam,3,n-Docosane (C22),880.0,2000.0,2060.0,0.307,44.5,249.0,,False,Cp_solid;Cp_liquid;TC_solid,9,7,4,8,7,canonical
+assam,3,Lauric acid (C12),960.0,2000.0,1600.0,0.181,44.8,184.0,,False,density_solid;Cp_solid;TC_solid,7,12,10,10,10,canonical
+assam,3,RT45HC,880.0,2000.0,2000.0,0.306,45.0,240.0,0.0,False,TC_solid,6,9,8,7,9,canonical
+assam,3,savE® OM46,917.0,2500.0,2700.0,0.2,47.0,177.0,2.0,False,,2,6,3,1,2,canonical
+assam,3,n-Tricosane (C23),797.0,2060.0,2390.0,0.307,47.5,232.0,,False,density_solid;Cp_solid;Cp_liquid;TC_solid,4,5,7,4,5,canonical
+assam,3,RT50,880.0,2000.0,2000.0,0.208,48.0,160.0,0.0,False,TC_solid,1,3,6,5,3,canonical
+assam,3,Paraffin/Expanded graphite (85.56% paraffin),937.0,2000.0,2009.9999999999998,0.193,48.8,161.0,,False,density_solid;Cp_solid;Cp_liquid;TC_solid,3,4,5,6,4,canonical
+assam,3,savE® OM49,816.0,2100.0,2400.0,0.33,49.0,224.0,3.5,False,,5,2,2,2,1,canonical
+assam,3,Myristic-Palmitic eutectic (58/42),850.0,2100.0,2300.0,0.2,42.6,169.7,,True,,13,11,13,12,13,canonical
+assam,3,C22H46 (docosane-class paraffin),850.0,2100.0,2300.0,0.2,44.5,249.0,,True,,12,1,11,3,6,canonical

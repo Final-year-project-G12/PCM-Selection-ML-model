@@ -712,9 +712,17 @@ def vikor(matrix, weights, v=0.5):
 
 
 def gra(matrix, weights, rho=0.5):
-    ref = pd.Series(
-        {c: (matrix[c].max() if CRITERIA_TYPE[c] == "benefit" else matrix[c].min()) for c in matrix.columns})
-    diff = (matrix - ref).abs()
+    # Column normalisation (added 2026-12-30): direction-aware min-max, so every
+    # criterion is on a 0-1 scale with 1 = best before distances are taken.
+    Z = matrix.astype(float).copy()
+    for c in Z.columns:
+        lo, hi = Z[c].min(), Z[c].max()
+        if pd.notna(hi) and hi > lo:
+            Z[c] = (Z[c] - lo) / (hi - lo) if CRITERIA_TYPE[c] == "benefit" else (hi - Z[c]) / (hi - lo)
+        else:
+            Z[c] = Z[c].where(Z[c].isna(), 1.0)
+    ref = pd.Series(1.0, index=Z.columns)
+    diff = (Z - ref).abs()
     dmin, dmax = diff.min().min(skipna=True), diff.max().max(skipna=True)
     dmax = dmax if dmax and dmax > 0 else 1.0
     xi = (dmin + rho * dmax) / (diff + rho * dmax)

@@ -50,17 +50,16 @@ Every change to ported code is listed in `docs/13_REPRODUCIBILITY_AND_CODE_CHANG
 ### PCM recommendation
 | Cluster | Feasible PCMs (κ = 0.4) | Consensus Top-3 | Monte-Carlo Top-3 % | Physics solar-fraction rank of Top-3 |
 |---|---|---|---|---|
-| 0 | 13 | savE OM46, savE OM49, n-Tricosane | 62.5 / 20.9 / 16.5 | 5 / 3 / 2 |
-| 1 | 13 | savE OM49, savE OM46, n-Tricosane | 27.4 / 59.9 / 17.9 | 1 / 3 / 2 |
-| 2 | 10 | savE OM46, savE OM49, n-Tricosane | 83.6 / 45.7 / 38.8 | 3 / 1 / 2 |
-| 3 | 13 | savE OM46, savE OM49, n-Tricosane | 62.7 / 21.1 / 17.0 | 3 / 2 / 1 |
-
-- **Shortlist:** {savE OM46 (Tm 47 °C), savE OM49 (49 °C), n-Tricosane (47.5 °C)}. RT50 is the most Monte-Carlo-robust candidate in clusters 0, 1 and 3 (about 72–74 % Top-3); OM46 is in cluster 2 (84 %).
-- **MCDM method agreement is weak:** Kendall's W = 0.21–0.32. OM46 leads on the MCDM criteria, while the simulation slightly prefers OM49 and n-Tricosane (solar fractions within about 1 percentage point).
-- **Physics validation:** all 4 medoids are calibrated in band (solar fraction 68.5–72.3 %). Spearman ρ between the MCDM consensus and simulated solar fraction is 0.80 / 0.92 / 0.86 / 0.89 (p ≤ 1.3e-3). Part of the agreement comes from the shared melting-point criterion.
-- **Superseded (2026-12-23): this ρ comes from the legacy check `10_physics_validation.py`; do not quote it. `common_simulation/outputs_v2/RESULTS.md`, design (a), gives ρ = +0.71 / +0.70 / +0.78 / +0.75; the MCDM Top-1 loses 33.3 / 27.9 / 25.7 kWh/yr in C0 / C2 / C3 (0.0 in C1), and no added value over Tm-only is shown. The simulator is not validated against an experiment.**
+| 0 | 13 | savE OM49, savE OM46, RT50 | 27.5 / 65.6 / 77.8 | 3 / 5 / 4 |
+| 1 | 13 | savE OM49, savE OM46, Paraffin/EG | 36.3 / 60.7 / 68.2 | 1 / 3 / 4 |
+| 2 | 10 | savE OM46, savE OM49, n-Tricosane | 86.8 / 58.0 / 45.0 | 3 / 1 / 2 |
+| 3 | 13 | savE OM49, savE OM46, RT50 | 26.4 / 65.3 / 77.3 | 2 / 3 / 4 |
+- **Shortlist:** savE OM49 (Tm 49 °C) and savE OM46 (47 °C) take the first two places in every cluster. The third is RT50 (C0, C3), the paraffin / expanded-graphite composite (C1) or n-Tricosane (C2). RT50 is the most Monte-Carlo-robust candidate in clusters 0, 1 and 3 (about 77–78 % Top-3); OM46 is in cluster 2 (87 %).
+- **MCDM method agreement is moderate:** Kendall's W = 0.66–0.69. GRA now includes column normalisation (`gra()` in `08_mcdm_ranking.py`, corrected 2026-12-30), and all Assam results here were rerun with it. Rajasthan and Tamil Nadu have not been corrected.
+- **Physics check:** all 4 medoids are calibrated in band (solar fraction 68.5–72.3 %). The legacy Spearman ρ between the MCDM consensus and simulated solar fraction is 0.86 / 0.86 / 0.77 / 0.87 (p ≤ 9.8e-3). Part of the agreement comes from the shared melting-point criterion.
+- **Do not quote the legacy ρ** (`10_physics_validation.py`). `common_simulation/outputs_v2/RESULTS.md`, design (a), gives ρ = +0.54 / +0.57 / +0.60 / +0.57 for C0–C3. The MCDM Top-1 loses 27.9 kWh/yr in C2 and 0.0 in C0, C1 and C3. No added value over Tm-only is shown. The simulator is not validated against an experiment.
 - The C1 and C2 medoids (ASP_0005, ASP_0039) have identical NASA POWER hourly files for 2016–2025 (same source grid cell), so their simulations are not independent.
-- **Seasonal sensitivity** (4 IMD seasons): in 15 of 16 cluster × season cases, the #1 PCM differs from the annual pick.
+- **Seasonal sensitivity** (4 IMD seasons): in 13 of 16 cluster × season cases, the #1 PCM differs from the annual pick.
   - Winter needs 450–481 kJ/kg and favours OM49.
   - Pre-Monsoon, Monsoon and Post-Monsoon favour the paraffin / expanded-graphite composite (OM49 in C2).
   - This motivates the adaptive controller (O3).
@@ -70,11 +69,11 @@ Every change to ported code is listed in `docs/13_REPRODUCIBILITY_AND_CODE_CHANG
 
 ### Caveats
 - GMM membership probabilities saturate at about 1.0 for all 80 points, so use the hard labels.
-- The canonical GRA step lacks a normalisation step (`gra()` in `08_mcdm_ranking.py`). In the audit copy with it fixed, the design (a) Top-1 is savE OM49 in C0, C1 and C3 and savE OM46 in C2; the canonical files are unchanged.
-- Köppen external validation was not run (raster not on disk).
+- GRA now includes column normalisation (`gra()` in `08_mcdm_ranking.py`, corrected 2026-12-30), and all Assam results here were rerun with it. Rajasthan and Tamil Nadu have not been corrected.
+- Köppen–Geiger check (`05e_koppen_validation_assam.py`): ARI = 0.00, NMI = 0.19. The regimes do not match the Köppen classes.
 - `monsoon_index` is a GHI-fraction proxy (no NASA POWER precipitation downloaded).
 - In the lumped physics model, the 50 kg PCM tank does not beat a plain tank (−13.7 %; legacy comparator). The 2026-12-23 cross-check (equal total volume) finds the PCM tank beats water for Assam in all four designs.
-- Entropy weighting is load-bearing: with literature weights only, the Top-3 becomes RT45HC, n-Docosane and OM49.
+- Entropy weighting is load-bearing. With literature-prior weights only, the Top-3 is savE OM49, savE OM46 and n-Docosane in C0, C1 and C3, and savE OM49, n-Docosane and RT45HC in C2.
 
 ## Documentation and figures
 - `docs/00`–`13`:

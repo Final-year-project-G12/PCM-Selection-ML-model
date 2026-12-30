@@ -12,7 +12,7 @@ uttarakhand,0,canonical,PureTemp 58,PureTemp 58; n-Octacosane (C28),PlusICE A58;
 uttarakhand,1,canonical,PureTemp 58,PureTemp 58; n-Octacosane (C28),PlusICE A58; PureTemp 58; n-Octacosane (C28),PureTemp 58; PureTemp 60; n-Octacosane (C28),True
 uttarakhand,2,canonical,PureTemp 58,PureTemp 60,Palmitic-stearic acid/Expanded graphite; PlusICE A58; PureTemp 58; n-Hexacosane (C26); n-Octacosane (C28); savE® OM55,PureTemp 58; PureTemp 60; savE® OM55,True
 uttarakhand,3,canonical,PureTemp 53,PureTemp 53,Myristic acid (C14); PureTemp 53; RT57HC; n-Hexacosane (C26),Myristic acid (C14); PureTemp 53; n-Hexacosane (C26); savE® OM55,True
-assam,0,canonical,savE® OM46,savE® OM49,n-Tricosane (C23); savE® OM46; savE® OM49,RT45HC; RT50; savE® OM49,True
-assam,1,canonical,savE® OM49,savE® OM49,n-Tricosane (C23); savE® OM46; savE® OM49,RT45HC; RT50; savE® OM49,True
-assam,2,canonical,savE® OM46,savE® OM49,n-Tricosane (C23); savE® OM46; savE® OM49,RT45HC; n-Docosane (C22); savE® OM49,True
-assam,3,canonical,savE® OM46,savE® OM49,n-Tricosane (C23); savE® OM46; savE® OM49,RT45HC; RT50; savE® OM49,True
+assam,0,canonical,savE® OM49,savE® OM49,RT50; savE® OM46; savE® OM49,Paraffin/Expanded graphite (85.56% paraffin); RT50; savE® OM49,True
+assam,1,canonical,savE® OM49,savE® OM49,Paraffin/Expanded graphite (85.56% paraffin); savE® OM46; savE® OM49,Paraffin/Expanded graphite (85.56% paraffin); RT50; savE® OM49,True
+assam,2,canonical,savE® OM46,savE® OM49,n-Tricosane (C23); savE® OM46; savE® OM49,RT45HC; n-Tricosane (C23); savE® OM49,True
+assam,3,canonical,savE® OM49,savE® OM49,RT50; savE® OM46; savE® OM49,Paraffin/Expanded graphite (85.56% paraffin); RT50; savE® OM49,True

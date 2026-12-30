@@ -21,7 +21,10 @@
 
 | Cluster | Recommended (Top-3, consensus order) | Note |
 |---|---|---|
-| 0 Southern Assam / Barak | savE OM46, savE OM49, n-Tricosane | RT50 is the most weight-robust alternative |
+| 0 Southern Assam / Barak | savE OM49, savE OM46, RT50 | RT50 is the most weight-robust candidate |
+| 1 Lower Brahmaputra valley | savE OM49, savE OM46, Paraffin/EG | OM49 is also the best in simulation |
+| 2 Central north-bank (coolest) | savE OM46, savE OM49, n-Tricosane | only 10 feasible; OM46 is most robust (87 % MC) |
+| 3 Upper Assam (cloudiest) | savE OM49, savE OM46, RT50 | charge-limited on winter days |
 | 1 Lower Brahmaputra valley | savE OM49, savE OM46, n-Tricosane | OM49 is also the best in simulation |
 | 2 Central north-bank (coolest) | savE OM46, savE OM49, n-Tricosane | only 10 feasible; OM46 is most robust (84 % MC) |
 | 3 Upper Assam (cloudiest) | savE OM46, savE OM49, n-Tricosane | charge-limited on winter days |
@@ -34,14 +37,14 @@
 
 | Cluster | Winter | Pre-Monsoon | Monsoon | Post-Monsoon |
 |---|---|---|---|---|
-| 0 (annual OM46) | OM49 (L_req 451, n=8) | Paraffin/EG (377, 13) | Paraffin/EG (336, 13) | Paraffin/EG (380, 13) |
+| 0 (annual OM49) | **OM49** (L_req 451, n=8), no flip | Paraffin/EG (377, 13) | Paraffin/EG (336, 13) | Paraffin/EG (380, 13) |
 | 1 (annual OM49) | **OM49** (450, 8), no flip | Paraffin/EG (369, 13) | Paraffin/EG (331, 13) | Paraffin/EG (377, 13) |
 | 2 (annual OM46) | OM49 (481, 7) | OM49 (406, 10) | OM49 (361, 10) | OM49 (410, 10) |
-| 3 (annual OM46) | OM49 (464, 7) | Paraffin/EG (397, 13) | Paraffin/EG (343, 13) | Paraffin/EG (394, 13) |
+| 3 (annual OM49) | **OM49** (464, 7), no flip | Paraffin/EG (397, 13) | Paraffin/EG (343, 13) | Paraffin/EG (394, 13) |
 
 Paraffin/EG = paraffin / expanded-graphite composite (85.56 % paraffin).
 
-- **15 of 16** cases change #1 PCM from the annual pick. Read with care: the annual pick is the four-method Borda consensus, but seasons are re-ranked with TOPSIS only. In C0 Pre-Monsoon the survivor count (13) and L_required (377 vs 381 kJ/kg) are close to annual, and the annual TOPSIS #1 is RT50, not the annual consensus OM46, so part of this count is a method mismatch rather than a season effect.
+- **13 of 16** cases change #1 PCM from the annual pick. Read with care: the annual pick is the four-method Borda consensus, but seasons are re-ranked with TOPSIS only, so part of this count is a method mismatch rather than a season effect.
 - Winter's higher heat demand favours OM49 (224 kJ/kg at Tm 49 °C, the best melting-point fit just under the charging ceiling).
 - Warmer seasons favour the conductive paraffin/EG composite, except in cluster 2, where that composite is not feasible.
 - This is direct evidence for seasonally adaptive operation (Objective 3).

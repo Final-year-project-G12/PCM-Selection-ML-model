@@ -1,7 +1,7 @@
 state,design,ranking,regimes,statement,adds_value_over_tm_only,pcm_benefit
-assam,a,canonical,4,matters; Top-1 loses energy,no added value shown,beats equal-volume water
+assam,a,canonical,4,matters; Top-1 as good as best,no added value shown,beats equal-volume water
 assam,b,canonical,4,matters; Top-1 as good as best,no added value shown,beats equal-volume water
-assam,c1,canonical,4,mixed,no added value shown,beats equal-volume water
+assam,c1,canonical,4,matters; Top-1 as good as best,no added value shown,beats equal-volume water
 assam,c2,canonical,4,matters; Top-1 as good as best,no added value shown,beats equal-volume water
 rajasthan,a,canonical,3,mixed,no added value shown,beats equal-volume water
 rajasthan,b,canonical,3,matters; Top-1 as good as best,no added value shown,beats equal-volume water

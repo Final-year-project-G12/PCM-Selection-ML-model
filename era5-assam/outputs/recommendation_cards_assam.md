@@ -1,15 +1,15 @@
 # Assam — Phase 8 Recommendation Cards
 
-Pure aggregation of Phase 4 (cluster_profile_cards_assam.md), Phase 6 (mcdm_full_rankings.csv), and Phase 7 (physics_validation_assam.csv) — no new PCM-selection decisions made here. Cross-phase cluster-identity precondition PASSED (fingerprint 3294_4_1798330154.854; medoid cross-check on all 4 clusters) — see this script's own console log for the full check.
+Pure aggregation of Phase 4 (cluster_profile_cards_assam.md), Phase 6 (mcdm_full_rankings.csv), and Phase 7 (physics_validation_assam.csv) — no new PCM-selection decisions made here. Cross-phase cluster-identity precondition PASSED (fingerprint 3294_4_1798461761.618; medoid cross-check on all 4 clusters) — see this script's own console log for the full check.
 
 ## Cross-cluster summary
 
 | Cluster | #1 pick | Borda score | MC Top-3 incl. % | Spearman rho (vs Borda) | Caveats |
 |---|---|---|---|---|---|
-| 0 | savE® OM46† | 35.00 | 62.5% | 0.802 | W<0.6 |
-| 1 | savE® OM49† | 35.00 | 27.4% | 0.916 | W<0.6 |
-| 2 | savE® OM46† | 25.00 | 83.6% | 0.863 | W<0.6 |
-| 3 | savE® OM46† | 35.00 | 62.7% | 0.885 | W<0.6 |
+| 0 | savE® OM49 | 41.00 | 27.5% | 0.858 | — |
+| 1 | savE® OM49 | 41.00 | 36.3% | 0.864 | — |
+| 2 | savE® OM46 | 32.00 | 86.8% | 0.766 | — |
+| 3 | savE® OM49 | 41.00 | 26.4% | 0.869 | — |
 
 † see this cluster's own card below (Caveats section) before quoting this row on its own — this table intentionally carries only a pointer, not the full caveat text, so it stays scannable; the full text is one section away, not three.
 
@@ -87,43 +87,39 @@ Pure aggregation of Phase 4 (cluster_profile_cards_assam.md), Phase 6 (mcdm_full
 
 ### 5-6. Rank 1 / 2 / 3, with per-candidate criterion contributions (item 6)
 
-**[FLAG] Borda and Copeland DISAGREE on Top-3 membership for this cluster** — Borda Top-3: ['savE® OM46', 'savE® OM49', 'n-Tricosane (C23)']; Copeland Top-3: ['RT50', 'savE® OM46', 'savE® OM49']. Both reported below/in the summary rather than picking one silently.
-
-**#1 — savE® OM46** (Pluss Advanced Technologies, Organic)
-- Tm=47.0 C, L=177 kJ/kg, k=0.350 W/m.K
-- Consensus Borda score: **35.00**  |  Copeland score: **9**  |  Per-method rank: TOPSIS=2, PROMETHEE-II=3, VIKOR=1, GRA=11
-- Monte Carlo Top-3 inclusion probability: **62.5%** (Top-1 retention: 26.8%)
-- **Criterion contributions:** savE® OM46 ranked #1 driven primarily by melting-point fitness (+0.02) and thermal conductivity (+0.01), partially offset by below-peer supercooling (inverse) (-0.02).
-- **Simulated performance (Phase 7):** annual solar fraction 74.8%, 1700 hours/year meeting delivery temp
-
-**#2 — savE® OM49** (Pluss Advanced Technologies, Organic)
+**#1 — savE® OM49** (Pluss Advanced Technologies, Organic)
 - Tm=49.0 C, L=224 kJ/kg, k=0.208 W/m.K
-- Consensus Borda score: **34.00**  |  Copeland score: **9**  |  Per-method rank: TOPSIS=5, PROMETHEE-II=2, VIKOR=2, GRA=9
-- Monte Carlo Top-3 inclusion probability: **20.9%** (Top-1 retention: 4.4%)
-- **Criterion contributions:** savE® OM49 ranked #2 driven primarily by melting-point fitness (+0.21) and latent heat (+0.00), partially offset by below-peer supercooling (inverse) (-0.05).
+- Consensus Borda score: **41.00**  |  Copeland score: **11**  |  Per-method rank: TOPSIS=5, PROMETHEE-II=2, VIKOR=2, GRA=2
+- Monte Carlo Top-3 inclusion probability: **27.5%** (Top-1 retention: 4.4%)
+- **Criterion contributions:** savE® OM49 ranked #1 driven primarily by melting-point fitness (+0.21) and latent heat (+0.00), partially offset by below-peer supercooling (inverse) (-0.05).
 - **Simulated performance (Phase 7):** annual solar fraction 75.3%, 1638 hours/year meeting delivery temp
 
-**#3 — n-Tricosane (C23)** (Literature, Organic n-alkane)
-- Tm=47.5 C, L=232 kJ/kg, k=0.209 W/m.K
-- Consensus Borda score: **31.00**  |  Copeland score: **5**  |  Per-method rank: TOPSIS=4, PROMETHEE-II=7, VIKOR=4, GRA=6
-- Monte Carlo Top-3 inclusion probability: **16.5%** (Top-1 retention: 3.6%)
-- **Criterion contributions:** n-Tricosane (C23) ranked #3 driven primarily by melting-point fitness (+0.06) and latent heat (+0.00), partially offset by below-peer supercooling (inverse) (-0.03).
-- **Simulated performance (Phase 7):** annual solar fraction 75.4%, 1568 hours/year meeting delivery temp
+**#2 — savE® OM46** (Pluss Advanced Technologies, Organic)
+- Tm=47.0 C, L=177 kJ/kg, k=0.350 W/m.K
+- Consensus Borda score: **40.00**  |  Copeland score: **10**  |  Per-method rank: TOPSIS=2, PROMETHEE-II=3, VIKOR=1, GRA=6
+- Monte Carlo Top-3 inclusion probability: **65.6%** (Top-1 retention: 28.3%)
+- **Criterion contributions:** savE® OM46 ranked #2 driven primarily by melting-point fitness (+0.02) and thermal conductivity (+0.01), partially offset by below-peer supercooling (inverse) (-0.02).
+- **Simulated performance (Phase 7):** annual solar fraction 74.8%, 1700 hours/year meeting delivery temp
+
+**#3 — RT50** (Rubitherm Technologies, Organic (RT-line))
+- Tm=48.0 C, L=160 kJ/kg, k=0.200 W/m.K
+- Consensus Borda score: **37.00**  |  Copeland score: **8**  |  Per-method rank: TOPSIS=1, PROMETHEE-II=6, VIKOR=5, GRA=3
+- Monte Carlo Top-3 inclusion probability: **77.8%** (Top-1 retention: 40.9%)
+- **Criterion contributions:** RT50 ranked #3 driven primarily by melting-point fitness (+0.10) and supercooling (inverse) (+0.03), partially offset by below-peer latent heat (-0.01).
+- **Simulated performance (Phase 7):** annual solar fraction 74.9%, 1819 hours/year meeting delivery temp
 
 ### 7. Physics validation context
 
-- **Spearman rho (MCDM Borda rank vs. simulated solar-fraction rank):** 0.802 (Copeland-vs-simulation rho=0.821, reported alongside Borda since they disagreed on Top-3)
-- **Context for this rho — read together, not the bare number alone:** n=13 candidates, Kendall's W=0.3029 (ambiguous, BELOW the 0.6 ambiguous threshold), candidate_pool_status=healthy.
-- **This cluster's rho is PROVISIONAL pending the Phase 5/6 candidate-pool expansion** — with W<0.6 and/or an undersized pool, a low rho here may reflect the MCDM ranking's own pre-existing instability rather than a genuine physics/MCDM disagreement; see physics_validation_summary_assam.txt for the full caveat-aware interpretation.
+- **Spearman rho (MCDM Borda rank vs. simulated solar-fraction rank):** 0.858
+- **Context for this rho — read together, not the bare number alone:** n=13 candidates, Kendall's W=0.6587 (moderate), candidate_pool_status=healthy.
 - **Physics-validation band: STRONG** (rho>0.8, strong validation).
 
 ### 8. Caveats
 
-- **Imputed/unmeasured property in Top-3 candidate savE® OM46:** thermal conductivity.
 - **Imputed/unmeasured property in Top-3 candidate savE® OM49:** thermal conductivity.
-- **Imputed/unmeasured property in Top-3 candidate n-Tricosane (C23):** solid density, liquid density, solid specific heat, liquid specific heat, solid thermal conductivity, liquid thermal conductivity, thermal conductivity, cycling-stability count, flammability rating.
+- **Imputed/unmeasured property in Top-3 candidate savE® OM46:** thermal conductivity.
+- **Imputed/unmeasured property in Top-3 candidate RT50:** solid thermal conductivity, liquid thermal conductivity, cycling-stability count, flammability rating.
 - **Feasibility window was relaxed** by +/-8K (4 round(s)) for this cluster, AND the latent-heat floor was calibrated down from kappa=0.7 to kappa=0.4 (status=in_band) — this Top-3 would not exist under the fixed-kappa=0.7 diagnostic run (0 survivors there).
-- **Kendall's W = 0.3029, BELOW the 0.6 ambiguous-agreement threshold** (plan doc Section 9.5) — the four MCDM methods did not strongly agree with each other for this cluster's candidate pool.
 
 ---
 
@@ -198,43 +194,39 @@ Pure aggregation of Phase 4 (cluster_profile_cards_assam.md), Phase 6 (mcdm_full
 
 ### 5-6. Rank 1 / 2 / 3, with per-candidate criterion contributions (item 6)
 
-**[FLAG] Borda and Copeland DISAGREE on Top-3 membership for this cluster** — Borda Top-3: ['savE® OM49', 'savE® OM46', 'n-Tricosane (C23)']; Copeland Top-3: ['RT50', 'savE® OM46', 'savE® OM49']. Both reported below/in the summary rather than picking one silently.
-
 **#1 — savE® OM49** (Pluss Advanced Technologies, Organic)
 - Tm=49.0 C, L=224 kJ/kg, k=0.208 W/m.K
-- Consensus Borda score: **35.00**  |  Copeland score: **10**  |  Per-method rank: TOPSIS=5, PROMETHEE-II=2, VIKOR=2, GRA=8
-- Monte Carlo Top-3 inclusion probability: **27.4%** (Top-1 retention: 6.3%)
+- Consensus Borda score: **41.00**  |  Copeland score: **11**  |  Per-method rank: TOPSIS=5, PROMETHEE-II=2, VIKOR=2, GRA=2
+- Monte Carlo Top-3 inclusion probability: **36.3%** (Top-1 retention: 6.5%)
 - **Criterion contributions:** savE® OM49 ranked #1 driven primarily by melting-point fitness (+0.21) and latent heat (+0.00), partially offset by below-peer supercooling (inverse) (-0.05).
 - **Simulated performance (Phase 7):** annual solar fraction 73.5%, 1586 hours/year meeting delivery temp
 
 **#2 — savE® OM46** (Pluss Advanced Technologies, Organic)
 - Tm=47.0 C, L=177 kJ/kg, k=0.350 W/m.K
-- Consensus Borda score: **34.00**  |  Copeland score: **9**  |  Per-method rank: TOPSIS=3, PROMETHEE-II=3, VIKOR=1, GRA=11
-- Monte Carlo Top-3 inclusion probability: **59.9%** (Top-1 retention: 25.3%)
+- Consensus Borda score: **39.00**  |  Copeland score: **9**  |  Per-method rank: TOPSIS=3, PROMETHEE-II=3, VIKOR=1, GRA=6
+- Monte Carlo Top-3 inclusion probability: **60.7%** (Top-1 retention: 25.0%)
 - **Criterion contributions:** savE® OM46 ranked #2 driven primarily by melting-point fitness (+0.02) and thermal conductivity (+0.01), partially offset by below-peer supercooling (inverse) (-0.02).
 - **Simulated performance (Phase 7):** annual solar fraction 72.6%, 1589 hours/year meeting delivery temp
 
-**#3 — n-Tricosane (C23)** (Literature, Organic n-alkane)
-- Tm=47.5 C, L=232 kJ/kg, k=0.209 W/m.K
-- Consensus Borda score: **32.00**  |  Copeland score: **6**  |  Per-method rank: TOPSIS=4, PROMETHEE-II=7, VIKOR=3, GRA=6
-- Monte Carlo Top-3 inclusion probability: **17.9%** (Top-1 retention: 3.2%)
-- **Criterion contributions:** n-Tricosane (C23) ranked #3 driven primarily by melting-point fitness (+0.06) and latent heat (+0.00), partially offset by below-peer supercooling (inverse) (-0.03).
-- **Simulated performance (Phase 7):** annual solar fraction 72.8%, 1471 hours/year meeting delivery temp
+**#3 — Paraffin/Expanded graphite (85.56% paraffin)** (Literature, Organic/composite blend)
+- Tm=48.8 C, L=161 kJ/kg, k=0.200 W/m.K
+- Consensus Borda score: **38.00**  |  Copeland score: **8**  |  Per-method rank: TOPSIS=2, PROMETHEE-II=4, VIKOR=5, GRA=3
+- Monte Carlo Top-3 inclusion probability: **68.2%** (Top-1 retention: 22.9%)
+- **Criterion contributions:** Paraffin/Expanded graphite (85.56% paraffin) ranked #3 driven primarily by melting-point fitness (+0.19) and cycling stability (+0.00), partially offset by below-peer supercooling (inverse) (-0.03).
+- **Simulated performance (Phase 7):** annual solar fraction 72.2%, 1763 hours/year meeting delivery temp
 
 ### 7. Physics validation context
 
-- **Spearman rho (MCDM Borda rank vs. simulated solar-fraction rank):** 0.916 (Copeland-vs-simulation rho=0.906, reported alongside Borda since they disagreed on Top-3)
-- **Context for this rho — read together, not the bare number alone:** n=13 candidates, Kendall's W=0.3187 (ambiguous, BELOW the 0.6 ambiguous threshold), candidate_pool_status=healthy.
-- **This cluster's rho is PROVISIONAL pending the Phase 5/6 candidate-pool expansion** — with W<0.6 and/or an undersized pool, a low rho here may reflect the MCDM ranking's own pre-existing instability rather than a genuine physics/MCDM disagreement; see physics_validation_summary_assam.txt for the full caveat-aware interpretation.
+- **Spearman rho (MCDM Borda rank vs. simulated solar-fraction rank):** 0.864
+- **Context for this rho — read together, not the bare number alone:** n=13 candidates, Kendall's W=0.6854 (moderate), candidate_pool_status=healthy.
 - **Physics-validation band: STRONG** (rho>0.8, strong validation).
 
 ### 8. Caveats
 
 - **Imputed/unmeasured property in Top-3 candidate savE® OM49:** thermal conductivity.
 - **Imputed/unmeasured property in Top-3 candidate savE® OM46:** thermal conductivity.
-- **Imputed/unmeasured property in Top-3 candidate n-Tricosane (C23):** solid density, liquid density, solid specific heat, liquid specific heat, solid thermal conductivity, liquid thermal conductivity, thermal conductivity, cycling-stability count, flammability rating.
+- **Imputed/unmeasured property in Top-3 candidate Paraffin/Expanded graphite (85.56% paraffin):** solid density, liquid density, solid specific heat, liquid specific heat, solid thermal conductivity, liquid thermal conductivity, thermal conductivity, cycling-stability count, flammability rating.
 - **Feasibility window was relaxed** by +/-8K (4 round(s)) for this cluster, AND the latent-heat floor was calibrated down from kappa=0.7 to kappa=0.4 (status=in_band) — this Top-3 would not exist under the fixed-kappa=0.7 diagnostic run (0 survivors there).
-- **Kendall's W = 0.3187, BELOW the 0.6 ambiguous-agreement threshold** (plan doc Section 9.5) — the four MCDM methods did not strongly agree with each other for this cluster's candidate pool.
 
 ---
 
@@ -311,31 +303,31 @@ Pure aggregation of Phase 4 (cluster_profile_cards_assam.md), Phase 6 (mcdm_full
 
 **#1 — savE® OM46** (Pluss Advanced Technologies, Organic)
 - Tm=47.0 C, L=177 kJ/kg, k=0.350 W/m.K
-- Consensus Borda score: **25.00**  |  Copeland score: **7**  |  Per-method rank: TOPSIS=1, PROMETHEE-II=3, VIKOR=1, GRA=10
-- Monte Carlo Top-3 inclusion probability: **83.6%** (Top-1 retention: 52.2%)
+- Consensus Borda score: **32.00**  |  Copeland score: **8**  |  Per-method rank: TOPSIS=1, PROMETHEE-II=3, VIKOR=1, GRA=3
+- Monte Carlo Top-3 inclusion probability: **86.8%** (Top-1 retention: 56.1%)
 - **Criterion contributions:** savE® OM46 ranked #1 driven primarily by melting-point fitness (+0.06) and thermal conductivity (+0.01), partially offset by below-peer supercooling (inverse) (-0.02).
 - **Simulated performance (Phase 7):** annual solar fraction 72.6%, 1589 hours/year meeting delivery temp
 
 **#2 — savE® OM49** (Pluss Advanced Technologies, Organic)
 - Tm=49.0 C, L=224 kJ/kg, k=0.208 W/m.K
-- Consensus Borda score: **23.00**  |  Copeland score: **5**  |  Per-method rank: TOPSIS=3, PROMETHEE-II=2, VIKOR=3, GRA=9
-- Monte Carlo Top-3 inclusion probability: **45.7%** (Top-1 retention: 12.1%)
+- Consensus Borda score: **30.00**  |  Copeland score: **7**  |  Per-method rank: TOPSIS=3, PROMETHEE-II=2, VIKOR=3, GRA=2
+- Monte Carlo Top-3 inclusion probability: **58.0%** (Top-1 retention: 15.7%)
 - **Criterion contributions:** savE® OM49 ranked #2 driven primarily by melting-point fitness (+0.33) and latent heat (+0.00), partially offset by below-peer supercooling (inverse) (-0.06).
 - **Simulated performance (Phase 7):** annual solar fraction 73.5%, 1586 hours/year meeting delivery temp
 
 **#3 — n-Tricosane (C23)** (Literature, Organic n-alkane)
 - Tm=47.5 C, L=232 kJ/kg, k=0.209 W/m.K
-- Consensus Borda score: **22.00**  |  Copeland score: **4**  |  Per-method rank: TOPSIS=2, PROMETHEE-II=5, VIKOR=4, GRA=7
-- Monte Carlo Top-3 inclusion probability: **38.8%** (Top-1 retention: 9.7%)
+- Consensus Borda score: **25.00**  |  Copeland score: **4**  |  Per-method rank: TOPSIS=2, PROMETHEE-II=5, VIKOR=4, GRA=4
+- Monte Carlo Top-3 inclusion probability: **45.0%** (Top-1 retention: 9.9%)
 - **Criterion contributions:** n-Tricosane (C23) ranked #3 driven primarily by melting-point fitness (+0.11) and latent heat (+0.00), partially offset by below-peer supercooling (inverse) (-0.04).
 - **Simulated performance (Phase 7):** annual solar fraction 72.8%, 1471 hours/year meeting delivery temp
 
 ### 7. Physics validation context
 
-- **Spearman rho (MCDM Borda rank vs. simulated solar-fraction rank):** 0.863
-- **Context for this rho — read together, not the bare number alone:** n=10 candidates, Kendall's W=0.2121 (ambiguous, BELOW the 0.6 ambiguous threshold), candidate_pool_status=healthy.
-- **This cluster's rho is PROVISIONAL pending the Phase 5/6 candidate-pool expansion** — with W<0.6 and/or an undersized pool, a low rho here may reflect the MCDM ranking's own pre-existing instability rather than a genuine physics/MCDM disagreement; see physics_validation_summary_assam.txt for the full caveat-aware interpretation.
-- **Physics-validation band: STRONG** (rho>0.8, strong validation).
+- **Spearman rho (MCDM Borda rank vs. simulated solar-fraction rank):** 0.766
+- **Context for this rho — read together, not the bare number alone:** n=10 candidates, Kendall's W=0.6576 (moderate), candidate_pool_status=healthy.
+- **Physics-validation band: PARTIAL** (0.4<rho<=0.8, partial agreement).
+- **The Top-1/2/3 ordering shown above is the MCDM CONSENSUS ONLY — it is NOT independently confirmed by physics simulation for this cluster** (rho=0.766, band=PARTIAL). See physics_validation_summary_assam.txt for the full per-cluster interpretation before quoting this Top-3 as physics-validated.
 
 ### 8. Caveats
 
@@ -343,7 +335,7 @@ Pure aggregation of Phase 4 (cluster_profile_cards_assam.md), Phase 6 (mcdm_full
 - **Imputed/unmeasured property in Top-3 candidate savE® OM49:** thermal conductivity.
 - **Imputed/unmeasured property in Top-3 candidate n-Tricosane (C23):** solid density, liquid density, solid specific heat, liquid specific heat, solid thermal conductivity, liquid thermal conductivity, thermal conductivity, cycling-stability count, flammability rating.
 - **Feasibility window was relaxed** by +/-8K (4 round(s)) for this cluster, AND the latent-heat floor was calibrated down from kappa=0.7 to kappa=0.4 (status=in_band) — this Top-3 would not exist under the fixed-kappa=0.7 diagnostic run (0 survivors there).
-- **Kendall's W = 0.2121, BELOW the 0.6 ambiguous-agreement threshold** (plan doc Section 9.5) — the four MCDM methods did not strongly agree with each other for this cluster's candidate pool.
+- **Physics validation does not confirm this Top-3 ranking** (rho=0.766, band=PARTIAL) — treat the ordering above as the MCDM consensus, not an independently-verified performance ranking, for this cluster.
 
 ---
 
@@ -418,40 +410,36 @@ Pure aggregation of Phase 4 (cluster_profile_cards_assam.md), Phase 6 (mcdm_full
 
 ### 5-6. Rank 1 / 2 / 3, with per-candidate criterion contributions (item 6)
 
-**[FLAG] Borda and Copeland DISAGREE on Top-3 membership for this cluster** — Borda Top-3: ['savE® OM46', 'savE® OM49', 'n-Tricosane (C23)']; Copeland Top-3: ['RT50', 'savE® OM46', 'savE® OM49']. Both reported below/in the summary rather than picking one silently.
-
-**#1 — savE® OM46** (Pluss Advanced Technologies, Organic)
-- Tm=47.0 C, L=177 kJ/kg, k=0.350 W/m.K
-- Consensus Borda score: **35.00**  |  Copeland score: **9**  |  Per-method rank: TOPSIS=2, PROMETHEE-II=3, VIKOR=1, GRA=11
-- Monte Carlo Top-3 inclusion probability: **62.7%** (Top-1 retention: 26.8%)
-- **Criterion contributions:** savE® OM46 ranked #1 driven primarily by melting-point fitness (+0.02) and thermal conductivity (+0.01), partially offset by below-peer supercooling (inverse) (-0.02).
-- **Simulated performance (Phase 7):** annual solar fraction 71.8%, 1376 hours/year meeting delivery temp
-
-**#2 — savE® OM49** (Pluss Advanced Technologies, Organic)
+**#1 — savE® OM49** (Pluss Advanced Technologies, Organic)
 - Tm=49.0 C, L=224 kJ/kg, k=0.208 W/m.K
-- Consensus Borda score: **34.00**  |  Copeland score: **9**  |  Per-method rank: TOPSIS=5, PROMETHEE-II=2, VIKOR=2, GRA=9
-- Monte Carlo Top-3 inclusion probability: **21.1%** (Top-1 retention: 4.1%)
-- **Criterion contributions:** savE® OM49 ranked #2 driven primarily by melting-point fitness (+0.21) and latent heat (+0.00), partially offset by below-peer supercooling (inverse) (-0.05).
+- Consensus Borda score: **41.00**  |  Copeland score: **11**  |  Per-method rank: TOPSIS=5, PROMETHEE-II=2, VIKOR=2, GRA=2
+- Monte Carlo Top-3 inclusion probability: **26.4%** (Top-1 retention: 4.4%)
+- **Criterion contributions:** savE® OM49 ranked #1 driven primarily by melting-point fitness (+0.21) and latent heat (+0.00), partially offset by below-peer supercooling (inverse) (-0.05).
 - **Simulated performance (Phase 7):** annual solar fraction 71.9%, 1355 hours/year meeting delivery temp
 
-**#3 — n-Tricosane (C23)** (Literature, Organic n-alkane)
-- Tm=47.5 C, L=232 kJ/kg, k=0.209 W/m.K
-- Consensus Borda score: **31.00**  |  Copeland score: **5**  |  Per-method rank: TOPSIS=4, PROMETHEE-II=7, VIKOR=4, GRA=6
-- Monte Carlo Top-3 inclusion probability: **17.0%** (Top-1 retention: 3.9%)
-- **Criterion contributions:** n-Tricosane (C23) ranked #3 driven primarily by melting-point fitness (+0.06) and latent heat (+0.00), partially offset by below-peer supercooling (inverse) (-0.04).
-- **Simulated performance (Phase 7):** annual solar fraction 72.9%, 1277 hours/year meeting delivery temp
+**#2 — savE® OM46** (Pluss Advanced Technologies, Organic)
+- Tm=47.0 C, L=177 kJ/kg, k=0.350 W/m.K
+- Consensus Borda score: **40.00**  |  Copeland score: **10**  |  Per-method rank: TOPSIS=2, PROMETHEE-II=3, VIKOR=1, GRA=6
+- Monte Carlo Top-3 inclusion probability: **65.3%** (Top-1 retention: 28.7%)
+- **Criterion contributions:** savE® OM46 ranked #2 driven primarily by melting-point fitness (+0.02) and thermal conductivity (+0.01), partially offset by below-peer supercooling (inverse) (-0.02).
+- **Simulated performance (Phase 7):** annual solar fraction 71.8%, 1376 hours/year meeting delivery temp
+
+**#3 — RT50** (Rubitherm Technologies, Organic (RT-line))
+- Tm=48.0 C, L=160 kJ/kg, k=0.200 W/m.K
+- Consensus Borda score: **37.00**  |  Copeland score: **8**  |  Per-method rank: TOPSIS=1, PROMETHEE-II=6, VIKOR=5, GRA=3
+- Monte Carlo Top-3 inclusion probability: **77.3%** (Top-1 retention: 40.1%)
+- **Criterion contributions:** RT50 ranked #3 driven primarily by melting-point fitness (+0.10) and supercooling (inverse) (+0.03), partially offset by below-peer latent heat (-0.01).
+- **Simulated performance (Phase 7):** annual solar fraction 70.8%, 1469 hours/year meeting delivery temp
 
 ### 7. Physics validation context
 
-- **Spearman rho (MCDM Borda rank vs. simulated solar-fraction rank):** 0.885 (Copeland-vs-simulation rho=0.892, reported alongside Borda since they disagreed on Top-3)
-- **Context for this rho — read together, not the bare number alone:** n=13 candidates, Kendall's W=0.2995 (ambiguous, BELOW the 0.6 ambiguous threshold), candidate_pool_status=healthy.
-- **This cluster's rho is PROVISIONAL pending the Phase 5/6 candidate-pool expansion** — with W<0.6 and/or an undersized pool, a low rho here may reflect the MCDM ranking's own pre-existing instability rather than a genuine physics/MCDM disagreement; see physics_validation_summary_assam.txt for the full caveat-aware interpretation.
+- **Spearman rho (MCDM Borda rank vs. simulated solar-fraction rank):** 0.869
+- **Context for this rho — read together, not the bare number alone:** n=13 candidates, Kendall's W=0.6614 (moderate), candidate_pool_status=healthy.
 - **Physics-validation band: STRONG** (rho>0.8, strong validation).
 
 ### 8. Caveats
 
-- **Imputed/unmeasured property in Top-3 candidate savE® OM46:** thermal conductivity.
 - **Imputed/unmeasured property in Top-3 candidate savE® OM49:** thermal conductivity.
-- **Imputed/unmeasured property in Top-3 candidate n-Tricosane (C23):** solid density, liquid density, solid specific heat, liquid specific heat, solid thermal conductivity, liquid thermal conductivity, thermal conductivity, cycling-stability count, flammability rating.
+- **Imputed/unmeasured property in Top-3 candidate savE® OM46:** thermal conductivity.
+- **Imputed/unmeasured property in Top-3 candidate RT50:** solid thermal conductivity, liquid thermal conductivity, cycling-stability count, flammability rating.
 - **Feasibility window was relaxed** by +/-8K (4 round(s)) for this cluster, AND the latent-heat floor was calibrated down from kappa=0.7 to kappa=0.4 (status=in_band) — this Top-3 would not exist under the fixed-kappa=0.7 diagnostic run (0 survivors there).
-- **Kendall's W = 0.2995, BELOW the 0.6 ambiguous-agreement threshold** (plan doc Section 9.5) — the four MCDM methods did not strongly agree with each other for this cluster's candidate pool.

@@ -25,9 +25,9 @@ simulation. The simulator is **not validated** against an experiment.
 
 | state | design | ranking | regimes | statement | adds_value_over_tm_only | pcm_benefit |
 |---|---|---|---|---|---|---|
-| assam | a | canonical | 4 | matters; Top-1 loses energy | no added value shown | beats equal-volume water |
+| assam | a | canonical | 4 | matters; Top-1 as good as best | no added value shown | beats equal-volume water |
 | assam | b | canonical | 4 | matters; Top-1 as good as best | no added value shown | beats equal-volume water |
-| assam | c1 | canonical | 4 | mixed | no added value shown | beats equal-volume water |
+| assam | c1 | canonical | 4 | matters; Top-1 as good as best | no added value shown | beats equal-volume water |
 | assam | c2 | canonical | 4 | matters; Top-1 as good as best | no added value shown | beats equal-volume water |
 | rajasthan | a | canonical | 3 | mixed | no added value shown | beats equal-volume water |
 | rajasthan | b | canonical | 3 | matters; Top-1 as good as best | no added value shown | beats equal-volume water |
@@ -50,10 +50,10 @@ simulation. The simulator is **not validated** against an experiment.
 
 | state | regime | ranking | n | rho [95 %] | tau [95 %] | p | Top-3 | regret [95 %] | spread | delta | gain over water | outcome | note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| assam | 0 | canonical | 13 | +0.71 [+0.65, +0.78] | +0.54 [+0.49, +0.62] | 0.009 | 3/3 | 33.3 [29.1, 38.0] | 67.5 | 22.4 | 107.2 | matters; Top-1 loses energy |  |
-| assam | 1 | canonical | 13 | +0.70 [+0.66, +0.75] | +0.53 [+0.50, +0.58] | 0.010 | 3/3 | 0.0 [0.0, 0.0] | 63.8 | 21.2 | 98.0 | matters; Top-1 as good as best |  |
-| assam | 2 | canonical | 10 | +0.78 [+0.63, +0.86] | +0.67 [+0.54, +0.76] | 0.011 | 3/3 | 27.9 [25.4, 31.0] | 57.4 | 19.5 | 91.2 | matters; Top-1 loses energy |  |
-| assam | 3 | canonical | 13 | +0.75 [+0.75, +0.83] | +0.56 [+0.56, +0.67] | 0.004 | 3/3 | 25.7 [22.7, 28.6] | 57.0 | 17.9 | 79.7 | matters; Top-1 loses energy |  |
+| assam | 0 | canonical | 13 | +0.54 [+0.47, +0.62] | +0.40 [+0.35, +0.48] | 0.056 | 2/3 | 0.0 [0.0, 0.2] | 67.5 | 22.4 | 107.2 | matters; Top-1 as good as best |  |
+| assam | 1 | canonical | 13 | +0.57 [+0.53, +0.64] | +0.45 [+0.43, +0.50] | 0.046 | 2/3 | 0.0 [0.0, 0.0] | 63.8 | 21.2 | 98.0 | matters; Top-1 as good as best |  |
+| assam | 2 | canonical | 10 | +0.60 [+0.44, +0.71] | +0.45 [+0.31, +0.54] | 0.075 | 3/3 | 27.9 [25.4, 31.0] | 57.4 | 19.5 | 91.2 | matters; Top-1 loses energy |  |
+| assam | 3 | canonical | 13 | +0.57 [+0.57, +0.69] | +0.43 [+0.43, +0.53] | 0.047 | 2/3 | 0.0 [0.0, 0.0] | 57.0 | 17.9 | 79.7 | matters; Top-1 as good as best |  |
 | rajasthan | 0 | canonical | 4 | +0.80 [+0.80, +0.80] | +0.67 [+0.67, +0.67] | n/m | 3/3 | 3.2 [2.6, 3.8] | 34.1 | 34.1 | 59.1 | choice does not matter | too small to interpret |
 | rajasthan | 1 | canonical | 8 | +0.62 [+0.62, +0.83] | +0.47 [+0.47, +0.62] | 0.105 | 3/3 | 0.0 [0.0, 0.0] | 44.3 | 19.0 | 129.1 | matters; Top-1 as good as best |  |
 | rajasthan | 2 | canonical | 11 | +0.47 [+0.41, +0.48] | +0.29 [+0.26, +0.33] | 0.147 | 1/3 | 38.3 [34.9, 41.9] | 66.3 | 20.2 | 94.1 | matters; Top-1 loses energy |  |
@@ -72,10 +72,10 @@ simulation. The simulator is **not validated** against an experiment.
 
 | state | regime | ranking | n | rho [95 %] | tau [95 %] | p | Top-3 | regret [95 %] | spread | delta | gain over water | outcome | note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| assam | 0 | canonical | 13 | +0.39 [+0.35, +0.48] | +0.28 [+0.26, +0.31] | 0.190 | 3/3 | 8.5 [8.1, 8.9] | 14.7 | 9.8 | 27.7 | matters; Top-1 as good as best |  |
-| assam | 1 | canonical | 13 | +0.31 [+0.26, +0.35] | +0.22 [+0.19, +0.25] | 0.307 | 3/3 | 5.2 [5.0, 5.4] | 13.9 | 9.6 | 25.9 | matters; Top-1 as good as best |  |
-| assam | 2 | canonical | 10 | +0.26 [+0.26, +0.30] | +0.18 [+0.18, +0.22] | 0.473 | 3/3 | 7.8 [7.5, 8.1] | 13.2 | 8.6 | 24.4 | matters; Top-1 as good as best |  |
-| assam | 3 | canonical | 13 | +0.26 [+0.26, +0.36] | +0.18 [+0.18, +0.26] | 0.394 | 3/3 | 7.3 [7.0, 7.6] | 12.4 | 8.8 | 22.7 | matters; Top-1 as good as best |  |
+| assam | 0 | canonical | 13 | +0.14 [+0.09, +0.24] | +0.09 [+0.06, +0.17] | 0.635 | 3/3 | 5.4 [5.1, 5.7] | 14.7 | 9.8 | 27.7 | matters; Top-1 as good as best |  |
+| assam | 1 | canonical | 13 | +0.17 [+0.12, +0.20] | +0.12 [+0.09, +0.17] | 0.586 | 3/3 | 5.2 [5.0, 5.4] | 13.9 | 9.6 | 25.9 | matters; Top-1 as good as best |  |
+| assam | 2 | canonical | 10 | +0.01 [+0.01, +0.05] | -0.04 [-0.04, +0.00] | 0.980 | 3/3 | 7.8 [7.5, 8.1] | 13.2 | 8.6 | 24.4 | matters; Top-1 as good as best |  |
+| assam | 3 | canonical | 13 | +0.02 [+0.01, +0.12] | +0.04 [+0.01, +0.09] | 0.960 | 3/3 | 5.4 [5.2, 5.7] | 12.4 | 8.8 | 22.7 | matters; Top-1 as good as best |  |
 | rajasthan | 0 | canonical | 4 | +1.00 [+1.00, +1.00] | +1.00 [+1.00, +1.00] | n/m | 3/3 | 0.0 [0.0, 0.0] | 8.9 | 5.0 | 18.1 | matters; Top-1 as good as best | too small to interpret |
 | rajasthan | 1 | canonical | 8 | -0.78 [-0.78, -0.78] | -0.62 [-0.62, -0.62] | 0.029 | 0/3 | 11.9 [11.0, 12.8] | 15.0 | 5.0 | 18.0 | matters; Top-1 loses energy |  |
 | rajasthan | 2 | canonical | 11 | +0.09 [+0.05, +0.10] | +0.04 [+0.00, +0.07] | 0.801 | 2/3 | 2.9 [2.5, 3.2] | 15.4 | 5.0 | 16.7 | matters; Top-1 as good as best |  |
@@ -94,10 +94,10 @@ simulation. The simulator is **not validated** against an experiment.
 
 | state | regime | ranking | n | rho [95 %] | tau [95 %] | p | Top-3 | regret [95 %] | spread | delta | gain over water | outcome | note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| assam | 0 | canonical | 13 | +0.10 [+0.10, +0.17] | +0.08 [+0.08, +0.13] | 0.738 | 3/3 | 8.0 [7.6, 8.5] | 13.6 | 8.0 | 22.5 | matters; Top-1 loses energy |  |
-| assam | 1 | canonical | 13 | -0.01 [-0.01, +0.06] | +0.01 [+0.01, +0.06] | 0.967 | 3/3 | 6.6 [6.3, 6.9] | 12.8 | 7.7 | 21.1 | matters; Top-1 as good as best |  |
-| assam | 2 | canonical | 10 | +0.11 [+0.11, +0.16] | +0.04 [+0.04, +0.09] | 0.767 | 3/3 | 7.2 [6.9, 7.6] | 10.4 | 6.8 | 19.5 | matters; Top-1 loses energy |  |
-| assam | 3 | canonical | 13 | +0.10 [+0.10, +0.10] | +0.08 [+0.08, +0.08] | 0.737 | 3/3 | 6.7 [6.4, 7.1] | 11.5 | 7.1 | 18.2 | matters; Top-1 as good as best |  |
+| assam | 0 | canonical | 13 | -0.14 [-0.14, -0.08] | -0.12 [-0.12, -0.06] | 0.652 | 2/3 | 7.1 [6.7, 7.5] | 13.6 | 8.0 | 22.5 | matters; Top-1 as good as best |  |
+| assam | 1 | canonical | 13 | -0.13 [-0.13, -0.07] | -0.09 [-0.09, -0.04] | 0.679 | 2/3 | 6.6 [6.3, 6.9] | 12.8 | 7.7 | 21.1 | matters; Top-1 as good as best |  |
+| assam | 2 | canonical | 10 | -0.05 [-0.05, -0.04] | -0.18 [-0.18, -0.13] | 0.899 | 3/3 | 7.2 [6.9, 7.6] | 10.4 | 6.8 | 19.5 | matters; Top-1 loses energy |  |
+| assam | 3 | canonical | 13 | -0.14 [-0.14, -0.14] | -0.12 [-0.12, -0.12] | 0.653 | 2/3 | 6.2 [5.9, 6.5] | 11.5 | 7.1 | 18.2 | matters; Top-1 as good as best |  |
 | rajasthan | 0 | canonical | 4 | +1.00 [+1.00, +1.00] | +1.00 [+1.00, +1.00] | n/m | 3/3 | 0.0 [0.0, 0.0] | 9.5 | 5.0 | 18.7 | matters; Top-1 as good as best | too small to interpret |
 | rajasthan | 1 | canonical | 8 | -0.78 [-0.78, -0.78] | -0.62 [-0.62, -0.62] | 0.029 | 0/3 | 12.6 [11.8, 13.3] | 16.5 | 5.0 | 20.5 | matters; Top-1 loses energy |  |
 | rajasthan | 2 | canonical | 11 | +0.14 [+0.09, +0.15] | +0.07 [+0.04, +0.11] | 0.685 | 2/3 | 2.9 [2.6, 3.1] | 16.4 | 5.0 | 18.1 | matters; Top-1 as good as best |  |
@@ -116,10 +116,10 @@ simulation. The simulator is **not validated** against an experiment.
 
 | state | regime | ranking | n | rho [95 %] | tau [95 %] | p | Top-3 | regret [95 %] | spread | delta | gain over water | outcome | note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| assam | 0 | canonical | 13 | +0.85 [+0.82, +0.87] | +0.67 [+0.64, +0.72] | 0.001 | 3/3 | 2.5 [2.3, 2.8] | 13.7 | 9.9 | 17.9 | matters; Top-1 as good as best |  |
-| assam | 1 | canonical | 13 | +0.79 [+0.74, +0.81] | +0.61 [+0.55, +0.63] | 0.002 | 3/3 | 3.6 [3.4, 3.9] | 13.0 | 10.0 | 16.3 | matters; Top-1 as good as best |  |
-| assam | 2 | canonical | 10 | +0.80 [+0.80, +0.80] | +0.67 [+0.67, +0.67] | 0.008 | 3/3 | 2.3 [2.0, 2.5] | 13.0 | 9.8 | 16.5 | matters; Top-1 as good as best |  |
-| assam | 3 | canonical | 13 | +0.79 [+0.75, +0.81] | +0.59 [+0.54, +0.62] | 0.002 | 3/3 | 2.5 [2.2, 2.8] | 12.4 | 10.2 | 17.2 | matters; Top-1 as good as best |  |
+| assam | 0 | canonical | 13 | +0.61 [+0.60, +0.65] | +0.48 [+0.45, +0.53] | 0.028 | 3/3 | 3.5 [3.1, 3.8] | 13.7 | 9.9 | 17.9 | matters; Top-1 as good as best |  |
+| assam | 1 | canonical | 13 | +0.63 [+0.58, +0.66] | +0.48 [+0.43, +0.50] | 0.023 | 3/3 | 3.6 [3.4, 3.9] | 13.0 | 10.0 | 16.3 | matters; Top-1 as good as best |  |
+| assam | 2 | canonical | 10 | +0.56 [+0.56, +0.56] | +0.45 [+0.45, +0.45] | 0.097 | 3/3 | 2.3 [2.0, 2.5] | 13.0 | 9.8 | 16.5 | matters; Top-1 as good as best |  |
+| assam | 3 | canonical | 13 | +0.54 [+0.50, +0.57] | +0.40 [+0.35, +0.43] | 0.059 | 3/3 | 4.6 [4.0, 5.2] | 12.4 | 10.2 | 17.2 | matters; Top-1 as good as best |  |
 | rajasthan | 0 | canonical | 4 | +0.80 [+0.80, +0.80] | +0.67 [+0.67, +0.67] | n/m | 3/3 | 0.0 [0.0, 0.0] | 0.4 | 5.0 | 1.2 | choice does not matter | too small to interpret |
 | rajasthan | 1 | canonical | 8 | -0.90 [-0.90, -0.90] | -0.76 [-0.76, -0.76] | 0.005 | 3/3 | 3.5 [2.8, 4.2] | 4.1 | 5.0 | 1.0 | choice does not matter |  |
 | rajasthan | 2 | canonical | 11 | -0.16 [-0.17, +0.05] | -0.15 [-0.18, +0.00] | 0.626 | 3/3 | 0.1 [0.0, 0.4] | 3.1 | 5.0 | 0.4 | choice does not matter |  |
@@ -138,32 +138,32 @@ simulation. The simulator is **not validated** against an experiment.
 
 | state | design | method | rho | regret_kWh |
 |---|---|---|---|---|
-| assam | a | consensus | 0.73 | 21.72 |
-| assam | a | gra | 0.11 | 29.14 |
+| assam | a | consensus | 0.57 | 6.96 |
+| assam | a | gra | 0.56 | 29.14 |
 | assam | a | latent_only | 0.6 | 35.17 |
 | assam | a | promethee | 0.5 | 37.12 |
 | assam | a | random |  | 30.32 |
 | assam | a | tm_only | 0.48 | 0.0 |
 | assam | a | topsis | 0.33 | 40.56 |
 | assam | a | vikor | 0.62 | 29.31 |
-| assam | b | consensus | 0.3 | 7.21 |
-| assam | b | gra | 0.45 | 5.3 |
+| assam | b | consensus | 0.08 | 5.95 |
+| assam | b | gra | 0.17 | 5.3 |
 | assam | b | latent_only | 0.9 | 4.23 |
 | assam | b | promethee | 0.26 | 6.74 |
 | assam | b | random |  | 7.13 |
 | assam | b | tm_only | -0.05 | 5.33 |
 | assam | b | topsis | -0.09 | 11.99 |
 | assam | b | vikor | 0.12 | 7.91 |
-| assam | c1 | consensus | 0.08 | 7.14 |
-| assam | c1 | gra | 0.57 | 4.47 |
+| assam | c1 | consensus | -0.11 | 6.76 |
+| assam | c1 | gra | 0.04 | 4.47 |
 | assam | c1 | latent_only | 0.92 | 2.6 |
 | assam | c1 | promethee | 0.15 | 5.18 |
 | assam | c1 | random |  | 6.37 |
 | assam | c1 | tm_only | -0.33 | 6.6 |
 | assam | c1 | topsis | -0.36 | 11.27 |
 | assam | c1 | vikor | -0.04 | 7.37 |
-| assam | c2 | consensus | 0.81 | 2.73 |
-| assam | c2 | gra | 0.01 | 5.39 |
+| assam | c2 | consensus | 0.59 | 3.49 |
+| assam | c2 | gra | 0.47 | 5.39 |
 | assam | c2 | latent_only | 0.28 | 9.88 |
 | assam | c2 | promethee | 0.41 | 7.68 |
 | assam | c2 | random |  | 5.47 |

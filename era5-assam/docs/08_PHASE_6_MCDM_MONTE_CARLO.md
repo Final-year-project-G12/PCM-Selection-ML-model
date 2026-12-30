@@ -29,18 +29,21 @@
 ## Results
 | Cluster | Survivors | Consensus Top-3 | MC Top-3 % (of the three) | Kendall's W | Borda / Copeland agree on Top-3 |
 |---|---|---|---|---|---|
-| 0 | 13 | savE OM46, savE OM49, n-Tricosane | 62.5 / 20.9 / 16.5 | 0.303 | no |
+| 0 | 13 | savE OM49, savE OM46, RT50 | 27.5 / 65.6 / 77.8 | 0.659 | yes |
+| 1 | 13 | savE OM49, savE OM46, Paraffin/EG | 36.3 / 60.7 / 68.2 | 0.685 | no (Copeland ties RT50 at #3) |
+| 2 | 10 | savE OM46, savE OM49, n-Tricosane | 86.8 / 58.0 / 45.0 | 0.658 | yes |
+| 3 | 13 | savE OM49, savE OM46, RT50 | 26.4 / 65.3 / 77.3 | 0.661 | yes |
 | 1 | 13 | savE OM49, savE OM46, n-Tricosane | 27.4 / 59.9 / 17.9 | 0.319 | no |
 | 2 | 10 | savE OM46, savE OM49, n-Tricosane | 83.6 / 45.7 / 38.8 | 0.212 | yes |
 | 3 | 13 | savE OM46, savE OM49, n-Tricosane | 62.7 / 21.1 / 17.0 | 0.299 | no |
 
 - **Most Monte-Carlo-robust candidate overall:**
-  - RT50 in C0, C1 and C3 (72–74 % Top-3), although it is consensus #4;
-  - OM46 in C2 (84 %), where RT50 is not feasible.
-- **The methods agree weakly.** W < 0.6 in all clusters ("ambiguous" by the plan threshold), so the Top-3 should be read as a set, not an order. The canonical GRA step lacks a normalisation step (`gra()` in `08_mcdm_ranking.py`). In the audit copy with it fixed, the design (a) Top-1 is savE OM49 in C0, C1 and C3 and savE OM46 in C2; the canonical files are unchanged.
+  - RT50 in C0, C1 and C3 (77–78 % Top-3); it is consensus #3 in C0 and C3 and #4 in C1;
+  - OM46 in C2 (87 %), where RT50 is not feasible.
+- **The methods agree moderately.** W is 0.66–0.69, above the plan's 0.6 "ambiguous" threshold. GRA now includes column normalisation (`gra()` in `08_mcdm_ranking.py`, corrected 2026-12-30), and all Assam results here were rerun with it. Rajasthan and Tamil Nadu have not been corrected.
 - **Entropy weighting is load-bearing.**
   - Melting-point fitness gets 51–55 % of the entropy weight (flagged above the 40 % threshold).
-  - With literature-prior weights only (λ = 0), the Top-3 becomes RT45HC, n-Docosane and savE OM49.
+  - With literature-prior weights only (λ = 0), the Top-3 is savE OM49, savE OM46 and n-Docosane in C0, C1 and C3, and savE OM49, n-Docosane and RT45HC in C2.
   - The λ = 0.5 shortlist depends on that choice; report both.
 
 **Outputs:** `mcdm_full_rankings.csv`, `mcdm_topk_by_cluster.csv`, `monte_carlo_stability.csv`, `mcdm_method_agreement.csv`.

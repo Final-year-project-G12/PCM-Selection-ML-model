@@ -27,7 +27,7 @@ HASHES = {  # PREREGISTRATION.md section 2
     "era5-tamilnadu/data/processed/pcm/mcdm_full_rankings.csv": "8373108b41ab5fae",
     "era5-tamilnadu/data/processed/pcm/no_thermal_margin/mcdm_full_rankings.csv": "da9c791e3db447e8",
     "era5-uttarakhand/data/processed/pcm/mcdm_full_scores_by_cluster.csv": "3ff7b22de7c9bf14",
-    "era5-assam/data/processed/mcdm_full_rankings.csv": "0e3c73e56da4b899",
+    "era5-assam/data/processed/mcdm_full_rankings.csv": "496dcb145cb075b7",  # GRA corrected 2026-12-30 (was 0e3c73e56da4b899)
     "PCM_data/data/PCM_Properties_cleaned_mice_pmm_detailed.csv": "5d3cd0dedb613d91",
 }
 VARIANTS = {
