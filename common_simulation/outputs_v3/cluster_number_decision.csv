@@ -1,0 +1,5 @@
+state,n_points,n_features,current_k,rule_k,ari_refit_vs_saved_labels,bic_min_k,aic_min_k,icl_min_k,constant_features
+rajasthan,320,35,3,3,1.0,12,12,12,Tm_target_C
+tamilnadu,133,35,3,3,1.0,12,12,12,Tm_target_C
+uttarakhand,45,24,4,4,1.0,12,12,12,n_days_used;Tm_target_C
+assam,80,35,4,4,1.0,12,12,12,Tm_target_C

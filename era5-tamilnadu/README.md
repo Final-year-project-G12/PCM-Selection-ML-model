@@ -1,3 +1,13 @@
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** The status figures below are outdated. Current: ρ = -0.333 / +0.103 / +0.024 (mean -0.069), 9/26 in the 54-84% band, Köppen ARI 0.067 / NMI 0.150, CrodaTherm 60 at 81/79/66%. The current cross-check is `common_simulation/outputs_v2/` (simulator not validated): canonical Tamil Nadu ranking ρ = -0.61 to -0.76, ranking without `thermal_margin` +0.96 to +0.99 (post hoc). The canonical ranking stays primary.
+
 # ERA5 Tamil Nadu Pipeline (population-weighted points, sun-event-aligned, 10-year)
 
 Same method as the Rajasthan pipeline, applied to Tamil Nadu, so both

@@ -1,5 +1,13 @@
 # What 02b / 03 / 04 / 04b / 04c / 05 Actually Do — Tamil Nadu, Objective 1
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - Avargani et al. (2021) is a CFD study of daytime operation. Where this file calls its 60 °C figure validated or tested, that is wrong.
+<!-- /o1-review -->
+
 Scope for this document: **Tamil Nadu only.** No other state's data exists
 yet, so nothing here clusters or compares across states. Where the
 original 4-state plan (v3.0) called for something state-spanning, that
@@ -164,7 +172,7 @@ agreement" in your methodology if you want to.
   wind x (Ta-Tsoil), CCI x (1-SAI)) — now computed on the canonical
   (true-where-available) columns.
 - **PCA on the correlated block only** (Ta_mean, Ta_p95, Ta_p05, HDD18,
-  CDD24, RH_mean, elev_proxy) — retained to 95% variance.
+  CDD24, T_sunrise_mean, T_noon_mean, elevation_m) — retained to 95% variance.
 - **Clustering matrix** explicitly excludes lat/lon (never cluster on
   geography — it would guarantee the "result" is just a map of Tamil
   Nadu's shape), the raw PCA_BLOCK columns (redundant with PC1..PCn), and

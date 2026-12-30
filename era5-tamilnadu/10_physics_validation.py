@@ -1,3 +1,5 @@
+# SUPERSEDED (2026-12-23): legacy rank check, kept for history. Do not quote its rho values.
+# Current check: common_simulation/run_v2.py (plan: common_simulation/PREREGISTRATION.md).
 """
 10_physics_validation.py
 ============================

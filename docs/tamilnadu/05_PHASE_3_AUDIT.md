@@ -1,5 +1,13 @@
 # 05 — Phase 3 Audit: Climate Signature Construction
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - Avargani et al. (2021) is a CFD study of daytime operation. Where this file calls its 60 °C figure validated or tested, that is wrong.
+<!-- /o1-review -->
+
 Scripts: `signature_lib.py`, `04b_climate_signature.py`.
 
 **Unified with Rajasthan (2026-09-08).** Tamil Nadu's Phase 3 is now a
@@ -49,8 +57,8 @@ Collapse each point's 10-year hourly and daily weather data into a single, physi
 - `int_CCI_x_1minusSAI` = `CCI × (1 − SAI)` — combined autonomy requirement.
 
 ### 4. Derived Targets & Sizing Methodology
-- **Melting Point Target**: $T_{m,\text{target}} = T_{\text{delivery}} + \Delta T_{\text{approach}} = 50.0 + 7.0 = 57.0^\circ\text{C}$, constant across all 133 points. `T_DELIVERY_C` / `DT_APPROACH_C` / `TM_TARGET_C` are imported from the shared `pcm_shared_config.py` (via `config.py`), not hardcoded per state.
-- **`Tm_target_capped_C`**: worst-MONTH clearness cap (lowest of the 12 calendar-month mean `kt_daily` values), Hottel–Whillier-style linear collapse toward `Ta_mean` (Durin et al. 2018 worst-month sizing basis). Completed-run range **48.4–54.0 °C** (all 133 points capped below the 57 °C base target). The old single-day `kt_p05` value is retained as `Tm_target_capped_C_p05day` for audit only; nothing downstream reads it.
+- **Melting Point Target**: $T_{m,\text{target}} = T_{\text{delivery}} + \Delta T_{\text{approach}} = 60.0 + 7.0 = 67.0^\circ\text{C}$, constant across all 133 points. `T_DELIVERY_C` / `DT_APPROACH_C` / `TM_TARGET_C` are imported from the shared `pcm_shared_config.py` (via `config.py`), not hardcoded per state.
+- **`Tm_target_capped_C`**: worst-MONTH clearness cap (lowest of the 12 calendar-month mean `kt_daily` values), Hottel–Whillier-style linear collapse toward `Ta_mean` (Durin et al. 2018 worst-month sizing basis). Completed-run range **55.95–62.88 °C** (all 133 points capped below the 67 °C base target). The old single-day `kt_p05` value is retained as `Tm_target_capped_C_p05day` for audit only; nothing downstream reads it.
 - **Latent Heat Target ($L_{\text{required}}$)**:
   $$L_{\text{required}} = \frac{\text{SHARE\_PCM} \times m_{\text{water}} \times c_{p,\text{water}} \times \Delta T}{m_{\text{PCM\_assumed}}}$$
   - $m_{\text{water}} = 300\text{ kg}$ (Avargani et al. 2021's 300 L @ 60±2°C over 7 h — a TOTAL volume over the window, not a rate).
@@ -68,7 +76,7 @@ Collapse each point's 10-year hourly and daily weather data into a single, physi
 
 ## Outputs
 
-`data/processed/signatures/climate_signature_tamilnadu.csv` — **133 rows × 88 columns** (single `processed/`; the former doubled `data/processed/processed/signatures/` path is fixed). Column schema byte-for-byte name/order/dtype-identical to `climate_signature_rajasthan.csv` (320 rows × 88 columns). Plus QC HTML in `outputs/` (`signature_correlation_heatmap.html`, `signature_distributions.html`, `signature_point_map.html`).
+`data/processed/signatures/climate_signature_tamilnadu.csv` — **133 rows × 88 columns** (single `processed/`; the former doubled `data/processed/processed/signatures/` path is fixed). Column schema byte-for-byte name/order/dtype-identical to `climate_signature_rajasthan.csv` (320 rows × 88 columns). Plus QC HTML in `data/plots/signatures/` (`signature_correlation_heatmap.html`, `signature_distributions.html`, `signature_point_map.html`).
 
 Correlation `|r| > 0.9` flags on the final feature set: **16 pairs** for Tamil Nadu (vs. 37 for Rajasthan) — all in the same families (daylength_mean↔amplitude r=1.0, SAI↔kt_daily_mean r≈1.0, each interaction term vs. its dominant factor, L_required↔PC1). Printed only, not auto-acted-upon.
 

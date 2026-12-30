@@ -61,7 +61,9 @@ YEARS = [str(y) for y in range(2016, 2026)]
 KT_CLOUDY_THRESHOLD = 0.35          # same threshold 04b uses for CCI/cloudy_frac
 MIN_HOURS_PER_DAY = 20              # else the day is dropped, not averaged short
 
-OUT_DAILY = PROCESSED_DIR / "daily_aggregates_assam.csv"
+# era5-assam: written as *_src.csv; 00_adapt_daily_to_rajasthan_format.py converts it
+# to the Rajasthan-format daily_aggregates_assam.csv read by Phase 2-3.
+OUT_DAILY = PROCESSED_DIR / "daily_aggregates_assam_src.csv"
 OUT_TIER2 = PROCESSED_DIR / "tier2_signature_assam.csv"
 
 

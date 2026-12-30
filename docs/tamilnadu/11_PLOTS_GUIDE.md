@@ -1,5 +1,12 @@
 # 11 — Plot Guide: Tamil Nadu Pipeline
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 This guide documents what the plotting scripts show, what each result can be used to infer, and where the generated files are written. Paths are relative to the `era5-tamilnadu/` pipeline folder (run scripts from there; `config.py` anchors all output paths). The plots are diagnostic or explanatory unless stated otherwise; a plot does not by itself prove causality or model accuracy.
 
 ## How To Run
@@ -13,7 +20,7 @@ python 04_preprocess_tamilnadu.py
 python 04c_postprocess_plots.py
 python 04c_interactive_postprocess_qc.py
 python 04b_climate_signature.py
-python 04d_signature_interactive.py
+# 04d_signature_interactive.py no longer exists; 04b writes the signature HTML plots
 python 05_cluster_tamilnadu.py
 python 05b_cluster_interactive.py
 python 05d_plots_comprehensive.py
@@ -82,7 +89,7 @@ Location: `data/processed/signatures/`
 | `signature_distributions.png` | Distributions of signature variables such as temperature, GHI, cloudiness, and humidity indices. | Skew, outliers, and the range of climate conditions passed into regime discovery. |
 | `point_signature_map.png` | Spatial maps of mean GHI and monsoon-related signature indices. | Geographic gradients in solar resource and monsoon behavior that may explain different climate regimes. |
 
-Interactive equivalents are written directly by `04b_climate_signature.py` to `outputs/`: `signature_correlation_heatmap.html`, `signature_distributions.html`, `signature_point_map.html`. (The old `data/plots/signatures/interactive/{A_signature_layers,B_correlation,C_distributions,D_scatter_matrix}.html` path was dead output from `04d_signature_interactive.py`, deleted 2026-09-08 — `04b` never wrote there itself; that stale directory was removed 2026-09-16.)
+Interactive equivalents are written directly by `04b_climate_signature.py` to `data/plots/signatures/`: `signature_correlation_heatmap.html`, `signature_distributions.html`, `signature_point_map.html`. (The old `data/plots/signatures/interactive/{A_signature_layers,B_correlation,C_distributions,D_scatter_matrix}.html` path was dead output from `04d_signature_interactive.py`, deleted 2026-09-08 — `04b` never wrote there itself; that stale directory was removed 2026-09-16.)
 
 The signature stage also derives `Tm_target` and `L_required`. Current sizing uses a 300 L/day draw and `SHARE_PCM=0.5`; the generated `L_required` values are run-specific and should be read from the signature or feasibility CSV rather than inferred from a plot.
 
@@ -96,7 +103,7 @@ Location: `data/processed/clustering/`
 |---|---|---|
 | `cluster_map.png` | GMM cluster labels mapped to the population-weighted points. | The geographic arrangement and spatial continuity of the climate regimes used for PCM recommendations. | 
 
-The non-plot files `bic_selection_tamilnadu.csv` and `kmeans_comparison_tamilnadu.csv` support the choice of `K=5`; they are evidence for model selection, not visualizations.
+The non-plot files `bic_selection_tamilnadu.csv` and `kmeans_comparison_tamilnadu.csv` support the choice of `K=3`; they are evidence for model selection, not visualizations.
 
 Interactive cluster outputs from `05b_cluster_interactive.py` are in `data/plots/clustering/interactive/`:
 
@@ -105,7 +112,7 @@ Interactive cluster outputs from `05b_cluster_interactive.py` are in `data/plots
 | `A_cluster_map.html` | Hard labels and soft GMM membership probabilities. | Boundary uncertainty and points that do not belong strongly to one regime. |
 | `B_cluster_profiles.html` | Population-weighted climate properties by cluster. | The physical climate differences behind each cluster label. |
 | `C_population_share.html` | Population share assigned to each cluster. | The demand relevance of each regime, not just its geographic area. |
-| `D_k_selection.html` | BIC and silhouette values over candidate cluster counts. | Whether K=5 is supported by the selected model diagnostics. |
+| `D_k_selection.html` | BIC and silhouette values over candidate cluster counts. | Whether K=3 is supported by the selected model diagnostics. |
 
 `05c_explore_interactive.py` is a Streamlit explorer rather than a batch plot generator. It displays raw/processed time series and a property-colored map and caches the map as `data/plots/interactive_explorer/location_map.html`.
 

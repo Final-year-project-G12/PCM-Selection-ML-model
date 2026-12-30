@@ -1,6 +1,17 @@
 # CLIMATE-ADAPTIVE INTELLIGENT CONTROL AND OPTIMIZATION OF PCM THERMAL STORAGE FOR SOLAR WATER HEATING
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Rajasthan:** K = 3 stands under one common rule (spatial-block ARI 0.62). 1 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 2 of 3 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - Avargani et al. (2021) is a CFD study of daytime operation. Where this file calls its 60 °C figure validated or tested, that is wrong.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
 Consolidated Research, Methodology, Audit, and Literature Archive
+
+> **Superseded (2026-12-24):** this archive is an older compilation and is not a copy of the current `docs/rajasthan/` files. Current Phase 5/6 values: calibrated κ = 0.0/0.5/0.3 with 4/8/11 survivors; 5,000 Monte Carlo draws; Tm fitness σ = 4 K below / 2 K above `Tm_target_capped_C`; Top-1 savE OM55 / PureTemp 60 / Palmitic-stearic/EG; Kendall's W 1.000/0.768/0.417. `L_required` is 438/427/443 kJ/kg. Legacy Borda-vs-simulation rho is -0.200 / -0.168 / +0.569. Section 15's statement that quantile-mapped GHI is used matches the code (`04_preprocess_rajasthan.py`); the Phase 2 audit text saying it is never persisted does not. See `docs/rajasthan/00_MASTER_OVERVIEW.md`, "Corrections applied 2026-11-10", and the CSVs in `era5-rajasthan/data/processed/`. The current ranking cross-check is `common_simulation/run_v2.py` (`outputs_v2/RESULTS.md`); the simulator is not validated against experiment.
 
 Objective 1 — Climate-Region-Aware PCM Recommendation Framework
 Group 12 · B.Tech Computer Science & Engineering

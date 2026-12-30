@@ -1,5 +1,14 @@
 # 06 — Phase 4 Audit: Climate Regime Clustering
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Rajasthan:** K = 3 stands under one common rule (spatial-block ARI 0.62). 1 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 2 of 3 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** current values are bootstrap ARI 0.8077 at k=3 (silhouette 0.289), Köppen ARI 0.2787 / NMI 0.3817, and cluster HDD18 about 110 / 162 / 215 (the 1100 / 2237 figures predate the HDD fix). Cluster sizes are 109 / 83 / 128 points.
+
 Scripts: `cluster_lib.py`, `05_cluster_rajasthan.py`, `05a_level_b_regime_shift_rajasthan.py`,
 `11_seasonal_pcm_sensitivity.py`; `05b_cluster_interactive.py`, `05c_explore_interactive.py`,
 `05d_plots_comprehensive.py` (visualization / interactive — audit stubs at the end of this file).

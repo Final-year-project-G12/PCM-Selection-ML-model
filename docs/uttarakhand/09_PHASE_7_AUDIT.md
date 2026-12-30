@@ -1,5 +1,16 @@
 # 09 — Phase 7 Audit: Physics-Based Validation
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-23):** Spearman rho, solar-fraction and benchmark-band figures from `10_physics_validation.py` are a legacy rank check. Current cross-check: `common_simulation/outputs_v2/RESULTS.md` (simulator unvalidated).
+>
+> The parameter table below is also the old sizing. The code uses 300 kg tank water, 5.0 m² collector, 0.1705 m³ PCM, 17.05 m² PCM area and 2×150 kg draws (300 L/day).
+
 **Script**: `10_physics_validation.py`
 
 **Status**: **COMPLETE.** Fully implemented, executed, and verified end-to-end against 10-year daily weather data across all 4 Uttarakhand climate regimes (K = 4 run, 2026-10).

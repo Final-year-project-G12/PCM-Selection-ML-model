@@ -27,13 +27,17 @@ EVENT_ORDER = ["sunrise", "noon", "sunset"]
 # Matches 02_combine_rajasthan.py's SEASON_MAP exactly — used here only to
 # derive a "season" column on dataframes that don't already carry one
 # (suntimes.csv has no season column; climate_*_points.csv already does).
+# O1-v2 (Assam): IMD seasons, identical to 02_combine_assam.py's SEASON_MAP that
+# labelled climate_assam_points.csv. The Rajasthan map (Winter/Summer/Monsoon/
+# Retreat, Jun-Aug monsoon) silently dropped Assam's Pre-/Post-Monsoon rows and
+# put September in a different season than the data's own column.
 SEASON_MAP = {
     12: "Winter", 1: "Winter", 2: "Winter",
-    3: "Summer", 4: "Summer", 5: "Summer",
-    6: "Monsoon", 7: "Monsoon", 8: "Monsoon",
-    9: "Retreat", 10: "Retreat", 11: "Retreat",
+    3: "Pre-Monsoon", 4: "Pre-Monsoon", 5: "Pre-Monsoon",
+    6: "Monsoon", 7: "Monsoon", 8: "Monsoon", 9: "Monsoon",
+    10: "Post-Monsoon", 11: "Post-Monsoon",
 }
-SEASON_ORDER = ["Winter", "Summer", "Monsoon", "Retreat"]
+SEASON_ORDER = ["Winter", "Pre-Monsoon", "Monsoon", "Post-Monsoon"]
 
 
 def attach_season(df, date_col="date"):

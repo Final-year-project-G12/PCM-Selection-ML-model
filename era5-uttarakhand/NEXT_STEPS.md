@@ -1,5 +1,15 @@
 # Objective 1 — Sprint Plan (Uttarakhand Only)
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** dated sprint tracker. Since then: 4 recommendation cards (not 5); the seasonal check shows 0/16 flips (not 8/20); the Phase 7 rank check is replaced by `common_simulation/outputs_v2/RESULTS.md`.
+
 Scope decision for this sprint: **finish Objective 1 on Uttarakhand alone.**
 Cross-state clustering (the original 4-state plan v3.0 design) is real
 future work, already documented and state-parameterised, but it is not

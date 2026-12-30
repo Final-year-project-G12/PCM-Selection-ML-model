@@ -1,3 +1,12 @@
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** Data on disk (2026-10-25) differs from parts of this audit: bootstrap ARI at k=3 is 0.655; Level B is k=4, 120/133 points (90.2%) shift, season ARI 0.501, NMI 0.602; the Köppen raster is present and validation ran (ARI 0.067, NMI 0.150).
+
 # 06 — Phase 4 Audit: Climate Regime Clustering
 
 Scripts: `cluster_lib.py`, `05_cluster_tamilnadu.py`, `05a_level_b_regime_shift_tamilnadu.py`, `05b_cluster_interactive.py`, `11_seasonal_pcm_sensitivity.py`.

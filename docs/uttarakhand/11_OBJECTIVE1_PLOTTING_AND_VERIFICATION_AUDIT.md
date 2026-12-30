@@ -1,5 +1,12 @@
 # 11 — Objective 1 Plotting & Verification-Suite Audit
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 **Scripts**: `03_plots_raw.py`, `03b_interactive_raw_qa.py`, `04c_postprocess_plots.py`,
 `04c_interactive_postprocess_qc.py`, `04d_signature_interactive.py`, `05b_cluster_interactive.py`,
 `05c_explore_interactive.py`, `05d_plots_comprehensive.py`, `generate_objective1_plots.py`,
@@ -97,7 +104,7 @@ Outputs to `data/plots/objective1/`. Reads the Phase 2–6 CSVs directly (not vi
 | 06 | `06_pcm_feasibility_scatter_and_survivors.png`, `06a_pcm_feasibility_scatter.png`, `06b_pcm_survivors_per_cluster.png` | same | **RESOLVED** — same fix applies |
 | 07 | `07_bump_chart_ranks.*` | `mcdm_topk`/`mcdm_full_scores` | **Yes** — now four-method (TOPSIS/GRA/PROMETHEE/VIKOR) + consensus rank per cluster; source of the per-method ranks in `08_PHASE_6_AUDIT.md` |
 | 08 | `08_method_rank_correlation_heatmap.*` | `mcdm_topk` | Yes, **but pooled across all clusters** — see the caveat below |
-| 09 | `09_monte_carlo_top3_probability.*` | `monte_carlo_stability.csv` | **RESOLVED — now produced.** `09b_monte_carlo_stability.py` exists and is run (5,000 draws/cluster); this plot is populated |
+| 09 | `09_monte_carlo_top3_probability.*` | `monte_carlo_stability.csv` | **RESOLVED — now produced.** `09b_monte_carlo_stability.py` exists and is run (2,000 draws/cluster); this plot is populated |
 | 10 | `10_rank_reversal_violin_bar.png`, `_interactive.html` | `mcdm_topk` | Yes — rank spread across methods |
 | 11 | `11_agreement_plot.*` | `physics_validation_results.csv` | **RESOLVED — no longer misleading.** Phase 7 now exists and is run; the current code has an explicit in-code "BUG FIX" comment confirming it was found and fixed independently that ranking by `hours_target_met_per_year` didn't reproduce the real Spearman rho, and switched to `annual_solar_fraction`, which does |
 | 12 | `12_tank_temperature_melt_fraction.*` | **hard-coded sinusoids** | **Still not data** — confirmed still true by reading the current code; this plot remains an illustrative schematic, not real `10_physics_validation.py` output, even though that script now exists and has real results elsewhere |

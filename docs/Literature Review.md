@@ -1,5 +1,18 @@
 # Literature Review for "Climate-Adaptive Intelligent Control and Optimization of PCM Thermal Storage for Solar Water Heating"
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Rajasthan:** K = 3 stands under one common rule (spatial-block ARI 0.62). 1 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 2 of 3 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - **Assam:** K = 4 stands under one common rule (spatial-block ARI 0.49). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** the project-state remarks here (negative Spearman ρ blamed on supercooling dominating the weights, the tank model used to judge it, the 55-row database, Assam/Objective 2 advice) reflect an earlier stage. The supercooling entropy weight is now capped and the current cross-check is `common_simulation/outputs_v2/RESULTS.md`. External citations marked here were not all checked against local PDFs.
+
 ## TL;DR
 - **Objective 1 is publishable but needs three upgrades to be defensible:** (i) add at least one *supervised* or *hybrid ML* layer so the "AI-enabled" label survives reviewer scrutiny (pure GMM + MCDM is increasingly classified as "MCDM," not "intelligent selection," in 2022–2026 material-selection literature); (ii) close the six self-identified data/method gaps with the standard references below (Kusuda–Achenbach for T_mains, clear-sky-constrained quantile mapping for GHI persistence, Kenisarin & Mahkamov for salt hydrates, Saaty's CR ≤ 0.10 for AHP, enthalpy-method supercooling/hysteresis in the validator); and (iii) reframe the physics-validation disagreement (negative Spearman ρ) as a *finding* — the MCDM ranking is dominated by supercooling, which the validator does not model, so the two cannot agree until supercooling is added to the tank model.
 - **The full pipeline architecture (unsupervised climate clustering → PCM ranking → physics-based simulation validation) appears genuinely novel for solar water heating** — no single published study combines all three; the closest works each combine only two, which grounds a legitimate novelty claim.

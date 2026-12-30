@@ -1,0 +1,13 @@
+test,value,limit,passed
+"energy balance with draws, losses, cooling (residual/collector energy)",3.327028431107839e-13,1e-06,True
+plateau melting: water temperature vs analytic solution [K],0.012516952378383905,0.1,True
+plateau melting: PCM temperature minus Tm [K],0.0,0.01,True
+plateau freezing: water temperature vs analytic solution [K],0.012516952378387458,0.1,True
+plateau freezing: PCM temperature minus Tm [K],0.0,0.01,True
+latent heat returned on full freeze (relative error),1.1102230246251565e-15,0.001,True
+conductivity to infinity: h*A / (film+wall limit),0.9999999989358332,1.0,True
+"energy balance, every real-weather run (max relative residual)",1.7242987186190522e-13,1e-06,True
+time step 60 s vs 30 s: max relative change in annual E_aux,0.002600309016448114,0.005,True
+time step 60 s vs 15 s: max relative change in annual E_aux,0.003908268964138561,0.005,True
+PCM mass to 0 equals water tank [kWh/yr],8.947271108627319e-07,0.1,True
+"published experiment (RMSE <= 3 K, stored energy <= 10 %)",,,False

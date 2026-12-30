@@ -1,5 +1,12 @@
 # Cluster 0 Bump Chart — Explained
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 This is a candidate-by-candidate walkthrough of `data/plots/objective1/07_bump_chart_ranks_cluster_0.png` (and its interactive `.html` twin), tying every zigzag on the chart back to the actual criterion values and the actual formula each MCDM method uses. Read `PHASE_6_MCDM_RANKING_EXPLAINED.md` first for the general method/weighting background — this file assumes it.
 
 **Cluster 0** (K = 4 run) — warm plains, 10 points, ~320 m mean elevation, `Tm_target = 57.0°C`, 29 feasibility survivors, Kendall's W = 0.796 (fairly strong four-method agreement, but with real, explainable exceptions below).
@@ -23,7 +30,7 @@ The underlying criterion values driving all of this (raw units, plus the derived
 | PCM | Tm (°C) | f_Tm | Latent heat (kJ/kg) | ρH (MJ/m³) | TC (W/mK) | Cycles confidence | TOPSIS score | GRA grade | VIKOR Q |
 |---|---|---|---|---|---|---|---|---|---|
 | PureTemp 58 | 58.0 | **0.969** | 225 | 200.3 | 0.200 | 0.972 | **0.653** (#1) | 0.657 | **0.063** (#1, lowest=best) |
-| n-Octacosane (C28) | 61.6 | **0.516** | **253** (#1) | **230.2** (#1) | **0.267** (#1) | 0.969 | 0.592 | 0.690 | 0.139 |
+| n-Octacosane (C28) | 61.6 | **0.516** | **253** | **230.2** (#1) | **0.267** | 0.969 | 0.592 | 0.690 | 0.139 |
 | PlusICE A58 | 58.0 | 0.969 | 215 | 195.7 | 0.220 | 0.969 | 0.636 | 0.645 | 0.152 |
 | n-Hexacosane (C26) | 56.5 | **0.992** (#1) | 256 (#1 overall) | 197.1 | 0.238 | 0.953 | 0.595 | **0.726** (#1) | 0.434 |
 | RT57HC | 56.5 | 0.992 | 240 | 216.0 | 0.239 | 0.953 | 0.593 | 0.711 | 0.436 |
@@ -68,12 +75,11 @@ wins the Borda consensus because "1, 7, 4, 1" beats every competitor's combined 
 
 n-Octacosane's melting point (61.6°C) is 4.6°C above the 57°C target — by far the worst
 `f_Tm` (0.516) of the Top-10. On its own, that should sink it. But it's simultaneously the
-single best candidate in the entire cluster on **three separate criteria**: highest latent
-heat (253 kJ/kg), highest volumetric energy density (230.2 MJ/m³), and highest thermal
-conductivity (0.267 W/mK).
+strongest of the Top-5 on volumetric energy density (230.2 MJ/m³) and thermal conductivity (0.267 W/mK; RT64HC is higher
+among all survivors), with high latent heat (253 kJ/kg; n-Hexacosane's 256 is higher).
 
 - **GRA rank 3, PROMETHEE rank 2**: both methods are compensatory weighted-sum schemes over
-  the five criteria — three max-of-cluster criteria outweigh one badly-off criterion in a
+  the five criteria — three strong criteria outweigh one badly-off criterion in a
   linear/coefficient sum, especially since GRA's coefficient formula (see above) doesn't let
   even the worst gap collapse a candidate's grade to near-zero.
 - **TOPSIS rank 9**: TOPSIS's *squared* Euclidean distance to the ideal point punishes that
@@ -88,7 +94,7 @@ conductivity (0.267 W/mK).
 
 **Net effect on the chart:** n-Octacosane's line does the opposite of PureTemp 58's — it
 starts low (rank 9, its TOPSIS penalty for the off-target melting point), then climbs to
-rank 2–3 for GRA/PROMETHEE (its three best-in-cluster strengths compensating), and settles at
+rank 2–3 for GRA/PROMETHEE (its three strengths compensating), and settles at
 rank 4 for VIKOR (the regret penalty reasserting itself, but only partially). It still reaches
 consensus rank 2 because it's strong across enough methods to outweigh the one bad one.
 

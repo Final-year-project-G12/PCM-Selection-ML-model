@@ -1,5 +1,20 @@
 # 00 — Master Overview: ERA5 Uttarakhand Climate → PCM Selection Pipeline
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - Avargani et al. (2021) is a CFD study of daytime operation. Where this file calls its 60 °C figure validated or tested, that is wrong.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
+> **Note (2026-12-24):** the Avargani et al. (2021) "300 L at 60 °C" figure is a CFD result with water flowing from the collector during operation, not a tested overnight discharge. See `docs/IMPROVEMENTS_2026-12-24.md`.
+
+> **Fixed (2026-12-24):** `09b_monte_carlo_stability.py` added extra noise to `f_Tm`. It is fixed and re-run; Uttarakhand Monte Carlo figures quoted below from the old run are wrong. Use `era5-uttarakhand/data/processed/pcm/monte_carlo_stability.csv`: the nominal Top-1 is in the Top-3 in 24-29% of draws (regimes 0-2) and 23% (regime 3); RT57HC and n-Hexacosane (C26) are the most stable (56-58%).
+
+> **Superseded (2026-12-23):** Spearman rho, solar-fraction and benchmark-band figures from `10_physics_validation.py` are a legacy rank check. Current cross-check: `common_simulation/outputs_v2/RESULTS.md` (simulator unvalidated).
+
 ## Corrections applied 2026-11-10
 
 Source: `.claude/Objective_1_and_Objective_2_corrected_methodology_.docx`, each item checked against the file named. **Documentation and comments only:** no pipeline was re-run and no file under `data/`, `outputs/` or `results/` changed. (The later 2026-11 K = 4 merge did re-run the O1 pipeline; see the K section below.) Code edits were comments only (the delivery-basis notes in `04b_climate_signature.py`, `10_physics_validation.py`, `11_level_b_seasonal_analysis.py` and the K note in `05_cluster_uttarakhand.py`).
@@ -81,7 +96,7 @@ noon, sunset) rather than a uniform grid on fixed clock hours."
    cache** already on disk to build true daily integrals (`02b_build_daily_aggregates.py`,
    "Phase 2 Repair 1").
 4. Reduces 10 years × 3 sun-events/day per point into a **two-tier ~18-index climate signature**
-   (Tier 1 sun-event proxies + Tier 2 true daily integrals), plus 5 interaction terms and a PCA of
+   (Tier 1 sun-event proxies + Tier 2 true daily integrals), plus 4 interaction terms and a PCA of
    the correlated temperature/elevation block (`04b_climate_signature.py`).
 5. Clusters the 45 points into climate regimes with a **Gaussian Mixture Model, diagonal
    covariance, K = 4** (`05_cluster_uttarakhand.py`; re-chosen from 5 in 2026-10, and since 2026-12
@@ -259,7 +274,7 @@ scripts' own constants.
 | `feasibility_survivors_by_cluster.csv` | **220** (55 × 4, all rows kept with `passes_all` flag) | 1 row/cluster × PCM | `07` | observed (verify summary); survivor counts per cluster 29/29/29/30 |
 | `mcdm_topk_by_cluster.csv` | **12** (4 clusters × Top-3) | 1 row/cluster × PCM | `08` | observed (verify summary) |
 | `mcdm_full_scores_by_cluster.csv` | 117 (29 + 29 + 29 + 30) | 1 row/cluster × survivor | `08` | observed |
-| `recommendation_cards.md` | 5 cards | 1 card/cluster | `09` | exists on disk, regenerated against current results — output still not committed to the repo |
+| `recommendation_cards.md` | 4 cards | 1 card/cluster | `09` | exists on disk, regenerated against current results — output still not committed to the repo |
 
 ## Main algorithms
 

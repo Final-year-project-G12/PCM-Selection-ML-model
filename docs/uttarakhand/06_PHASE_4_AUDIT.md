@@ -1,5 +1,12 @@
 # 06 — Phase 4 Audit: Climate Regime Clustering
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 **Scripts**: `05_cluster_uttarakhand.py` (single-state, **run**),
 `05b_cluster_interactive.py` (explorer), `05_cluster_regions.py` (multi-state, **not run**)
 
@@ -96,7 +103,7 @@ Only the `_z` (standardised) columns from `04b` are used. `lat`/`lon` are absent
 There are **24** `_z` columns in the current `climate_signature_uttarakhand.csv` (git-ignored, read
 locally). From `04b`'s `DROP_FROM_CLUSTERING` logic they comprise: the non-PCA canonical indices (`GHI_mean`, `kt_mean`, `kt_std`, `SAI`, `CCI`,
 `cloudy_frac`, `DTR`, `GHI_daily_kWh`, `seasonality`, `HSI`, `wind_mean`, `monsoon_index`), the
-constant `Tm_target_C`, `L_required_kJ_per_kg`, the 5 interaction terms, and `PC1…PCn`.
+constant `Tm_target_C`, `L_required_kJ_per_kg`, the 4 interaction terms, and `PC1…PCn`.
 
 > **Note:** `Tm_target_C` is constant (57.0) across all 45 points, so `StandardScaler` emits a
 > zero-variance column. It contributes nothing to the clustering but is not excluded.

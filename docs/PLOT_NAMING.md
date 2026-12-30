@@ -1,5 +1,15 @@
 # Plot naming convention (all four states)
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Rajasthan:** K = 3 stands under one common rule (spatial-block ARI 0.62). 1 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 2 of 3 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - **Assam:** K = 4 stands under one common rule (spatial-block ARI 0.49). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 Every figure a script writes goes under `era5-<state>/data/plots/`, in the
 same category folder and with the same file name in every state. File names
 never carry the state name; the state folder already says which state it is.
@@ -16,14 +26,14 @@ get their folders from `config.py` (`PLOTS_DIR`, `QC_PLOTS_DIR`,
 
 | Folder | Files | Written by |
 |---|---|---|
-| `raw/` | `A_point_map`, `B_event_profile`, `C_era5_vs_power`, `D_missing_heatmap`, `E_seasonal_boxplots`, `F_yearly_trend` (.png) | `03_plots_raw.py` (Assam: B, C, E, F also overwritten by `generate_era5_nasa_comparison_plots.py` with the two-source versions) |
+| `raw/` | `A_point_map`, `B_event_profile`, `C_era5_vs_power`, `D_missing_heatmap`, `E_seasonal_boxplots`, `F_yearly_trend` (.png) | `03_plots_raw.py` |
 | `raw_interactive/` | same six names, .html | `03b_interactive_raw_qa.py` |
 | `qc/` | `qc_*.html` interactive QC checks: `qc_era5_power_scatter`, `qc_population_grid`, `qc_clean_*`, `qc_cluster_map`, `qc_k_selection_curve`, `qc_cluster_profile_bars`, `qc_cluster_population_share`, `qc_level_b_regime_shift_sankey`, `qc_montecarlo_inclusion`, `qc_calibration_check`, `qc_seasonal_pcm_flip_heatmap` | the core-chain script for that stage |
 | `preprocess/` | `correlation_heatmaps.png`, `savitzky_golay_diagnostic.png` | `04_preprocess_<state>.py` |
 | `post_preprocess/`, `post_preprocess_interactive/` | `A_missing_post` … `F_correlation_post` | `04c_postprocess_plots.py`, `04c_interactive_postprocess_qc.py` |
 | `signatures/` | `point_signature_map`, `signature_correlation_heatmap`, `signature_distributions` (.png; .html from `04b` in Rajasthan and Tamil Nadu) | `04b_climate_signature.py` (Uttarakhand .png), `PLOTSV2/phase3_climate_signature_rajasthan.py` (Rajasthan .png) |
 | `signatures/interactive/` | `A_signature_layers`, `B_correlation`, `C_distributions`, `D_scatter_matrix` | `04d_signature_interactive.py` |
-| `clustering/` | `cluster_map.png`; Assam also `k_selection_bic`, `k_selection_silhouette`, `k_selection_davies_bouldin`, `k_selection_calinski_harabasz`, `cluster_map.html`, `pca_projection.png` | `05_cluster_<state>.py`; Assam `generate_phase11_figures.py` |
+| `clustering/` | `cluster_map.png`; Assam also `k_selection_bic`, `k_selection_silhouette`, `k_selection_davies_bouldin`, `k_selection_calinski_harabasz`, `cluster_map.html`, `pca_projection.png` | `05_cluster_<state>.py` |
 | `clustering/interactive/` | `A_cluster_map`, `B_cluster_profiles`, `C_population_share`, `D_k_selection` | `05b_cluster_interactive.py` |
 | `interactive_explorer/` | `location_map.html` | `05c_explore_interactive.py` (Streamlit) |
 | `comprehensive/` | `maps/A0–A3`, `timeseries/B1–B4`, `statistics/C1–C4`, `solar_resource/D1–D2` | `05d_plots_comprehensive.py` |
@@ -34,7 +44,7 @@ get their folders from `config.py` (`PLOTS_DIR`, `QC_PLOTS_DIR`,
 | `verify_ranking/` | see numbering below | `verify_04_*` |
 | `comparison/` | see numbering below | `comparison_plots_<state>.py` |
 | `objective1/` | see numbering below | `generate_<state>_plots.py` / `generate_objective1_plots.py` |
-| `ppt/` | curated copies for slides, one folder per phase (`1 Data collection/` … `6 PCM Recommendation and Output/`), same file names as the sources | `PLOTSV2/build_plots_folder_rajasthan.py`, `build_plots_assam_ppt.py` |
+| `ppt/` | curated copies for slides, one folder per phase (`1 Data collection/` … `6 PCM Recommendation and Output/`), same file names as the sources | `PLOTSV2/build_plots_folder_rajasthan.py`, `PLOTSV2/build_plots_folder_assam.py` |
 
 ## Numbered sets
 
@@ -94,6 +104,8 @@ method-change checks): `phase3_tmcap_old_vs_new/tmcap_methodology_comparison.htm
 `phase5_lrequired_before_after/lrequired_before_after.html`.
 
 ## Assam Phase 11 package
+
+> Note (2026-12-24): `era5-assam/final_outputs/` no longer exists after the Assam rebuild; this section describes the removed legacy package.
 
 `final_outputs/visuals/` is Assam's Phase 11 deliverable, a copy of figures
 that already exist under `data/plots/`. The copies use the same file names

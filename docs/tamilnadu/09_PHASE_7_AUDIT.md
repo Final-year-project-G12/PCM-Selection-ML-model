@@ -1,3 +1,13 @@
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** The current CSVs give ρ = -0.333 / +0.103 / +0.024 (mean -0.069), not +0.381 / mean +0.169; 9 of 26 simulations are in band (range 29.5-85.5%); CrodaTherm 60 gives 80.9 / 79.2 / 65.9%, so the Cluster 0 value 38.3% and the Cluster 0 "fixed" conclusion below no longer hold. The current cross-check is `common_simulation/outputs_v2/` (simulator not validated): canonical Tamil Nadu ranking ρ = -0.61 to -0.76, ranking without `thermal_margin` +0.96 to +0.99 (post hoc). The canonical ranking stays primary.
+
 # 09 — Phase 7 Audit: Physics-Based Validation
 
 Script: `10_physics_validation.py`.

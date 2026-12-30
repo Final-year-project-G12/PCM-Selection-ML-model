@@ -1,3 +1,14 @@
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - Avargani et al. (2021) is a CFD study of daytime operation. Where this file calls its 60 °C figure validated or tested, that is wrong.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** Several entries describe v3.1: current values are Tm_target 67 °C (60+7), not 57 °C; k=3 chosen by `suggest_k` from a k=2..12 scan, not K_FINAL=5; 9 MCDM criteria; 5,000 Monte Carlo draws; the Hampel window is ±15 occurrences of the same sun event, not 7 days.
+
 # METHODS — Algorithm and Technique Justification per Script
 
 **Project**: Climate-Adaptive Intelligent Control and Optimization of PCM Thermal Storage for Solar Water Heating  
@@ -580,9 +591,10 @@ Fuzzy membership could give partial credit to PCMs near the melting window bound
 
 ### Method Chosen: **4-Method Stack (TOPSIS + GRA + PROMETHEE II + VIKOR) with Borda Consensus + Monte Carlo**
 
-Ranks the feasibility survivors using four independent MCDM methods over the 8 Table-13 criteria,
-aggregates via Borda count (cross-checked with Copeland pairwise), and propagates weight/property
-uncertainty through `N_DRAWS` (=1000; 5000 for the final run) Dirichlet + Gaussian Monte Carlo draws.
+Ranks the feasibility survivors using four independent MCDM methods over 9 criteria (8 Table-13 +
+`thermal_margin`, added 2026-09-16 — see `08_PHASE_6_AUDIT.md`), aggregates via Borda count
+(cross-checked with Copeland pairwise), and propagates weight/property uncertainty through
+`N_DRAWS=5000` (raised 2026-09-16 for the final reported run) Dirichlet + Gaussian Monte Carlo draws.
 
 **Why 4-method stack chosen:**
 

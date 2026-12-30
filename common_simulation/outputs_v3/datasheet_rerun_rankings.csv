@@ -1,0 +1,18 @@
+state,cluster_id,ranking,top1_database,top1_datasheet,top3_database,top3_datasheet,top3_changed
+rajasthan,0,canonical,savE® OM55,savE® OM55,Myristic acid/NBR-0.5; Palmitic-stearic acid/Expanded graphite; savE® OM55,Myristic acid/NBR-0.5; Palmitic-stearic acid/Expanded graphite; savE® OM55,False
+rajasthan,1,canonical,PureTemp 60,CrodaTherm 60,CrodaTherm 60; PureTemp 60; n-Heptacosane (C27),CrodaTherm 60; PureTemp 58; n-Heptacosane (C27),True
+rajasthan,2,canonical,Palmitic-stearic acid/Expanded graphite,Palmitic-stearic acid/Expanded graphite; n-Heptacosane (C27),Palmitic-stearic acid/Expanded graphite; PureTemp 58; n-Heptacosane (C27); savE® OM55,Palmitic-stearic acid/Expanded graphite; PureTemp 58; n-Heptacosane (C27),True
+tamilnadu,0,canonical,RT57HC,n-Hexacosane (C26),PureTemp 58; RT57HC; n-Hexacosane (C26),PureTemp 60; RT57HC; n-Hexacosane (C26),True
+tamilnadu,0,no_margin_posthoc,n-Octacosane (C28),n-Octacosane (C28),CrodaTherm 60; PureTemp 60; n-Octacosane (C28),CrodaTherm 60; n-Heptacosane (C27); n-Octacosane (C28),True
+tamilnadu,1,canonical,RT57HC,n-Hexacosane (C26),RT57HC; n-Hexacosane (C26); n-Pentacosane (C25),PureTemp 60; RT57HC; n-Hexacosane (C26); n-Pentacosane (C25),True
+tamilnadu,1,no_margin_posthoc,PureTemp 60,CrodaTherm 60,CrodaTherm 60; PureTemp 60; n-Heptacosane (C27),CrodaTherm 60; PureTemp 58; n-Heptacosane (C27),True
+tamilnadu,2,canonical,RT57HC,n-Hexacosane (C26),RT57HC; n-Hexacosane (C26); n-Pentacosane (C25),PureTemp 60; RT57HC; n-Hexacosane (C26); n-Pentacosane (C25),True
+tamilnadu,2,no_margin_posthoc,PureTemp 60,CrodaTherm 60,CrodaTherm 60; PureTemp 60; n-Heptacosane (C27),CrodaTherm 60; PlusICE A58; PureTemp 58; RT57HC; n-Heptacosane (C27),True
+uttarakhand,0,canonical,PureTemp 58,PureTemp 58; n-Octacosane (C28),PlusICE A58; PureTemp 58; n-Octacosane (C28),PureTemp 58; PureTemp 60; n-Octacosane (C28),True
+uttarakhand,1,canonical,PureTemp 58,PureTemp 58; n-Octacosane (C28),PlusICE A58; PureTemp 58; n-Octacosane (C28),PureTemp 58; PureTemp 60; n-Octacosane (C28),True
+uttarakhand,2,canonical,PureTemp 58,PureTemp 60,Palmitic-stearic acid/Expanded graphite; PlusICE A58; PureTemp 58; n-Hexacosane (C26); n-Octacosane (C28); savE® OM55,PureTemp 58; PureTemp 60; savE® OM55,True
+uttarakhand,3,canonical,PureTemp 53,PureTemp 53,Myristic acid (C14); PureTemp 53; RT57HC; n-Hexacosane (C26),Myristic acid (C14); PureTemp 53; n-Hexacosane (C26); savE® OM55,True
+assam,0,canonical,savE® OM46,savE® OM49,n-Tricosane (C23); savE® OM46; savE® OM49,RT45HC; RT50; savE® OM49,True
+assam,1,canonical,savE® OM49,savE® OM49,n-Tricosane (C23); savE® OM46; savE® OM49,RT45HC; RT50; savE® OM49,True
+assam,2,canonical,savE® OM46,savE® OM49,n-Tricosane (C23); savE® OM46; savE® OM49,RT45HC; n-Docosane (C22); savE® OM49,True
+assam,3,canonical,savE® OM46,savE® OM49,n-Tricosane (C23); savE® OM46; savE® OM49,RT45HC; RT50; savE® OM49,True

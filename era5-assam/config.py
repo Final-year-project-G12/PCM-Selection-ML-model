@@ -36,7 +36,7 @@ SUNTIMES_FILE = PROCESSED_DIR / "suntimes.csv"
 COMBINED_POINTS_FILE = PROCESSED_DIR / "climate_assam_points.csv"
 
 PREPROCESSED_DIR = DATA_DIR / "preprocessed"
-PLOTS_DIR = DATA_DIR / "plots"
+PLOTS_DIR = DATA_DIR / "plots"   # O1-v2: Rajasthan layout (data/plots/)
 # Figure folders shared by all four states - see ../docs/PLOT_NAMING.md.
 QC_PLOTS_DIR = PLOTS_DIR / "qc"
 PREPROCESS_PLOTS_DIR = PLOTS_DIR / "preprocess"
@@ -46,6 +46,26 @@ for _plot_dir in (QC_PLOTS_DIR, PREPROCESS_PLOTS_DIR, SIGNATURE_PLOTS_DIR, CLUST
     _plot_dir.mkdir(parents=True, exist_ok=True)
 
 CDSAPI_RC = BASE_DIR / ".cdsapirc"
+
+# ---------------------------------------------------------------------------
+# Phase 4+ (added 2026-11-15 for the Assam Objective-1 redo).
+# Design-basis constants are the LOCKED Phase-3 values used by
+# 04b_climate_signature.py / 04c_charging_ceiling_assam.py (300 L/day, 50 C
+# delivery, 6 K approach, SHARE_PCM 0.5, 50 kg PCM bed). They are restated
+# here so Phase 4-10 scripts import one source of truth; 04b/04c keep their
+# own (identical) literals and are not modified. See docs/06_PHASE_4_DESIGN_BASIS.md.
+# ---------------------------------------------------------------------------
+OUTPUTS_DIR = BASE_DIR / "outputs"
+OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
+CLIMATE_SIGNATURE_FILE = PROCESSED_DIR / "climate_signature_assam.csv"
+PCM_DB_CSV = BASE_DIR / "PCM_data" / "data" / "PCM_Properties_cleaned_mice_pmm_detailed.csv"
+
+T_DELIVERY_C = 50.0
+DT_APPROACH_C = 6.0
+TM_TARGET_C = T_DELIVERY_C + DT_APPROACH_C      # 56.0
+DRAW_VOLUME_L_PER_DAY = 300.0   # cross-state design draw (was 100 until 2026-11-15)
+SHARE_PCM = 0.5
+ASSUMED_PCM_MASS_KG = 50.0
 
 
 def ensure_data_dirs():
@@ -112,3 +132,26 @@ def get_cdsapi_client():
 
     url, key = load_cds_credentials()
     return cdsapi.Client(url=url, key=key)
+
+
+# ---------------------------------------------------------------------------
+# O1-v2 (2026-11-26): names required by the Rajasthan REFERENCE Phase 2.5-4
+# scripts (04_preprocess_assam.py / 04b_climate_signature_assam.py /
+# 05_cluster_assam.py are those reference scripts, run on Assam data).
+# Design basis stays ASSAM's (50 C delivery, 6 K approach, 300 L/day, 50 kg,
+# SHARE_PCM 0.5); PCA_N_COMPONENTS = 4 as in pcm_shared_config.py.
+# ---------------------------------------------------------------------------
+T_DELIVERY_C = 50.0
+DT_APPROACH_C = 6.0
+TM_TARGET_C = T_DELIVERY_C + DT_APPROACH_C
+PCA_N_COMPONENTS = 4
+COVERAGE_TARGET = 0.875
+MAX_MATCH_HOURS = 3
+T_MAINS_EST_C_TODO = ("Reference 04b uses T_mains = Ta_mean - 2 for its own L_required column; "
+                      "the Assam basis max(5, Ta_mean - 6) is applied to the cluster profile "
+                      "by 06_prepare_phase4_inputs_assam.py.")
+DAILY_AGGREGATES_FILE = PROCESSED_DIR / "daily_aggregates_assam.csv"
+DAILY_AGGREGATES_SUMMARY_FILE = PROCESSED_DIR / "daily_aggregates_assam_summary.csv"
+RAW_KOPPEN_DIR = DATA_DIR / "raw" / "koppen"
+KOPPEN_RASTER_FILE = RAW_KOPPEN_DIR / "Beck_KG_V1_present_0p0083.tif"
+KOPPEN_LEGEND_FILE = RAW_KOPPEN_DIR / "legend.txt"

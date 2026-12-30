@@ -1,3 +1,10 @@
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 > **⚠️ SUPERSEDED (2026-09-16).** Same basis as `14_PHASE_6_MCDM_RANKING_EXPLAINED.md` (which
 > this doc's header explains in full): 5-criterion script, k=5, uncorrected `Tm_target_C=57°C`.
 > The pipeline now runs the 8-criterion unified engine at k=3 with a corrected `Tm_target_C=67°C`

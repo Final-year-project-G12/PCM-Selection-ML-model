@@ -1,5 +1,20 @@
 # Cross-Region Results Comparison: Rajasthan, Tamil Nadu, Uttarakhand, Assam
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Rajasthan:** K = 3 stands under one common rule (spatial-block ARI 0.62). 1 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 2 of 3 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - **Assam:** K = 4 stands under one common rule (spatial-block ARI 0.49). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** the numbers below are from 2026-10-25/28 runs. Changed since: Uttarakhand has K = 4 regimes (10/23/9/3 points; Top-1 PureTemp 58 in regimes 0-2, PureTemp 53 in regime 3; Kendall's W 0.80/0.80/0.78/0.84; the Monte Carlo file on disk has 2,000 draws; after the 2026-12-24 noise-bug fix, Top-1 retention is about 6-8 % and Top-3 inclusion of the #1 PCM 23-29 %). Assam has K = 4 (21/30/16/13 points) with 13/13/10/13 ranked PCMs (Top-1 savE OM46 in regimes 0, 2, 3, OM49 in regime 1; W 0.30/0.32/0.21/0.30). The §5 rho values come from the legacy per-state scripts; the current cross-check is `common_simulation/outputs_v2/RESULTS.md` (simulator not validated against an experiment).
+
+> **Assam out of date (2026-12-20):** Assam Objective 1 was rebuilt on 2026-11-28 with the verified Rajasthan/Tamil Nadu pipeline (K = 4, 80 points, full MCDM and Monte Carlo) and re-run on 2026-12-20. The current description and numbers are in `era5-assam/README.md` and `era5-assam/docs/`. The Assam rows and columns below (dated 2026-10-25) are out of date; the other states are unchanged.
+
+
 Objective 1 results for the four states, side by side. Every number below is
 read from the state's pipeline outputs dated 2026-10-25 (the latest full run);
 the source file is given under each table so any value can be traced. Values

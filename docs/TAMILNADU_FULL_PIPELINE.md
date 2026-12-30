@@ -1,7 +1,18 @@
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - Avargani et al. (2021) is a CFD study of daytime operation. Where this file calls its 60 °C figure validated or tested, that is wrong.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
 
 Tamil Nadu ERA5 → PCM Selection Pipeline
 Consolidated Phase 1–8 Audit Documentation
 Source-preserving compilation of the uploaded Tamil Nadu audit files. The contents are reproduced from the supplied files without silently reconciling, correcting, or replacing their claims.
+> **Superseded (2026-12-24):** This compilation is a historical v3.2 audit (k=5, 57 °C target, 9-15 survivors, older Spearman ρ values). Do not quote its numbers. Current values: k=3, Tm_target 67 °C (60+7), L_required ≈ 406/438/406 kJ/kg, 8/10/8 κ-calibrated survivors, consensus Top-1 RT57HC; legacy grey-box Spearman ρ = -0.333 / +0.103 / +0.024. The current cross-check is `common_simulation/outputs_v2/` (simulator not validated): canonical Tamil Nadu ranking ρ = -0.61 to -0.76, ranking without `thermal_margin` +0.96 to +0.99 (post hoc). The canonical ranking stays primary.
+
 # Included Source Files
 - 00_MASTER_OVERVIEW(1).md
 - 01_PROJECT_CONTEXT(1).md

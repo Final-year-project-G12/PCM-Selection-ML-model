@@ -1,5 +1,12 @@
 # 07 — Phase 5 Audit: PCM Database & Feasibility Filtering
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 **Scripts**: `PCM_data/PCM_data/01_preprocess.py`, `06_build_pcm_database.py`,
 `07b_charging_feasibility.py` (optional), `07_feasibility_filter.py`
 
@@ -473,8 +480,8 @@ v3.0 Table 12. The MICE + RF + PMM method is described at length with **no** cit
    expectation that the veto would "bite for high-monsoon-humidity Uttarakhand clusters" still
    cannot be realised with this database — but the veto will fire automatically the moment an
    inorganic candidate (e.g. a salt hydrate) is added, without any further code change.
-4. **`07`'s low-survivor warning string is stale**: it prints "your database (25 rows) is thin for
-   this" while the database is 55 rows. It would not have fired in this run anyway (29 > 5).
+4. **~~`07`'s low-survivor warning string is stale~~ Fixed:** it now prints the actual database row count instead of a hard-coded
+   "25 rows". It would not have fired in this run anyway (29 > 5).
 5. **Auto-relaxation never triggered** (29-30 >= 5 in every cluster), so `window_relax_applied` is 0
    throughout and the relaxation policy question is moot for this run.
 6. **59.1 % of the PCM database's flagged property cells are MICE-RF-PMM estimates**, and three of

@@ -1,9 +1,9 @@
 ﻿"""
 Tamil Nadu PCM Pipeline - Objective 1 Plot Generator
-Generates all 13 required plots (static PNG + interactive Plotly/Folium)
+Generates all 14 required plots (static PNG + interactive Plotly/Folium)
 Output: data/plots/objective1/
 """
-import os, sys, warnings, numpy as np, pandas as pd
+import os, sys, glob, warnings, numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -291,6 +291,11 @@ def p07():
 
     # ---- NEW: one bump chart per cluster ----
     print("  + per-cluster bump charts:")
+    # BUG FIX (ported from the local copy, 2026-09-16): remove stale per-cluster bump charts left by a run
+    # with MORE clusters (e.g. k=5 -> k=3) so orphans cannot sit next to fresh files.
+    for stale in glob.glob(os.path.join(OUT, "07_bump_chart_ranks_cluster_*.png")) + \
+                 glob.glob(os.path.join(OUT, "07_bump_chart_ranks_cluster_*.html")):
+        os.remove(stale)
     for cid in cid_list:
         sub_ld=ld[ld["Cluster"]==cid]
         if sub_ld.empty: continue
@@ -578,7 +583,64 @@ def p13():
                   color_discrete_sequence=px.colors.qualitative.Set2)
     fig_px.update_layout(height=550); shtml(fig_px,"13_recommended_pcm_summary_interactive.html")
 
+# ---- Plot 14: MCDM Winner Geographic Map ----
+# ADDED 2026-09-17: rebuild of the geographic "which PCM wins where" map
+# that used to live in the now-deleted standalone 12_mcdm_interactive_plots.py
+# (which read pre-unification dead filenames and would have crashed as-is).
+# This version reads the CURRENT mcdm_topk_by_cluster.csv / cluster
+# assignments instead of resurrecting the broken script.
+def p14():
+    print("[14/14] MCDM winner geographic map")
+    clusters=load(CLUSTERS,"clusters"); topk=load(TOPK,"topk")
+    if clusters is None or topk is None: return
+    if not {"lat","lon","cluster_id"}.issubset(clusters.columns): return
+    topk=ensure_ranks(topk)
+    if "consensus_rank" not in topk.columns: return
+
+    winners=topk[topk["consensus_rank"]==1][["cluster_id","name"]].drop_duplicates("cluster_id")
+    if winners.empty: return
+    extra_cols=[c for c in ["Tm_C","latent_heat_kJ_kg","borda_score"] if c in topk.columns]
+    winners=winners.merge(topk[topk["consensus_rank"]==1][["cluster_id"]+extra_cols].drop_duplicates("cluster_id"),
+                          on="cluster_id",how="left")
+    df=clusters.merge(winners,on="cluster_id",how="left")
+    df["name"]=df["name"].fillna("(no consensus #1)")
+
+    pcm_names=sorted(df["name"].unique())
+    pcm_color={p:PAL[i%len(PAL)] for i,p in enumerate(pcm_names)}
+
+    # ---- Static PNG ----
+    fig,ax=plt.subplots(figsize=(11,10))
+    for pcm,g in df.groupby("name"):
+        ax.scatter(g["lon"],g["lat"],color=pcm_color[pcm],s=70,alpha=0.85,edgecolors="white",lw=0.4,label=pcm)
+    ax.set(title="Tamil Nadu - MCDM Consensus #1 PCM by Location\n(each point colored by its climate cluster's winning PCM)",
+           xlabel="Longitude E",ylabel="Latitude N",xlim=[76.5,80.5],ylim=[8,14])
+    ax.legend(title="Consensus #1 PCM",loc="lower right",fontsize=9); ax.grid(alpha=0.25,ls="--")
+    plt.tight_layout(); sfig("14_mcdm_winner_map.png")
+
+    # ---- Interactive Plotly ----
+    hover_cols=["point_id","cluster_id"]+extra_cols
+    fig_px=px.scatter(df,x="lon",y="lat",color="name",hover_data=[c for c in hover_cols if c in df.columns],
+                      title="Tamil Nadu - MCDM Consensus #1 PCM by Location",labels={"name":"Consensus #1 PCM"},
+                      template="plotly_white",color_discrete_sequence=px.colors.qualitative.Set1)
+    fig_px.update_traces(marker=dict(size=9,opacity=0.85)); fig_px.update_layout(height=600)
+    shtml(fig_px,"14_mcdm_winner_map_interactive.html")
+
+    # ---- Folium ----
+    m=folium.Map(location=[df["lat"].mean(),df["lon"].mean()],zoom_start=7,tiles="OpenStreetMap")
+    mc=MarkerCluster().add_to(m)
+    cf=["red","green","blue","purple","orange","darkred","lightred","beige"]
+    pcm_idx={p:i for i,p in enumerate(pcm_names)}
+    for _,r in df.iterrows():
+        popup_lines=[f"<b>Point:</b> {r['point_id']}",f"<b>Cluster:</b> {int(r['cluster_id'])}",
+                     f"<b>Consensus #1 PCM:</b> {r['name']}"]
+        if "Tm_C" in df.columns and pd.notna(r.get("Tm_C")): popup_lines.append(f"<b>Tm:</b> {r['Tm_C']:.1f} C")
+        folium.CircleMarker(location=[r["lat"],r["lon"]],radius=6,color=cf[pcm_idx[r["name"]]%len(cf)],
+            fill=True,fill_opacity=0.75,popup=folium.Popup("<br>".join(popup_lines),max_width=250)
+        ).add_to(mc)
+    m.save(os.path.join(OUT,"14_mcdm_winner_map_folium.html")); print("  14_mcdm_winner_map_folium.html")
+
+
 if __name__=="__main__":
     print("="*65); print("Tamil Nadu PCM Pipeline - Objective 1 Plot Generator"); print(f"Output: {OUT}"); print("="*65)
-    p01(); p02(); p03(); p04(); p05(); p06(); p07(); p08(); p09(); p10(); p11(); p11b(); p12(); p13()
+    p01(); p02(); p03(); p04(); p05(); p06(); p07(); p08(); p09(); p10(); p11(); p11b(); p12(); p13(); p14()
     print("\n"+"="*65); print(f"All plots saved to: {OUT}"); print("="*65)

@@ -1,4 +1,13 @@
 # Uttarakhand ERA5 → PCM Selection Pipeline
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - Avargani et al. (2021) is a CFD study of daytime operation. Where this file calls its 60 °C figure validated or tested, that is wrong.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
 ## Consolidated Phase 1–8 Audit Documentation & Readiness Assessment
 
 This document consolidates the complete, verified Uttarakhand audit documentation set across all pipeline phases (Phases 1 through 8), post-hoc verification, literature mapping, and final readiness evaluation.
@@ -35,6 +44,10 @@ This document consolidates the complete, verified Uttarakhand audit documentatio
 Source: `docs/uttarakhand/00_MASTER_OVERVIEW.md`
 
 # 00 — Master Overview: ERA5 Uttarakhand Climate → PCM Selection Pipeline
+
+> **Fixed (2026-12-24):** `09b_monte_carlo_stability.py` added extra noise to `f_Tm`. It is fixed and re-run; Uttarakhand Monte Carlo figures quoted below from the old run are wrong. Use `era5-uttarakhand/data/processed/pcm/monte_carlo_stability.csv`: the nominal Top-1 is in the Top-3 in 24-29% of draws (regimes 0-2) and 23% (regime 3); RT57HC and n-Hexacosane (C26) are the most stable (56-58%).
+
+> **Superseded (2026-12-23):** Spearman rho, solar-fraction and benchmark-band figures from `10_physics_validation.py` are a legacy rank check. Current cross-check: `common_simulation/outputs_v2/RESULTS.md` (simulator unvalidated).
 
 ## Corrections applied 2026-11-10
 
@@ -117,7 +130,7 @@ noon, sunset) rather than a uniform grid on fixed clock hours."
    cache** already on disk to build true daily integrals (`02b_build_daily_aggregates.py`,
    "Phase 2 Repair 1").
 4. Reduces 10 years × 3 sun-events/day per point into a **two-tier ~18-index climate signature**
-   (Tier 1 sun-event proxies + Tier 2 true daily integrals), plus 5 interaction terms and a PCA of
+   (Tier 1 sun-event proxies + Tier 2 true daily integrals), plus 4 interaction terms and a PCA of
    the correlated temperature/elevation block (`04b_climate_signature.py`).
 5. Clusters the 45 points into climate regimes with a **Gaussian Mixture Model, diagonal
    covariance, K = 4** (`05_cluster_uttarakhand.py`; re-chosen from 5 in 2026-10, and since 2026-12
@@ -295,7 +308,7 @@ scripts' own constants.
 | `feasibility_survivors_by_cluster.csv` | **220** (55 × 4, all rows kept with `passes_all` flag) | 1 row/cluster × PCM | `07` | observed (verify summary); survivor counts per cluster 29/29/29/30 |
 | `mcdm_topk_by_cluster.csv` | **12** (4 clusters × Top-3) | 1 row/cluster × PCM | `08` | observed (verify summary) |
 | `mcdm_full_scores_by_cluster.csv` | 117 (29 + 29 + 29 + 30) | 1 row/cluster × survivor | `08` | observed |
-| `recommendation_cards.md` | 5 cards | 1 card/cluster | `09` | exists on disk, regenerated against current results — output still not committed to the repo |
+| `recommendation_cards.md` | 4 cards | 1 card/cluster | `09` | exists on disk, regenerated against current results — output still not committed to the repo |
 
 ## Main algorithms
 
@@ -576,7 +589,7 @@ Three source files in `era5-uttarakhand/` used to disagree about the PCM databas
   Technologies, 7 Pluss Advanced Technologies, 5 PureTemp, 4 PCM Products Ltd., 1 CrodaTherm.
 - `NEXT_STEPS.md` used to say "**~25 candidates total**" and "PCM database is ~25 rows, not
   40-60" — **this has since been corrected in `NEXT_STEPS.md` to state 55 rows**, matching `06`.
-- `07_feasibility_filter.py` (line 158) still prints "your database (25 rows) is thin for this" in
+- `07_feasibility_filter.py` (line 158) used to print "your database (25 rows) is thin for this" (fixed: it now prints the actual row count) in
   its low-survivor warning message — this string is stale (never triggers in practice since
   survivor counts are 27-30/cluster, well above whatever threshold prompts that message) but has
   not been edited.
@@ -720,7 +733,7 @@ All entries below are taken from the Uttarakhand scripts themselves
 
 The accum request additionally downloads every target hour's **immediate predecessor**:
 `ACCUM_HOURS = INSTANT_HOURS union {(h - 1) mod 24 for h in INSTANT_HOURS}`, because
-`deaccumulate()` in `02_combine_uttarakhand.py` recovers hourly flux by `diff()`.
+`deaccumulate()` in `02_combine_uttarakhand.py` used to recover hourly flux by `diff()` (since 2026-09 it is a pass-through, so this extra hour is no longer needed).
 
 ### NASA POWER
 
@@ -945,13 +958,12 @@ sig["L_required_kJ_per_kg"] = (q_total_kJ * SHARE_PCM) / ASSUMED_PCM_MASS_KG
 
 Current `L_required` range across the 45 points: approximately 113-190 kJ/kg. Notes still current:
 - The `- 2.0` K mains-temperature offset is still unsourced in-code (a stated assumption, not a bug).
-- `Tsoil_proxy_C = Ta_mean - 3.0` is still defined only to feed the `int_wind_x_TaMinusTsoil`
-  interaction term and is dropped from the clustering matrix.
+- `Tsoil_proxy_C = Ta_mean - 3.0` is still defined but no interaction term uses it now (`int_wind_x_TaMinusTsoil` was removed);
+  it is dropped from the clustering matrix.
 
-### 5 interaction terms
+### 4 interaction terms
 
-`int_GHI_x_ktstd`, `int_DTR_x_cloudyfrac`, `int_RH_x_TaMinusTm`, `int_wind_x_TaMinusTsoil`,
-`int_CCI_x_1minusSAI`.
+`int_GHI_x_ktstd`, `int_DTR_x_cloudyfrac`, `int_RH_x_TaMinusTm`, `int_CCI_x_1minusSAI`.
 
 ### PCA block
 
@@ -1548,6 +1560,8 @@ in practical consequence now that one side of it is physically grounded.
 Source: `docs/uttarakhand/04_PHASE_2_AUDIT.md`
 
 # 04 — Phase 2 Audit: Combine, Cross-Source Validation, and Quality Control
+
+> **Superseded (2026-12-24):** parts of this dated audit describe older code: `deaccumulate()` is now a pass-through (no first differences), and `04b` now maps ERA5 `RH_mean`/`wind_mean` to Tier-2 values through `CANON_MAP`.
 
 **Scripts**: `02_combine_uttarakhand.py`, `02b_build_daily_aggregates.py`, `03_plots_raw.py`,
 `03b_interactive_raw_qa.py`, `04_preprocess_uttarakhand.py`, `04c_postprocess_plots.py`,
@@ -2775,7 +2789,7 @@ Columns removed from the clustering matrix (`DROP_FROM_CLUSTERING`):
 Everything else is z-standardised with `StandardScaler` and appended with a `_z` suffix. The
 resulting `_z` set comprises: the non-PCA canonical indices (`GHI_mean`, `kt_mean`, `kt_std`,
 `SAI`, `CCI`, `cloudy_frac`, `DTR`, `GHI_daily_kWh`, `seasonality`, `HSI`, `wind_mean`,
-`monsoon_index`), `Tm_target_C`, `L_required_kJ_per_kg`, the 5 interaction terms, and `PC1…PCn`.
+`monsoon_index`), `Tm_target_C`, `L_required_kJ_per_kg`, the 4 interaction terms, and `PC1…PCn`.
 
 > **`Tm_target_C` is constant (57.0) across all 45 points**, so its z-score is a zero-variance
 > column. It contributes nothing to the clustering but is not excluded.
@@ -3048,7 +3062,7 @@ Only the `_z` (standardised) columns from `04b` are used. `lat`/`lon` are absent
 There are **24** `_z` columns in the current `climate_signature_uttarakhand.csv` (git-ignored, read
 locally). From `04b`'s `DROP_FROM_CLUSTERING` logic they comprise: the non-PCA canonical indices (`GHI_mean`, `kt_mean`, `kt_std`, `SAI`, `CCI`,
 `cloudy_frac`, `DTR`, `GHI_daily_kWh`, `seasonality`, `HSI`, `wind_mean`, `monsoon_index`), the
-constant `Tm_target_C`, `L_required_kJ_per_kg`, the 5 interaction terms, and `PC1…PCn`.
+constant `Tm_target_C`, `L_required_kJ_per_kg`, the 4 interaction terms, and `PC1…PCn`.
 
 > **Note:** `Tm_target_C` is constant (57.0) across all 45 points, so `StandardScaler` emits a
 > zero-variance column. It contributes nothing to the clustering but is not excluded.
@@ -3841,8 +3855,8 @@ v3.0 Table 12. The MICE + RF + PMM method is described at length with **no** cit
    expectation that the veto would "bite for high-monsoon-humidity Uttarakhand clusters" still
    cannot be realised with this database — but the veto will fire automatically the moment an
    inorganic candidate (e.g. a salt hydrate) is added, without any further code change.
-4. **`07`'s low-survivor warning string is stale**: it prints "your database (25 rows) is thin for
-   this" while the database is 55 rows. It would not have fired in this run anyway (29 > 5).
+4. **~~`07`'s low-survivor warning string is stale~~ Fixed:** it now prints the actual database row count instead of a hard-coded
+   "25 rows". It would not have fired in this run anyway (29 > 5).
 5. **Auto-relaxation never triggered** (29-30 >= 5 in every cluster), so `window_relax_applied` is 0
    throughout and the relaxation policy question is moot for this run.
 6. **59.1 % of the PCM database's flagged property cells are MICE-RF-PMM estimates**, and three of
@@ -3875,6 +3889,10 @@ how much Phase 5 can discriminate between the three lower regimes.
 Source: `docs/uttarakhand/08_PHASE_6_AUDIT.md`
 
 # 08 — Phase 6 Audit: MCDM Ranking Engine
+
+> **Fixed (2026-12-24):** `09b_monte_carlo_stability.py` added extra noise to `f_Tm`. It is fixed and re-run; Uttarakhand Monte Carlo figures quoted below from the old run are wrong. Use `era5-uttarakhand/data/processed/pcm/monte_carlo_stability.csv`: the nominal Top-1 is in the Top-3 in 24-29% of draws (regimes 0-2) and 23% (regime 3); RT57HC and n-Hexacosane (C26) are the most stable (56-58%).
+
+> **Note (2026-12-24):** consensus rank 3 is a tie in two clusters. Cluster 2: `n-Hexacosane (C26)`, `Palmitic-stearic acid/Expanded graphite` and `PlusICE A58` (Borda 95). Cluster 3: `Myristic acid (C14)` and `RT57HC` (Borda 103). `mcdm_topk_by_cluster.csv` and the recommendation cards print `Palmitic-stearic acid/Expanded graphite` and `RT57HC`.
 
 **Script**: `08_mcdm_ranking.py`
 
@@ -4257,6 +4275,10 @@ Source: `docs/uttarakhand/09_PHASE_7_AUDIT.md`
 
 # 09 — Phase 7 Audit: Physics-Based Validation
 
+> **Superseded (2026-12-23):** Spearman rho, solar-fraction and benchmark-band figures from `10_physics_validation.py` are a legacy rank check. Current cross-check: `common_simulation/outputs_v2/RESULTS.md` (simulator unvalidated).
+>
+> The parameter table below is also the old sizing. The code uses 300 kg tank water, 5.0 m² collector, 0.1705 m³ PCM, 17.05 m² PCM area and 2×150 kg draws (300 L/day).
+
 **Script**: `10_physics_validation.py`
 
 **Status**: **COMPLETE.** Fully implemented, executed, and verified end-to-end against 10-year daily weather data across all 4 Uttarakhand climate regimes (K = 4 run, 2026-10).
@@ -4416,6 +4438,8 @@ contrast, does vary strongly between PCMs within a cluster (e.g. 13–121 in Clu
 Source: `docs/uttarakhand/10_PHASE_8_AUDIT.md`
 
 # 10 — Phase 8 Audit: Explanation & Final Output (Recommendation Cards)
+
+> **Note (2026-12-24):** consensus rank 3 is a tie in two clusters. Cluster 2: `n-Hexacosane (C26)`, `Palmitic-stearic acid/Expanded graphite` and `PlusICE A58` (Borda 95). Cluster 3: `Myristic acid (C14)` and `RT57HC` (Borda 103). `mcdm_topk_by_cluster.csv` and the recommendation cards print `Palmitic-stearic acid/Expanded graphite` and `RT57HC`.
 
 **Script**: `09_recommendation_cards.py`
 
@@ -4760,7 +4784,7 @@ Outputs to `data/plots/objective1/`. Reads the Phase 2–6 CSVs directly (not vi
 | 06 | `06_pcm_feasibility_scatter_and_survivors.png`, `06a_pcm_feasibility_scatter.png`, `06b_pcm_survivors_per_cluster.png` | same | **RESOLVED** — same fix applies |
 | 07 | `07_bump_chart_ranks.*` | `mcdm_topk`/`mcdm_full_scores` | **Yes** — now four-method (TOPSIS/GRA/PROMETHEE/VIKOR) + consensus rank per cluster; source of the per-method ranks in `08_PHASE_6_AUDIT.md` |
 | 08 | `08_method_rank_correlation_heatmap.*` | `mcdm_topk` | Yes, **but pooled across all clusters** — see the caveat below |
-| 09 | `09_monte_carlo_top3_probability.*` | `monte_carlo_stability.csv` | **RESOLVED — now produced.** `09b_monte_carlo_stability.py` exists and is run (5,000 draws/cluster); this plot is populated |
+| 09 | `09_monte_carlo_top3_probability.*` | `monte_carlo_stability.csv` | **RESOLVED — now produced.** `09b_monte_carlo_stability.py` exists and is run (2,000 draws/cluster); this plot is populated |
 | 10 | `10_rank_reversal_violin_bar.png`, `_interactive.html` | `mcdm_topk` | Yes — rank spread across methods |
 | 11 | `11_agreement_plot.*` | `physics_validation_results.csv` | **RESOLVED — no longer misleading.** Phase 7 now exists and is run; the current code has an explicit in-code "BUG FIX" comment confirming it was found and fixed independently that ranking by `hours_target_met_per_year` didn't reproduce the real Spearman rho, and switched to `annual_solar_fraction`, which does |
 | 12 | `12_tank_temperature_melt_fraction.*` | **hard-coded sinusoids** | **Still not data** — confirmed still true by reading the current code; this plot remains an illustrative schematic, not real `10_physics_validation.py` output, even though that script now exists and has real results elsewhere |
@@ -4991,6 +5015,12 @@ maps need a one-line centre fix before any of them goes in a report.
 Source: `docs/uttarakhand/12_FINAL_READINESS_REPORT.md`
 
 # 12 — Final Readiness Report: Uttarakhand
+
+> **Superseded (2026-12-24):** several items in this dated report are out of date. `run_all_uttarakhand.py` exists; `07` implements the corrosion veto and prints the actual row count; `L_required` includes `SHARE_PCM`.
+
+> **Fixed (2026-12-24):** `09b_monte_carlo_stability.py` added extra noise to `f_Tm`. It is fixed and re-run; Uttarakhand Monte Carlo figures quoted below from the old run are wrong. Use `era5-uttarakhand/data/processed/pcm/monte_carlo_stability.csv`: the nominal Top-1 is in the Top-3 in 24-29% of draws (regimes 0-2) and 23% (regime 3); RT57HC and n-Hexacosane (C26) are the most stable (56-58%).
+
+> **Superseded (2026-12-23):** Spearman rho, solar-fraction and benchmark-band figures from `10_physics_validation.py` are a legacy rank check. Current cross-check: `common_simulation/outputs_v2/RESULTS.md` (simulator unvalidated).
 
 This file consolidates the implementation-issues list, the reproducibility audit and the overall
 readiness verdict for the `era5-uttarakhand/` pipeline.
@@ -5413,7 +5443,7 @@ Source: `docs/uttarakhand/13_LITERATURE_MAPPING.md`
 ## Method
 
 Every entry below was checked against the **contents of `era5-uttarakhand/`** — the Python scripts,
-their docstrings and comments, and the four markdown files (`README.md`, `README_PREPROCESSING.md`,
+their docstrings and comments, and the five markdown files (`README.md`, `README_PREPROCESSING.md`,
 `PREPROCESSING_STEPS.md`, `NEXT_STEPS.md`, `VERIFICATION_METHODOLOGY.md`). Nothing was asserted from
 general knowledge and nothing was imported from another state's documentation.
 

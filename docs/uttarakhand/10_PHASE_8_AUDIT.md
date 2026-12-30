@@ -1,5 +1,14 @@
 # 10 — Phase 8 Audit: Explanation & Final Output (Recommendation Cards)
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
+> **Note (2026-12-24):** consensus rank 3 is a tie in two clusters. Cluster 2: `n-Hexacosane (C26)`, `Palmitic-stearic acid/Expanded graphite` and `PlusICE A58` (Borda 95). Cluster 3: `Myristic acid (C14)` and `RT57HC` (Borda 103). `mcdm_topk_by_cluster.csv` and the recommendation cards print `Palmitic-stearic acid/Expanded graphite` and `RT57HC`.
+
 **Script**: `09_recommendation_cards.py`
 
 **Status**: **COMPLETE.** The script has been executed and its output `recommendation_cards.md` is generated on disk under `data/processed/pcm/`. All four recommendation cards (K = 4 run, 2026-10) have been produced and verified.

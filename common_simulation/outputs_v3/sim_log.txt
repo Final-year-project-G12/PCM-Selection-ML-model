@@ -1,0 +1,22 @@
+rajasthan regime 0 done
+rajasthan regime 1 done
+rajasthan regime 2 done
+tamilnadu regime 0 done
+tamilnadu regime 1 done
+tamilnadu regime 2 done
+uttarakhand regime 0 done
+uttarakhand regime 1 done
+uttarakhand regime 2 done
+uttarakhand regime 3 done
+assam regime 0 done
+assam regime 1 done
+assam regime 2 done
+assam regime 3 done
+Traceback (most recent call last):
+  File "D:\Final Year Project\PCM-Selection-ML-model\common_simulation\v3_sim.py", line 289, in <module>
+    analyse()
+  File "D:\Final Year Project\PCM-Selection-ML-model\common_simulation\v3_sim.py", line 177, in analyse
+    delta_v2 = old.groupby(["state", "cluster_id", "design"]).delta.first()
+  File "D:\Final Year Project\.venv\lib\site-packages\pandas\core\groupby\groupby.py", line 1365, in __getattr__
+    raise AttributeError(
+AttributeError: 'DataFrameGroupBy' object has no attribute 'delta'

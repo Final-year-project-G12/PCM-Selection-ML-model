@@ -1,5 +1,16 @@
 # 08 — Phase 6 Audit: Multi-Criteria Ranking Engine
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Rajasthan:** K = 3 stands under one common rule (spatial-block ARI 0.62). 1 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 2 of 3 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - Avargani et al. (2021) is a CFD study of daytime operation. Where this file calls its 60 °C figure validated or tested, that is wrong.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** the text below states N_DRAWS = 1000 and a symmetric σ = 4 K with the asymmetric form not implemented; the code uses 5000 draws and σ = 4 K below / 2 K above, scored against `Tm_target_capped_C`. Result tables are old. Current Phase 5/6 values: calibrated κ = 0.0/0.5/0.3 with 4/8/11 survivors; 5,000 Monte Carlo draws; Tm fitness σ = 4 K below / 2 K above `Tm_target_capped_C`; Top-1 savE OM55 / PureTemp 60 / Palmitic-stearic/EG; Kendall's W 1.000/0.768/0.417. 
+
 Script: `08_mcdm_ranking.py`. **Updated 2026-08-11** — provenance fingerprint hard-fail wired in.
 
 > **UNIFIED WITH TAMIL NADU (2026-09-08).** `era5-rajasthan/08_mcdm_ranking.py` and

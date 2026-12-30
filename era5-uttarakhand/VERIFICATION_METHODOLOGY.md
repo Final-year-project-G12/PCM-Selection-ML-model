@@ -1,5 +1,12 @@
 # Verification & Validation Strategy for Objective 1 Pipeline
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
 ## Overview
 
 This document explains how to verify the correctness of each stage in the climate-to-PCM-selection pipeline. Each stage has comparison plots to validate assumptions, detect issues, and ensure data quality.
@@ -44,7 +51,7 @@ This document explains how to verify the correctness of each stage in the climat
 - Distributions are smoother after cleaning
 - Outliers are isolated, not entire clusters removed
 - No NaN values remain after imputation
-- Scaled data mean ≈ 0, std ≈ 1 for first 70% (training set)
+- Scaled data within [0, 1] for first 70% (training set; MinMax scaling)
 
 ---
 

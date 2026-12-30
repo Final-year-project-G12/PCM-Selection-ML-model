@@ -1,4 +1,17 @@
 # Objective 1: Methods & Algorithms Quick Reference
+
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Rajasthan:** K = 3 stands under one common rule (spatial-block ARI 0.62). 1 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 2 of 3 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - **Assam:** K = 4 stands under one common rule (spatial-block ARI 0.49). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** this is an early Uttarakhand-only draft and does **not** describe the current code; do not quote its data period, record counts, feature list, 25-PCM database, five constraints, five-criterion TOPSIS+GRA ranking, cluster descriptions or example results. Current Uttarakhand pipeline: 2016-2025 data, 45 points, K = 4 (10/23/9/3), `Tm_target` 57 °C, melting window Tm_target −5/+8 °C, 55 PCMs (29/29/29/30 survivors), TOPSIS + PROMETHEE II + VIKOR + GRA with Monte Carlo. See `era5-uttarakhand/README.md` and `OBJECTIVE1_CONSOLIDATED_SUMMARY.md`.
 ## Visual Summary for Thesis Defense
 
 ---
@@ -254,12 +267,12 @@ SURVIVORS (125 PCM entries, per cluster)
             ↓
         Compute Weights:
         
-    w_final = 0.5 × w_entropy + 0.5 × w_AHP
+    w_final = 0.5 × w_entropy + 0.5 × w_prior
               └─ Data-driven ─┘   └─ Expert ─┘
               
     Where:
     • w_entropy: calculated from criterion variance
-    • w_AHP: fixed expert weights
+    • w_prior: fixed project weights (not AHP)
     • Result: Hybrid weighting
             ↓
     ┌──────────────────────────────┐

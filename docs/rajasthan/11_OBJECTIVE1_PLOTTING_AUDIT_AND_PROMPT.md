@@ -1,5 +1,15 @@
 # 11 — Objective 1 Plotting Audit & Generation Prompt (Rajasthan)
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Rajasthan:** K = 3 stands under one common rule (spatial-block ARI 0.62). 1 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 2 of 3 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - Avargani et al. (2021) is a CFD study of daytime operation. Where this file calls its 60 °C figure validated or tested, that is wrong.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** `phase1_data_collection_rajasthan.py` is not in `era5-rajasthan/PLOTSV2/`, Monte Carlo now uses 5,000 draws, and the 2026-08-31 numbers quoted below are old. Current Phase 5/6 values: calibrated κ = 0.0/0.5/0.3 with 4/8/11 survivors; 5,000 Monte Carlo draws; Tm fitness σ = 4 K below / 2 K above `Tm_target_capped_C`; Top-1 savE OM55 / PureTemp 60 / Palmitic-stearic/EG; Kendall's W 1.000/0.768/0.417. 
+
 ## 0. Read this first — the staleness banner
 
 ⚠️ **As of 2026-08-31, Phase 3's `L_required` methodology was corrected (SHARE_PCM=0.5), and this

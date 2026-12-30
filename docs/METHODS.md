@@ -1,5 +1,16 @@
 # METHODS — Algorithm and Technique Justification per Script
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Rajasthan:** K = 3 stands under one common rule (spatial-block ARI 0.62). 1 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 2 of 3 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - **Tamil Nadu:** K = 3 stands under one common rule (spatial-block ARI 0.48). 3 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 3 of 3 regimes. In the common plant the consensus Top-1 adds information over: random feasible, tm closest.
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - **Assam:** K = 4 stands under one common rule (spatial-block ARI 0.49). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
 **Project**: Climate-Adaptive Intelligent Control and Optimization of PCM Thermal Storage for Solar Water Heating  
 **Pipeline**: ERA5 Tamil Nadu — Objective 1 (Climate-Region-Aware PCM Recommendation)  
 **Purpose of this document**: For every script in the pipeline, states (a) which algorithmic method was chosen, (b) why it was chosen, and (c) compares it against two plausible alternatives that were explicitly rejected and why.
@@ -88,7 +99,7 @@ SoDa (Solar radiation Data) provides MERRA-2-based solar data via commercial or 
 
 Concatenates all monthly NetCDF files per point into a continuous time series, applies deaccumulation to flux variables, computes solar geometry (SZA, azimuth, clearsky GHI via Ineichen model) using `pvlib`, and snaps ERA5 and POWER readings to the exact sun-event timestamps.
 
-> ⚠️ **DOCUMENTED BUG (see `20_IMPLEMENTATION_ISSUES.md`)**: The `deaccumulate()` function uses `pd.Series.diff()`, which corrupts GHI when the downloaded NetCDF files already contain hourly fluxes (not running forecast totals). **The correct replacement is `accum_to_flux(s) = s.clip(lower=0)`, matching the Rajasthan pipeline fix.** This is noted here for the methods report; the corrected version of the script is the one that should be cited.
+> **Resolved:** an earlier `deaccumulate()` used `pd.Series.diff()` on files that already hold hourly fluxes and corrupted GHI. The script now uses `accum_to_flux()` (a clip, no differencing). Open: DNI is computed as GHI/cos(SZA), so DHI is zero; do not use the ERA5 DNI/DHI columns.
 
 **Why Ineichen clear-sky model chosen:**
 - The Ineichen-Perez model (Ineichen & Perez 2002) is the standard in pvlib and requires only location (lat, lon, altitude) plus a Linke turbidity coefficient. It outperforms the Haurwitz and Kasten models at tropical latitudes where aerosol loads and water vapour are high.
@@ -164,7 +175,7 @@ K-Nearest Neighbours imputation fills missing values from the k spatially neares
 
 Tier 1 (sun-event statistics): computes per-point means/percentiles of temperature, GHI, humidity, wind at sunrise/noon/sunset. Tier 2 (daily integrals from `02b`): true GHI integral, HDD, CDD, DTR, cloudy fraction, CCI, SAI, seasonality. PCA compresses the correlated temperature/pressure block into 4 components.
 
-> ⚠️ **DOCUMENTED BUG (fixed in corrected version)**: `DRAW_RATE_KG_PER_S = 60.0 / 1000 / 60` equals `0.001 kg/s`, which is 1000× too small. The correct value for the stated 300 L daily domestic draw is to use a flat volume: `DRAW_VOLUME_L = 300.0`. See fix notes in `20_IMPLEMENTATION_ISSUES.md`.
+> **Resolved:** an earlier draw-rate unit error (1000× too small) was replaced by a flat 300 L night draw (`NIGHT_DRAW_TOTAL_L = 300.0`), with `SHARE_PCM = 0.5`.
 
 **Why two-tier signature chosen:**
 - Sun-event statistics capture the state of the atmosphere at the moments most relevant to solar collector operation (charging at noon, delivery at sunset, overnight retention at sunrise).
@@ -183,9 +194,9 @@ Dynamic Time Warping (DTW) applied to the full 10-year daily GHI series would cl
 
 ### Method Chosen: **Gaussian Mixture Model (GMM) with BIC + Silhouette Selection**
 
-Fits GMM for K = 2..10, selects K by BIC minimum and silhouette score within the acceptable band [0.15, 0.40]. Final fit uses K_FINAL = 5.
+Fits GMM for K = 2..12 and takes the automatic suggestion (`LEVEL_A_K_OVERRIDE = None`; BIC, silhouette, bootstrap stability). The current Tamil Nadu result is K = 3.
 
-> ⚠️ **DOCUMENTED BUG (fixed in corrected version)**: Original script uses `covariance_type="full"`. With 133 samples and 27+ feature dimensions, a full covariance GMM overfits (1,890 parameters). **Correct setting: `covariance_type="diag"`.** See `20_IMPLEMENTATION_ISSUES.md`.
+> **Resolved:** the original script used `covariance_type="full"`. With 133 samples and 27+ feature dimensions, a full covariance GMM overfits (1,890 parameters). **Correct setting: `covariance_type="diag"`.** See `20_IMPLEMENTATION_ISSUES.md`.
 
 **Why GMM chosen over hard clustering:**
 - Climate in Tamil Nadu is a continuous gradient — the boundary between the coastal humid belt and the interior semi-arid zone is not a sharp line. Points near that boundary have genuine partial membership in both regimes. GMM's soft-membership probabilities capture this uncertainty explicitly and are passed to Phase 5/6 as boundary-awareness weights.
@@ -204,7 +215,7 @@ HAC (Ward linkage) builds a dendrogram and does not require specifying K in adva
 
 ### Method Chosen: **Random Forest PMM-like Imputation for Missing Manufacturer Properties**
 
-Builds a 25-PCM database (18 from Rubitherm/Pluss manufacturer datasheets + 7 from peer-reviewed literature). Missing properties (density, specific heat, thermal conductivity) for manufacturer PCMs are imputed using a 3-donor Predictive Mean Matching (PMM)-like blend trained with Random Forest regressors on the available complete rows.
+Builds a 62-row PCM database (55 rows from the cleaned manufacturer/literature property table + 7 literature rows from Singh 2025 Table 2). The rationale below was written for the earlier 25-row database. Missing properties (density, specific heat, thermal conductivity) for manufacturer PCMs are imputed using a 3-donor Predictive Mean Matching (PMM)-like blend trained with Random Forest regressors on the available complete rows.
 
 **Why RF imputation chosen:**
 - PCM properties are non-linearly correlated (e.g., thermal conductivity correlates with density, which correlates with phase — solid vs. liquid). Random Forest captures these non-linear relationships, unlike linear regression imputation.
@@ -224,7 +235,7 @@ MICE is the gold standard for tabular imputation and was used in preprocessing (
 
 Applies 8 sequential hard filters (melting window, absolute band, latent heat floor, cycling, supercooling, corrosion, safety, charging). If fewer than 5 candidates survive, the melting window is relaxed by 2K per step (up to 4 steps) — see Section 8's κ-calibration rule in the framework plan.
 
-> ⚠️ **DOCUMENTED BUG (fixed in corrected version)**: The `L_required` value fed from `04b` was calculated with a 1000× unit error (`DRAW_RATE_KG_PER_S = 0.001 kg/s`), producing `L_required ≈ 52 kJ/kg`. This makes the latent heat floor `0.7 × 52 = 36 kJ/kg`, which all 25 PCMs clear trivially. The corrected script uses `DRAW_VOLUME_L = 300` to compute `L_required`, giving a physically realistic floor that actually screens candidates.
+> **Resolved:** the `L_required` value fed from `04b` was once calculated with a 1000× unit error (`DRAW_RATE_KG_PER_S = 0.001 kg/s`), producing `L_required ≈ 52 kJ/kg`. This makes the latent heat floor `0.7 × 52 = 36 kJ/kg`, which all 25 PCMs clear trivially. The corrected script uses `DRAW_VOLUME_L = 300` to compute `L_required`, giving a physically realistic floor that actually screens candidates.
 
 **Why hard-screen before MCDM chosen:**
 - MCDM methods (TOPSIS, GRA, PROMETHEE II, VIKOR) are compensatory — a PCM with a melting point 15°C below target but excellent latent heat can score well in TOPSIS, even though it cannot physically absorb heat at the right temperature. Hard-screening eliminates this false positive before ranking.
@@ -243,6 +254,8 @@ Fuzzy membership could give partial credit to PCMs near the melting window bound
 ### Method Chosen: **4-Method Stack (TOPSIS + GRA + PROMETHEE II + VIKOR) with Borda Consensus + 5000-Draw Monte Carlo**
 
 Ranks the feasibility survivors using four independent MCDM methods, aggregates via Borda count (and cross-checks with Copeland pairwise), and propagates weight/property uncertainty through 5,000 Dirichlet + Gaussian Monte Carlo draws.
+
+> **Open issue:** `gra()` in the Rajasthan, Tamil Nadu and Assam scripts takes differences on the criteria matrix without first normalising it; see `common_simulation/DISAGREEMENTS_v2.md` item 9.
 
 **Why 4-method stack chosen:**
 - TOPSIS (Euclidean distance-based), GRA (grey relational grade), PROMETHEE II (pairwise outranking), and VIKOR (compromise-ranking) represent four methodologically distinct schools: distance-from-ideal, reference-series, outranking, and compromise. Agreement across all four is strong evidence of a robust ranking; disagreement reveals criterion sensitivity that a single method would silently miss.
@@ -265,7 +278,7 @@ ELECTRE III is a full outranking method that handles veto thresholds and produce
 
 Implements a two-node lumped model (tank water Tw + PCM node Tp/melt-fraction f) coupled by a coil heat exchanger, solved with backward (implicit) Euler at hourly time steps over a full representative year of real daily weather for each cluster's medoid point.
 
-> ⚠️ **DOCUMENTED BUG (noted for correction)**: The current model lacks an ambient heat loss term. Without `−U·A·(Tw − Ta)·dt` in the tank energy balance, the tank never cools overnight, producing artificially high solar fractions (90–99%) and near-zero complete freeze-melt cycles per year. The corrected model should add `UA_TANK_W_K = 2.0` and `−UA_TANK_W_K × (Tw − tamb) × dt` in each hourly step.
+> **Resolved:** the ambient heat-loss term is in the model (`UA_TANK_W_K = 2.0`). Still open: this script hard-codes `T_DELIVERY_C = 50.0` while the signature stage uses 60.0. This rank check is legacy; the current one is `common_simulation/`.
 
 **Why backward Euler chosen:**
 - The tank water–coil–PCM system has a fast time constant (~minutes for the coil coupling), far shorter than the hourly time step. Forward (explicit) Euler is conditionally stable only when `dt < 2τ`; with τ ≈ 3–5 minutes and dt = 3,600 s, explicit Euler would be wildly unstable. Backward Euler is unconditionally stable for this linear system and requires only a single 2×2 matrix solve per step (closed-form, no iterative solver needed).
@@ -297,7 +310,7 @@ LaTeX would produce a publication-quality typeset PDF but requires a full TeX in
 
 ---
 
-## 11 — `11_level_b_seasonal_analysis.py` — Seasonal Sensitivity (Level B)
+## 11 — `11_seasonal_pcm_sensitivity.py` — Seasonal Sensitivity (Level B)
 
 ### Method Chosen: **Seasonal TOPSIS Re-ranking with Per-Season L_required**
 

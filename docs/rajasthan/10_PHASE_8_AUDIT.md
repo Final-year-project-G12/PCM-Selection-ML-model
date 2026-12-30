@@ -1,5 +1,16 @@
 # 10 — Phase 8 Audit: Supercooling Penalty Sensitivity Analysis
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Rajasthan:** K = 3 stands under one common rule (spatial-block ARI 0.62). 1 of 3 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 2 of 3 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+> - Avargani et al. (2021) is a CFD study of daytime operation. Where this file calls its 60 °C figure validated or tested, that is wrong.
+> - The "AHP" priors are fixed weights set by the project. No pairwise matrix was elicited and no consistency ratio exists, so the scheme is not AHP.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** the body's baseline numbers are old; the current sweep baseline (k=0) is -0.200 / -0.168 / +0.569, and -1.000 / -0.311 / +0.387 for k = 0.1-0.3. See `docs/rajasthan/00_MASTER_OVERVIEW.md`, "Corrections applied 2026-11-10", and the CSVs in `era5-rajasthan/data/processed/`. The current ranking cross-check is `common_simulation/run_v2.py` (`outputs_v2/RESULTS.md`); the simulator is not validated against experiment.
+
 > ✅ **THIS DIAGNOSTIC'S RECOMMENDATION WAS IMPLEMENTED (2026-09-08).** The "Real Mechanism:
 > Near-Zero-Ideal Values + Entropy Formula Pathology" finding below, and the "Sensitivity Test:
 > Force Supercooling Weight Down" result (capping supercooling's weight flips MCDM-vs-physics ρ

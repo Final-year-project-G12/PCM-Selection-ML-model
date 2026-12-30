@@ -1,5 +1,14 @@
 # Uttarakhand — High-Impact Audit (2026-09-17)
 
+<!-- o1-review-2026-12-24 -->
+> **Review note, 2026-12-24.** Newer checks qualify parts of this file; see [OBJECTIVE1_REVIEW_RESPONSES.md](../../docs/OBJECTIVE1_REVIEW_RESPONSES.md). Numbers below this note are the record of their own date and were not recomputed here.
+>
+> - **Uttarakhand:** K = 4 stands under one common rule (spatial-block ARI 0.46). 4 of 4 regimes keep their Top-1 in under half of random-weight draws. Maker data-sheet values change the Top-3 in 4 of 4 regimes. In the common plant the consensus Top-1 adds no information over any baseline.
+> - The tank simulator failed the one comparison with published experimental charging data, so simulation agreement is model-to-model only.
+<!-- /o1-review -->
+
+> **Superseded (2026-12-24):** findings 1 (`02_combine_uttarakhand.py` is now in `CORE_SCRIPTS`) and 2 (draw is now 2 × 150 kg/day) are resolved. The 50 °C basis without a backup heater (finding 3) is unchanged.
+
 Scope: `era5-uttarakhand/*.py`, `docs/uttarakhand/*.md` (00 through 13, plus
 `11_OBJECTIVE1_PLOTTING_AND_VERIFICATION_AUDIT.md` and
 `CONSOLIDATION_SUMMARY.md`). Read-only audit; nothing in this pass changed any
